@@ -7,19 +7,14 @@ A keyboard-driven TUI for Omarchy / Hyprland
 from datetime import date, timedelta
 from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.containers import Container, Horizontal, Vertical, VerticalScroll
-from textual.widgets import Header, Footer, Static, Label, ListView, ListItem, Button
+from textual.containers import VerticalScroll
+from textual.widgets import Header, Footer, Static
 from textual.screen import Screen
 from textual.reactive import reactive
-from textual import on
 from rich.text import Text
-from rich.table import Table
-from rich.panel import Panel
-from rich.console import Group
-from rich import box
 
 import db
-from routines import ROUTINES, WEEKLY_SCHEDULE, DAY_ORDER
+from routines import ROUTINES, CYCLE, DAY_ORDER, REST_INFO, CYCLE_LABELS
 
 # ── Helpers ──────────────────────────────────────────────────
 
@@ -27,9 +22,12 @@ def today_key():
     return date.today().isoformat()
 
 def day_color(day_type):
+    if day_type == "rest":
+        return REST_INFO["color"]
     if day_type and day_type in ROUTINES:
         return ROUTINES[day_type]["color"]
-    return "#555555"
+    return "#333333"
+
 
 # ── Calendar Screen ──────────────────────────────────────────
 
@@ -67,15 +65,12 @@ class CalendarScreen(Screen):
         year_data = db.get_year_data(self.year)
         today_str = today_key()
 
-        # Build the grid
         months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
         grid_text = Text()
         grid_text.append(f"\n  ◂  {self.year}  ▸  ", style="bold")
         grid_text.append("(h/l to change year)\n\n", style="dim")
 
-        # GitHub-style: 7 rows (Mon-Sun), ~52 columns (weeks)
         d = date(self.year, 1, 1)
-        # Rewind to Monday
         while d.weekday() != 0:
             d -= timedelta(days=1)
 
@@ -114,21 +109,22 @@ class CalendarScreen(Screen):
 
         self.query_one("#cal-display").update(grid_text)
 
-        # Legend
         legend = Text("\n  ")
         legend.append("░░", style="#1e2128")
         legend.append(" Empty  ")
-        for key, r in ROUTINES.items():
+        for key in DAY_ORDER:
+            r = ROUTINES[key]
             legend.append("██", style=r["color"])
             legend.append(f" {r['label']}  ")
+        legend.append("██", style=REST_INFO["color"])
+        legend.append(f" {REST_INFO['label']}  ")
         legend.append("▒▒", style="white")
         legend.append(" Today")
         self.query_one("#cal-legend").update(legend)
 
-        # Monthly summary
         monthly = Text("\n")
         for mi, m in enumerate(months):
-            count = sum(1 for dk, dt in year_data.items() if dk.startswith(f"{self.year}-{mi+1:02d}"))
+            count = sum(1 for dk in year_data if dk.startswith(f"{self.year}-{mi+1:02d}"))
             style = "bold green" if count > 0 else "dim"
             monthly.append(f"  {m}: ", style="dim")
             monthly.append(f"{count}", style=style)
@@ -138,73 +134,72 @@ class CalendarScreen(Screen):
         self.query_one("#cal-monthly").update(monthly)
 
 
-# ── Week Screen ──────────────────────────────────────────────
+# ── Cycle Screen ──────────────────────────────────────────────
 
-class WeekScreen(Screen):
+class CycleScreen(Screen):
     BINDINGS = [
         Binding("escape", "pop_screen", "Back"),
-        Binding("enter", "select_day", "Open"),
     ]
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
-        yield VerticalScroll(
-            Static(id="week-display"),
-        )
+        yield VerticalScroll(Static(id="cycle-display"))
         yield Footer()
 
     def on_mount(self):
-        self.refresh_week()
+        self.refresh_cycle()
 
-    def refresh_week(self):
-        current_dow = (date.today().weekday())  # 0=Mon
+    def refresh_cycle(self):
+        next_idx = db.get_next_cycle_index()
+        completed = db.get_completed_days()
+        today = today_key()
 
         text = Text("\n")
-        text.append("  WEEKLY SCHEDULE\n", style="bold")
-        text.append("  Home from uni — 1-2 climbing sessions\n\n", style="dim")
+        text.append("  ROUTINE CYCLE\n", style="bold")
+        text.append("  Climbing days insert freely — the cycle only advances on other days.\n\n", style="dim")
 
-        for i, entry in enumerate(WEEKLY_SCHEDULE):
-            is_today = i == current_dow
-            routine = ROUTINES.get(entry["type"]) if entry["type"] else None
-            color = day_color(entry["type"])
-
-            marker = "▸ " if is_today else "  "
-            day_style = f"bold {color}" if is_today else color
-
-            text.append(marker)
-            text.append(f"{entry['day']:<11}", style=day_style)
-
-            if routine:
-                text.append(f"{routine['icon']} {routine['label']}", style="bold" if is_today else "")
+        for i, key in enumerate(CYCLE):
+            is_next = i == next_idx
+            label = CYCLE_LABELS[key]
+            if key in ROUTINES:
+                color = ROUTINES[key]["color"]
+                icon = ROUTINES[key]["icon"]
             else:
-                text.append("  Full Rest", style="dim")
+                color = REST_INFO["color"]
+                icon = REST_INFO["icon"]
 
-            text.append(f"  {entry['note']}", style="dim italic")
-
-            if is_today:
-                text.append("  ← TODAY", style="bold yellow")
-
+            if is_next:
+                text.append(f"  ▸ [{i+1}] ", style=f"bold {color}")
+                text.append(f"{icon} {label}", style=f"bold {color}")
+                text.append("  ← next up", style="bold yellow")
+            else:
+                text.append(f"    [{i+1}] ", style="dim")
+                text.append(f"{icon} {label}", style="dim")
             text.append("\n")
 
         text.append("\n")
         text.append("  ─────────────────────────────────────────\n", style="dim")
-        text.append("  3× strength ", style="bold")
-        text.append("(Mon, Thu)  ", style="dim")
-        text.append("1-2× climbing ", style="bold")
-        text.append("(Wed, Sat)\n", style="dim")
-        text.append("  2× recovery ", style="bold")
-        text.append("(Tue, Fri)  ", style="dim")
-        text.append("1× full rest ", style="bold")
-        text.append("(Sun)\n", style="dim")
-        text.append("  Saturday is flexible — climb if fresh, easy day if not.\n\n", style="dim italic")
+        text.append("  LAST 7 DAYS\n  ", style="dim")
+        for i in range(6, -1, -1):
+            d = date.today() - timedelta(days=i)
+            dk = d.isoformat()
+            if dk in completed:
+                text.append("██", style=day_color(completed[dk]))
+            elif dk == today:
+                text.append("▒▒", style="white")
+            else:
+                text.append("░░", style="#1e2128")
+            text.append(" ")
+        text.append("\n  ")
+        for i in range(6, -1, -1):
+            d = date.today() - timedelta(days=i)
+            text.append(f"{d.strftime('%a')[:2]} ", style="dim")
+        text.append("\n\n")
 
-        self.query_one("#week-display").update(text)
-
-    def action_select_day(self):
-        self.app.pop_screen()
+        self.query_one("#cycle-display").update(text)
 
 
-# ── Exercise Detail Screen (Why This Matters) ───────────────
+# ── Exercise Info Screen ─────────────────────────────────────
 
 class InfoScreen(Screen):
     BINDINGS = [
@@ -231,15 +226,11 @@ class InfoScreen(Screen):
         text.append("\n")
         text.append("  WHY THIS MATTERS\n", style="bold #c4895a")
         text.append("  ─────────────────────────────────────────\n", style="#c4895a")
-
-        # Word wrap the why text
-        why = ex.get("why", "No description available.")
-        text.append(f"  {why}\n\n", style="")
-
+        text.append(f"  {ex.get('why', 'No description available.')}\n\n")
         self.query_one("#info-display").update(text)
 
 
-# ── Routine Screen (exercise checklist) ──────────────────────
+# ── Routine Screen ────────────────────────────────────────────
 
 class RoutineScreen(Screen):
     BINDINGS = [
@@ -258,18 +249,24 @@ class RoutineScreen(Screen):
         self.day_type = day_type
         self.routine = ROUTINES[day_type]
         self.date_key = today_key()
-        # Flatten exercises with section info
         self.flat_items = []
+        bonus_separator_added = False
         for si, section in enumerate(self.routine["sections"]):
+            is_bonus = section.get("bonus", False)
+            if is_bonus and not bonus_separator_added:
+                self.flat_items.append({"type": "bonus_separator"})
+                bonus_separator_added = True
             self.flat_items.append({"type": "header", "section": section})
             for ei, ex in enumerate(section["exercises"]):
                 self.flat_items.append({
                     "type": "exercise",
                     "exercise": ex,
                     "id": f"{self.date_key}-{si}-{ei}",
-                    "si": si,
-                    "ei": ei,
+                    "bonus": is_bonus,
                 })
+
+    def _non_selectable(self, item):
+        return item["type"] in ("header", "bonus_separator")
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
@@ -277,39 +274,22 @@ class RoutineScreen(Screen):
         yield Footer()
 
     def on_mount(self):
-        self.refresh_display()
-
-    def watch_cursor(self, value):
-        # Skip headers
-        while 0 <= value < len(self.flat_items) and self.flat_items[value]["type"] == "header":
-            if hasattr(self, '_cursor_direction') and self._cursor_direction == 'up':
-                value -= 1
-            else:
-                value += 1
-        if value < 0:
-            value = 0
-            while value < len(self.flat_items) and self.flat_items[value]["type"] == "header":
-                value += 1
-        if value >= len(self.flat_items):
-            value = len(self.flat_items) - 1
-            while value >= 0 and self.flat_items[value]["type"] == "header":
-                value -= 1
-        self.cursor = value
+        # Skip to first selectable item
+        while self.cursor < len(self.flat_items) and self._non_selectable(self.flat_items[self.cursor]):
+            self.cursor += 1
         self.refresh_display()
 
     def action_cursor_up(self):
-        self._cursor_direction = 'up'
         new = self.cursor - 1
-        while new >= 0 and self.flat_items[new]["type"] == "header":
+        while new >= 0 and self._non_selectable(self.flat_items[new]):
             new -= 1
         if new >= 0:
             self.cursor = new
         self.refresh_display()
 
     def action_cursor_down(self):
-        self._cursor_direction = 'down'
         new = self.cursor + 1
-        while new < len(self.flat_items) and self.flat_items[new]["type"] == "header":
+        while new < len(self.flat_items) and self._non_selectable(self.flat_items[new]):
             new += 1
         if new < len(self.flat_items):
             self.cursor = new
@@ -341,8 +321,12 @@ class RoutineScreen(Screen):
         r = self.routine
         color = r["color"]
 
-        total_ex = sum(len(s["exercises"]) for s in r["sections"])
-        checked_count = sum(1 for item in self.flat_items if item["type"] == "exercise" and item["id"] in checked)
+        core_items = [i for i in self.flat_items if i["type"] == "exercise" and not i.get("bonus")]
+        bonus_items = [i for i in self.flat_items if i["type"] == "exercise" and i.get("bonus")]
+        core_checked = sum(1 for i in core_items if i["id"] in checked)
+        bonus_checked = sum(1 for i in bonus_items if i["id"] in checked)
+        total_core = len(core_items)
+        total_bonus = len(bonus_items)
 
         text = Text("\n")
         text.append(f"  {r['icon']} {r['label']}", style=f"bold {color}")
@@ -350,27 +334,35 @@ class RoutineScreen(Screen):
             text.append("  ✓ COMPLETED", style="bold green")
         text.append(f"\n  {r['subtitle']}\n", style="dim")
 
-        # Progress bar
-        bar_width = 30
-        filled = int((checked_count / total_ex) * bar_width) if total_ex > 0 else 0
-        bar_color = "green" if checked_count == total_ex else color
-        text.append("  ")
+        # Core progress bar
+        bar_width = 28
+        filled = int((core_checked / total_core) * bar_width) if total_core > 0 else 0
+        bar_color = "green" if core_checked == total_core else color
+        text.append("  core  ")
         text.append("█" * filled, style=bar_color)
         text.append("░" * (bar_width - filled), style="#333333")
-        text.append(f" {checked_count}/{total_ex}\n\n", style="dim")
+        text.append(f" {core_checked}/{total_core}", style="dim")
+
+        # Bonus indicator
+        if total_bonus > 0:
+            text.append("   bonus ", style="dim")
+            text.append(f"{bonus_checked}/{total_bonus}", style="dim" if bonus_checked == 0 else "#7a7a7a")
+        text.append("\n\n")
 
         for idx, item in enumerate(self.flat_items):
             is_cursor = idx == self.cursor
 
-            if item["type"] == "header":
+            if item["type"] == "bonus_separator":
+                text.append("\n  ── BONUS ", style="bold #6a6a6a")
+                text.append("optional — do when you have time", style="dim")
+                text.append(" ──\n", style="bold #6a6a6a")
+
+            elif item["type"] == "header":
                 section = item["section"]
-                section_exercises = [
-                    fi for fi in self.flat_items
-                    if fi["type"] == "exercise" and fi.get("id", "").startswith(self.date_key)
-                ]
                 text.append(f"\n  ── {section['title']} ", style=f"bold {color}")
                 text.append(f"({section['time']})", style="dim")
                 text.append(" ──\n", style=f"bold {color}")
+
             else:
                 ex = item["exercise"]
                 ex_checked = item["id"] in checked
@@ -393,8 +385,7 @@ class RoutineScreen(Screen):
             text.append("  [d] Undo completion", style="dim")
         else:
             text.append("  [d] Mark day complete", style="bold green")
-        text.append("   [i] Why this exercise?", style="dim")
-        text.append("\n\n")
+        text.append("   [i] Why this exercise?\n\n", style="dim")
 
         self.query_one("#routine-display").update(text)
 
@@ -404,10 +395,13 @@ class RoutineScreen(Screen):
 class MainScreen(Screen):
     BINDINGS = [
         Binding("1", "open_climbing", "Climbing"),
-        Binding("2", "open_rest", "Rest Day"),
-        Binding("3", "open_easy", "Easy Day"),
-        Binding("w", "open_week", "Week"),
-        Binding("c", "open_calendar", "Calendar"),
+        Binding("2", "open_training_a", "Training A"),
+        Binding("3", "open_training_b", "Training B"),
+        Binding("4", "open_flex", "Flex"),
+        Binding("5", "open_recovery", "Recovery"),
+        Binding("r", "log_rest", "Rest"),
+        Binding("c", "open_cycle", "Cycle"),
+        Binding("y", "open_calendar", "Calendar"),
         Binding("q", "quit", "Quit"),
     ]
 
@@ -428,50 +422,63 @@ class MainScreen(Screen):
         completed = db.get_completed_days()
         today = today_key()
         today_type = completed.get(today)
-        current_dow = date.today().weekday()
-        suggested = WEEKLY_SCHEDULE[current_dow]
+        suggested_type = db.get_suggested_type()
 
         text = Text("\n")
-        # Stats
         text.append("  STREAK ", style="dim")
         text.append(f"{streak}", style="bold green" if streak > 0 else "dim")
         text.append("   TOTAL ", style="dim")
         text.append(f"{total}", style="bold #c4895a")
         text.append("\n\n")
 
-        # Today status
         text.append(f"  {date.today().strftime('%A, %d %B %Y')}\n", style="bold")
         if today_type:
-            r = ROUTINES[today_type]
-            text.append(f"  ✓ Completed: {r['icon']} {r['label']}\n\n", style="green")
-        elif suggested["type"]:
-            r = ROUTINES[suggested["type"]]
-            text.append(f"  Suggested: {r['icon']} {r['label']}", style=r["color"])
-            text.append(f"  ({suggested['note']})\n\n", style="dim italic")
+            if today_type == "rest":
+                text.append(f"  ✓ Completed: {REST_INFO['icon']} {REST_INFO['label']}\n\n", style="green")
+            else:
+                r = ROUTINES[today_type]
+                text.append(f"  ✓ Completed: {r['icon']} {r['label']}\n\n", style="green")
+        elif suggested_type == "rest":
+            text.append(f"  Suggested: {REST_INFO['icon']} {REST_INFO['label']}", style=REST_INFO["color"])
+            text.append("  [r] to log\n\n", style="dim italic")
         else:
-            text.append("  Today is a rest day — do nothing!\n\n", style="dim italic")
+            r = ROUTINES[suggested_type]
+            text.append(f"  Suggested: {r['icon']} {r['label']}", style=r["color"])
+            text.append(f"  [{DAY_ORDER.index(suggested_type) + 1}] to open\n\n", style="dim italic")
 
-        # Day type selection
         text.append("  ─────────────────────────────────────────\n", style="dim")
         text.append("  Choose your day:\n\n", style="bold")
 
         for i, key in enumerate(DAY_ORDER, 1):
             r = ROUTINES[key]
             is_done = today_type == key
+            is_suggested = suggested_type == key
             num_style = f"bold {r['color']}"
             text.append(f"  [{i}] ", style=num_style)
-            text.append(f"{r['icon']} {r['label']}", style="bold" if not is_done else "bold green")
+            text.append(f"{r['icon']} {r['label']}", style="bold green" if is_done else "bold")
             text.append(f"  {r['subtitle']}", style="dim")
             if is_done:
                 text.append("  ✓", style="green")
+            elif is_suggested:
+                text.append("  ←", style=r["color"])
             text.append("\n")
 
+        # Rest option
+        is_rest_done = today_type == "rest"
+        is_rest_suggested = suggested_type == "rest"
+        text.append(f"  [r] ", style=f"bold {REST_INFO['color']}")
+        text.append(f"{REST_INFO['icon']} {REST_INFO['label']}", style="bold green" if is_rest_done else "bold")
+        if is_rest_done:
+            text.append("  ✓", style="green")
+        elif is_rest_suggested:
+            text.append("  ←", style=REST_INFO["color"])
+        text.append("\n")
+
         text.append("\n  ─────────────────────────────────────────\n", style="dim")
-        text.append("  [w] Week schedule  ", style="dim")
-        text.append("[c] Calendar  ", style="dim")
+        text.append("  [c] Cycle   ", style="dim")
+        text.append("[y] Calendar   ", style="dim")
         text.append("[q] Quit\n\n", style="dim")
 
-        # Recent activity
         text.append("  LAST 7 DAYS\n  ", style="dim")
         for i in range(6, -1, -1):
             d = date.today() - timedelta(days=i)
@@ -481,7 +488,7 @@ class MainScreen(Screen):
             else:
                 text.append("░░", style="#1e2128")
             text.append(" ")
-        text.append("\n  ", style="")
+        text.append("\n  ")
         for i in range(6, -1, -1):
             d = date.today() - timedelta(days=i)
             text.append(f"{d.strftime('%a')[:2]} ", style="dim")
@@ -492,14 +499,29 @@ class MainScreen(Screen):
     def action_open_climbing(self):
         self.app.push_screen(RoutineScreen("climbing"))
 
-    def action_open_rest(self):
-        self.app.push_screen(RoutineScreen("rest"))
+    def action_open_training_a(self):
+        self.app.push_screen(RoutineScreen("training_a"))
 
-    def action_open_easy(self):
-        self.app.push_screen(RoutineScreen("easy"))
+    def action_open_training_b(self):
+        self.app.push_screen(RoutineScreen("training_b"))
 
-    def action_open_week(self):
-        self.app.push_screen(WeekScreen())
+    def action_open_flex(self):
+        self.app.push_screen(RoutineScreen("flex"))
+
+    def action_open_recovery(self):
+        self.app.push_screen(RoutineScreen("recovery"))
+
+    def action_log_rest(self):
+        completed = db.get_completed_days()
+        today = today_key()
+        if today in completed and completed[today] == "rest":
+            db.remove_completed(today)
+        else:
+            db.set_completed(today, "rest")
+        self.refresh_main()
+
+    def action_open_cycle(self):
+        self.app.push_screen(CycleScreen())
 
     def action_open_calendar(self):
         self.app.push_screen(CalendarScreen())

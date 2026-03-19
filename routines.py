@@ -1,162 +1,623 @@
 """
-Routine definitions.
-To add a new day type: add a new dict to ROUTINES with the same shape.
-Order in ROUTINES controls display order.
+Routine definitions for SEND IT.
+
+5 active day types: climbing, training_a, training_b, flex, recovery
+CYCLE defines the rolling schedule — climbing inserts without advancing it.
+Sections with bonus=True are optional; core (bonus=False) sections are required.
 """
 
 ROUTINES = {
     "climbing": {
         "label": "Climbing Day",
-        "subtitle": "Pre-session prehab — before warming up on the wall",
+        "subtitle": "Pre-session prehab — do this before warming up on the wall",
         "icon": "⛰",
         "color": "#c4895a",
         "sections": [
             {
-                "title": "Wrist & Forearm Prehab",
+                "title": "Wrist & Forearm",
                 "time": "5 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wrist Circles", "detail": "10 each direction, each wrist. Slow, full range.", "sets": None, "why": "Warms synovial fluid and primes the dorsal wrist before loading."},
-                    {"name": "Prayer Stretch & Reverse", "detail": "Hold 20s each. Gentle pressure through forearm.", "sets": "2×20s", "why": "Lengthens flexors and extensors. The reverse decompresses dorsal structures jammed during slopers."},
-                    {"name": "Tabletop Wrist Loading", "detail": "Hands & knees, fingers forward — rock weight forward. Then fingers toward knees.", "sets": "2×20s", "why": "Gradually loads the wrist in extension under controlled bodyweight. Builds joint tolerance."},
-                    {"name": "Finger Extensor Band Work", "detail": "Rubber band around fingertips, open hand against resistance.", "sets": "3×15/hand", "why": "Restores flexor/extensor balance. Climbing overdevelops flexors, pulling wrist tendons unevenly."},
-                    {"name": "Eccentric Wrist Curls", "detail": "Dumbbell, forearm on knee. Curl up with both hands, lower slowly with one. Palm up then down.", "sets": "2×10/side", "why": "Gold standard for tendon rehab. Palm-down targets your extensor problem area."},
-                    {"name": "Dorsal Wrist Mobilisation", "detail": "Back of hand flat on table, fingers toward you, press down gently.", "sets": "3×20s", "why": "Opens the dorsal space that gets compressed during slopers and crimps."},
+                    {
+                        "name": "Wrist Circles",
+                        "detail": "10 each direction, each wrist. Slow, full range.",
+                        "sets": None,
+                        "why": "Warms synovial fluid in the wrist joint and primes the dorsal structures before any loading. Non-negotiable before climbing.",
+                    },
+                    {
+                        "name": "Prayer Stretch & Reverse",
+                        "detail": "Palms together, push down. Then backs of hands together, push down. 20s each.",
+                        "sets": "2×20s",
+                        "why": "Lengthens flexors (prayer) and extensors (reverse). The reverse decompresses the dorsal wrist that takes stress on slopers — your specific problem area.",
+                    },
+                    {
+                        "name": "Finger Extensor Band",
+                        "detail": "Rubber band around all fingertips, spread fingers against resistance. Full open.",
+                        "sets": "3×15/hand",
+                        "why": "Climbing massively overdevelops the finger flexors. This restores balance and reduces the uneven pull on your dorsal wrist tendons.",
+                    },
+                    {
+                        "name": "Dorsal Wrist Mobilisation",
+                        "detail": "Back of hand flat on table, fingers toward you. Gently press hand down and lean forward over it.",
+                        "sets": "3×20s",
+                        "why": "Opens the dorsal wrist capsule that gets compressed during slopers and crimps. Directly targets your pain location.",
+                    },
                 ],
             },
             {
                 "title": "Shoulder Stability",
                 "time": "5 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wall Slides", "detail": "Back flat on wall, arms in goalpost. Slide up overhead keeping wall contact.", "sets": "2×10", "why": "Trains scapular control overhead — directly relevant to your left impingement history."},
-                    {"name": "Prone Y-T-W Raises", "detail": "Face down, raise arms into Y, T, then W. Thumbs up, hold 3s.", "sets": "2×6/letter", "why": "Each letter targets different rotator cuff and scapular stabilisers. Rebuilds left shoulder stability."},
-                    {"name": "Side-Lying External Rotation", "detail": "Left side focus. Lie on right, left elbow at ribs, rotate forearm to ceiling.", "sets": "2×12", "why": "The single most important exercise for your shoulder. Isolates the muscles preventing the humeral head from sliding forward."},
-                    {"name": "Light Dead Hang", "detail": "Hangboard, both hands, feet on ground (<70% weight). Shoulder blades down and back.", "sets": "3×15-20s", "why": "Decompresses the shoulder under gentle traction. Focus on scapular engagement."},
+                    {
+                        "name": "Wall Slides",
+                        "detail": "Back flat on wall, arms in goalpost. Slide up overhead keeping all contact. If the arm lifts off — that's your actual range.",
+                        "sets": "2×10",
+                        "why": "Trains scapular upward rotation under control. Directly relevant to your left impingement — this builds the serratus and lower trap that are likely weak.",
+                    },
+                    {
+                        "name": "Side-Lying External Rotation",
+                        "detail": "Lie on right side. Left elbow glued to ribs at 90°. Rotate forearm up toward ceiling. Lower slowly over 3s.",
+                        "sets": "2×12",
+                        "why": "The single most important exercise for your shoulder. Strengthens infraspinatus — the muscle preventing the humeral head from sliding forward into the impingement zone.",
+                    },
+                    {
+                        "name": "Prone Y-T-W",
+                        "detail": "Face down. Raise arms into Y shape, then T, then W (thumbs up). Hold 2s at top of each letter.",
+                        "sets": "2×6 each letter",
+                        "why": "Y = lower trap, T = mid trap and rhomboids, W = infraspinatus and teres minor. Together they rebuild the full scapular stabiliser chain.",
+                    },
+                ],
+            },
+            {
+                "title": "Quick Mobility",
+                "time": "2 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Deep Squat Hold",
+                        "detail": "Feet shoulder-width, toes out. Sink deep. Use doorframe for balance if needed. Elbows push knees out.",
+                        "sets": "45s",
+                        "why": "Opens hips and ankles before climbing. Better hip mobility means higher feet, which means less arm load.",
+                    },
+                    {
+                        "name": "Thoracic Rotation",
+                        "detail": "Seated or kneeling, hand behind head. Rotate elbow up toward the ceiling. Hold 1s at top.",
+                        "sets": "10/side",
+                        "why": "A stiff thoracic spine forces the shoulder to compensate during overhead moves — one of the main drivers of your impingement.",
+                    },
                 ],
             },
         ],
     },
-    "rest": {
-        "label": "Rest Day",
-        "subtitle": "Full routine — prehab, flexibility, splits, and strength",
-        "icon": "🔄",
+
+    "training_a": {
+        "label": "Training A — Upper",
+        "subtitle": "Shoulder stability, wrist prehab, push/pull balance",
+        "icon": "💪",
         "color": "#5a8ec4",
         "sections": [
             {
-                "title": "Wrist & Forearm Prehab",
-                "time": "5 min",
+                "title": "Wrist & Forearm",
+                "time": "6 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wrist Circles", "detail": "10 each direction, each wrist. Slow, full range.", "sets": None, "why": "Maintains joint mobility between climbing sessions."},
-                    {"name": "Prayer Stretch & Reverse", "detail": "Hold 20s each. Gentle pressure through forearm.", "sets": "2×20s", "why": "Recovery — lengthens forearm muscles and reduces residual tension."},
-                    {"name": "Tabletop Wrist Loading", "detail": "Hands & knees, rock forward over wrists. Then fingers toward knees.", "sets": "2×20s", "why": "Rest days are where real wrist adaptation happens. This controlled loading drives it."},
-                    {"name": "Finger Extensor Band Work", "detail": "Rubber band around fingertips, open hand against resistance.", "sets": "3×15/hand", "why": "Daily flexor/extensor rebalancing. These muscles recover fast, so daily work builds endurance."},
-                    {"name": "Eccentric Wrist Curls", "detail": "Dumbbell, forearm on knee. Curl up with both hands, lower slowly with one.", "sets": "2×10/side", "why": "Tendon remodels during recovery. Regular eccentric stimulus drives that remodelling correctly."},
-                    {"name": "Dorsal Wrist Mobilisation", "detail": "Back of hand on table, fingers toward you, press down gently.", "sets": "3×20s", "why": "Consistent small doses prevent the joint capsule tightening between sessions."},
-                    {"name": "Wrist Rotations Under Load", "detail": "Hold dumbbell, arm out front, slow full circles.", "sets": "10/dir/wrist", "why": "Strengthens small stabilisers (pronators, supinators) that keep the wrist tracking on slopers."},
+                    {
+                        "name": "Wrist Circles",
+                        "detail": "10 each direction, each wrist. Slow, full range.",
+                        "sets": None,
+                        "why": "Daily joint prep. Synovial fluid distribution is the first line of wrist health — especially with heavy keyboard use.",
+                    },
+                    {
+                        "name": "Prayer Stretch & Reverse",
+                        "detail": "Palms together push down, then backs of hands together push down. 20s each.",
+                        "sets": "2×20s",
+                        "why": "Rest days are where tissue adaptation happens — this controlled stretch drives lengthening of both flexors and extensors.",
+                    },
+                    {
+                        "name": "Eccentric Wrist Curls",
+                        "detail": "Forearm on knee, 2kg. Curl up with two hands, lower with one over 3s. Palm up (flexors) then palm down (extensors).",
+                        "sets": "2×10/side each way",
+                        "why": "Gold standard for tendon remodelling. The palm-down set directly targets your dorsal wrist extensors — the ones aggravated by slopers and typing.",
+                    },
+                    {
+                        "name": "Finger Extensor Band",
+                        "detail": "Rubber band around fingertips, spread fingers against resistance.",
+                        "sets": "3×15/hand",
+                        "why": "These muscles recover fast — daily frequency builds endurance in the flexor/extensor balance that protects your wrist.",
+                    },
+                    {
+                        "name": "Dorsal Wrist Mobilisation",
+                        "detail": "Back of hand on table, press down and lean. Also try with fingers pointing sideways for a different angle.",
+                        "sets": "3×20s",
+                        "why": "Consistent small doses prevent the joint capsule tightening — especially important given your keyboard workload.",
+                    },
                 ],
             },
             {
                 "title": "Shoulder Stability",
-                "time": "5 min",
+                "time": "6 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wall Slides", "detail": "Back flat on wall, arms in goalpost. Slide up overhead.", "sets": "2×10", "why": "Rest-day scapular control. If you lose wall contact, that's the edge of your range."},
-                    {"name": "Prone Y-T-W Raises", "detail": "Face down. Y, T, W shapes. Thumbs up, 3s hold.", "sets": "2×6/letter", "why": "Accumulates the reps needed to match left shoulder stabiliser strength to right."},
-                    {"name": "Side-Lying External Rotation", "detail": "Left side focus. Elbow tucked, rotate forearm to ceiling.", "sets": "2×12", "why": "Daily frequency matters more than intensity for the infraspinatus."},
-                    {"name": "Light Dead Hang", "detail": "Hangboard, feet on ground. Shoulders engaged, not shrugging.", "sets": "3×15-20s", "why": "Also serves as gentle finger/forearm maintenance between climbing sessions."},
+                    {
+                        "name": "Wall Slides",
+                        "detail": "Back on wall, goalpost arms. Slide overhead and back down. Every part stays touching the wall.",
+                        "sets": "2×10",
+                        "why": "Non-negotiable for your impingement. Builds serratus anterior and lower trap — the muscles your impingement has likely weakened.",
+                    },
+                    {
+                        "name": "Prone Y-T-W",
+                        "detail": "Face down, Y then T then W. Thumbs up throughout. 2s hold at top each rep.",
+                        "sets": "2×6 each letter",
+                        "why": "Twice-weekly frequency accumulates the volume to rebuild the scapular stabilisers properly. This is a maintenance dose — enough to drive adaptation.",
+                    },
+                    {
+                        "name": "Side-Lying External Rotation",
+                        "detail": "Left side focus. Elbow at 90° glued to ribs. Rotate forearm up. Lower in 3s. Add a 2kg weight if pain-free.",
+                        "sets": "3×12",
+                        "why": "Three sets today (Training A is your main upper day). Infraspinatus strength is what keeps the shoulder centred under load.",
+                    },
+                    {
+                        "name": "Light Dead Hang",
+                        "detail": "Doorframe or hangboard. Both hands, feet lightly on floor (50-60% bodyweight). Shoulder blades actively down and back — not passive.",
+                        "sets": "3×20s",
+                        "why": "Decompresses the shoulder joint under gentle traction. Also maintains finger tendon health between sessions.",
+                    },
                 ],
             },
             {
-                "title": "Climbing Flexibility",
-                "time": "10 min",
+                "title": "Upper Body Mobility",
+                "time": "4 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Deep Squat Hold", "detail": "Feet wider than shoulders, toes out, sink deep. Door frame for balance.", "sets": "60s hold", "why": "Opens hips, ankles, and lower back simultaneously. High feet and hips-to-wall on steep terrain."},
-                    {"name": "Pigeon Pose", "detail": "Each side, 60s. Ease into it.", "sets": "60s/side", "why": "Deep hip rotators for flagging. Limited rotation forces compensation through your lower back and shoulders."},
-                    {"name": "Frog Stretch", "detail": "Hands & knees, knees wide, feet out, sink hips to floor.", "sets": "60s hold", "why": "Hip abduction for stemming, rock-overs, and mantles. Keeps centre of gravity close to wall."},
-                    {"name": "Thoracic Rotation", "detail": "Hand behind head, rotate elbow to ceiling. Hold 2s at top.", "sets": "10/side", "why": "Stiff thoracic spine forces the shoulder to compensate — direct impingement contributor."},
-                    {"name": "Lat & Shoulder Stretch", "detail": "Kneel, hands on wall overhead, sink chest down.", "sets": "30s hold", "why": "Tight lats are one of the most common causes of shoulder impingement in climbers."},
-                    {"name": "Ankle Mobilisation", "detail": "Foot on wall, drive knee forward over toes.", "sets": "30s/side", "why": "Ankle dorsiflexion = better footwork on slabs. Less arm/wrist load."},
+                    {
+                        "name": "Chest/Pec Stretch",
+                        "detail": "Stand in doorframe, arm at 90°, lean forward. Try at different heights — high, mid, low.",
+                        "sets": "30s/side",
+                        "why": "Tight pecs pull the shoulder into internal rotation — feeding directly into impingement. Climbers almost never stretch these.",
+                    },
+                    {
+                        "name": "Lat & Shoulder Stretch",
+                        "detail": "Kneel facing wall, both hands on wall overhead. Sink your chest toward the floor. Don't let the lower back arch.",
+                        "sets": "30s",
+                        "why": "Tight lats are one of the most common and overlooked causes of shoulder impingement in climbers.",
+                    },
+                    {
+                        "name": "Neck Lateral Stretch",
+                        "detail": "Ear toward shoulder, gentle hand pressure on top of head. Other hand pressed toward the floor.",
+                        "sets": "20s/side",
+                        "why": "Upper trap tension from keyboard posture creates a tension chain up to the shoulder. This breaks it before it contributes to impingement.",
+                    },
+                    {
+                        "name": "Thoracic Rotation",
+                        "detail": "Seated, hand behind head. Rotate elbow to ceiling. The movement comes from mid-back, not lower back.",
+                        "sets": "10/side",
+                        "why": "Restores thoracic mobility lost from desk posture. A stiff thorax makes the shoulder compensate — and compensating is what causes impingement.",
+                    },
+                ],
+            },
+            {
+                "title": "Push/Pull Strength",
+                "time": "8 min",
+                "bonus": True,
+                "exercises": [
+                    {
+                        "name": "Push-Ups",
+                        "detail": "Full range, core locked. 3s descent. Pause at the bottom for 1s if you want more challenge.",
+                        "sets": "3×8-12",
+                        "why": "Balances climbing's pulling dominance. Also trains serratus anterior — critical for the scapular control your shoulder needs.",
+                    },
+                    {
+                        "name": "Prone Superman",
+                        "detail": "Face down, arms extended overhead. Lift arms, chest, and legs simultaneously. Hold 3s at top.",
+                        "sets": "3×10",
+                        "why": "Posterior chain — lower back, glutes, rear shoulders. The upper back component complements your Y-T-W and builds endurance in the scapular stabilisers.",
+                    },
+                    {
+                        "name": "Dumbbell Reverse Fly",
+                        "detail": "Hinge forward, back flat, 2kg in each hand. Raise arms out to sides like wings. Squeeze shoulder blades at the top.",
+                        "sets": "3×15",
+                        "why": "Posterior deltoid and mid trap without any biceps tendon load. Better option than rows while your elbow is recovering.",
+                    },
+                ],
+            },
+            {
+                "title": "Splits Warm-Up",
+                "time": "5 min",
+                "bonus": True,
+                "exercises": [
+                    {
+                        "name": "Kneeling Hip Flexor Stretch",
+                        "detail": "Rear knee down, front foot flat. Tuck pelvis under (posterior tilt), lean forward slightly. Feel it in the front of the rear hip.",
+                        "sets": "45s/side",
+                        "why": "Tight hip flexors are the number one limiter for front splits. The pelvic tilt is crucial — without it you are just stretching the quad.",
+                    },
+                    {
+                        "name": "Half Splits",
+                        "detail": "From lunge, shift hips back and straighten the front leg. Hinge forward with a flat back.",
+                        "sets": "45s/side",
+                        "why": "Hamstring flexibility in the exact position that transfers to front splits and heel hooks.",
+                    },
+                ],
+            },
+        ],
+    },
+
+    "training_b": {
+        "label": "Training B — Lower & Core",
+        "subtitle": "Leg strength, core stability, elbow and biceps rehab",
+        "icon": "🏋",
+        "color": "#9b59b6",
+        "sections": [
+            {
+                "title": "Elbow & Biceps Rehab",
+                "time": "6 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Isometric Biceps Hold",
+                        "detail": "Seated, elbow bent at 90°, 2kg in hand. Hold completely still. Focus on the muscle contracting, not the joint.",
+                        "sets": "3×35s/arm",
+                        "why": "Isometric loading is the safest entry point for tendon rehab. It drives collagen repair without the irritation risk of movement under load.",
+                    },
+                    {
+                        "name": "Eccentric Biceps Curls",
+                        "detail": "Curl up with both arms together, lower with just one arm over 3-4s. Keep it very light — 2kg is the right weight.",
+                        "sets": "2×8/arm",
+                        "why": "Eccentric loading remodels tendon collagen. Same principle as your wrist eccentrics — this is how bicipital tendinopathy is rehabilitated.",
+                    },
+                    {
+                        "name": "Supination Strengthening",
+                        "detail": "Forearm on knee, palm down, 2kg dumbbell vertical. Slowly rotate palm to face up. Control the return.",
+                        "sets": "2×10/arm",
+                        "why": "Weak supinators shift load onto the biceps tendon during any palm-up grip. Strengthening them reduces that transfer.",
+                    },
+                    {
+                        "name": "Pronation Strengthening",
+                        "detail": "Forearm on knee, palm up, 2kg dumbbell vertical. Slowly rotate palm to face down. Control the return.",
+                        "sets": "2×10/arm",
+                        "why": "Targets pronator teres — the muscle in your medial elbow area that flares during explosive climbing moves.",
+                    },
+                ],
+            },
+            {
+                "title": "Core & Stability",
+                "time": "6 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Dead Bugs",
+                        "detail": "On back, arms up, knees at 90°. Extend opposite arm and leg until nearly flat. Press lower back into the floor the entire time.",
+                        "sets": "3×8/side",
+                        "why": "Deep core stability that transfers directly to climbing. Without it, force leaks through your torso into the shoulder and wrist.",
+                    },
+                    {
+                        "name": "Plank",
+                        "detail": "Forearms down. Squeeze glutes, quads, and abs simultaneously. This is active tension — not passive hanging.",
+                        "sets": "2×40s",
+                        "why": "Core as a rigid unit under sustained load. Directly transfers to maintaining body tension on steep routes.",
+                    },
+                    {
+                        "name": "Glute Bridge",
+                        "detail": "On back, knees bent, feet flat. Drive hips to ceiling. Squeeze glutes hard at top. Hold 2s each rep.",
+                        "sets": "3×15",
+                        "why": "Weak glutes force the lower back and hip flexors to compensate — placing load on the spine that limits high foot placement.",
+                    },
+                ],
+            },
+            {
+                "title": "Lower Body Mobility",
+                "time": "3 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Deep Squat Hold",
+                        "detail": "Feet wide, toes out. Sink deep, elbows push knees out from inside. Breathe and let it open.",
+                        "sets": "60s",
+                        "why": "Hip and ankle mobility for high feet and heel hooks. Progress is measured in how upright you can stay.",
+                    },
+                    {
+                        "name": "Calf & Ankle Stretch",
+                        "detail": "Foot against wall base, drive knee over toes. Heel stays down. Try with straight leg then bent (two different muscles).",
+                        "sets": "30s/side each",
+                        "why": "Ankle dorsiflexion directly improves footwork on slabs and reduces how much you grip with your hands.",
+                    },
+                ],
+            },
+            {
+                "title": "Leg Strength",
+                "time": "8 min",
+                "bonus": True,
+                "exercises": [
+                    {
+                        "name": "Split Squats",
+                        "detail": "Rear foot on floor behind you, front foot forward. Lower slowly (3s down). Stay upright — resist the urge to lean forward.",
+                        "sets": "3×10/leg",
+                        "why": "Strong legs mean less arm reliance on the wall. Single-leg builds ankle and knee stability for precise foot placement.",
+                    },
+                    {
+                        "name": "Single-Leg Calf Raises",
+                        "detail": "Stand on one foot on a step edge. Lower heel below step, rise all the way up. Slow and controlled.",
+                        "sets": "3×15/leg",
+                        "why": "Calf and Achilles strength for edging and smearing. Weak calves cause heel drop and lost foot contact.",
+                    },
+                    {
+                        "name": "Lateral Lunge",
+                        "detail": "Step wide to one side, sink into that hip. Other leg stays straight. Push back to centre with the working leg.",
+                        "sets": "3×8/side",
+                        "why": "Hip abductor strength for stemming and wide foot placements. Also stretches the adductors — progress toward middle split.",
+                    },
+                ],
+            },
+            {
+                "title": "Splits — Middle",
+                "time": "5 min",
+                "bonus": True,
+                "exercises": [
+                    {
+                        "name": "Pancake Stretch",
+                        "detail": "Seated, legs in a wide V. Hinge forward from the hips with a flat back. Walk hands forward on the floor.",
+                        "sets": "60s",
+                        "why": "Adductors and hamstrings simultaneously — the two groups limiting middle splits and wide stemming positions.",
+                    },
+                    {
+                        "name": "Middle Split Progression",
+                        "detail": "Stand and slide feet wide — hands on furniture for support. Sink slowly to your end range. Breathe and hold.",
+                        "sets": "60s",
+                        "why": "Flexibility gains come from consistent time at full stretch. Even 2-3mm per session adds up fast with daily frequency.",
+                    },
+                ],
+            },
+        ],
+    },
+
+    "flex": {
+        "label": "Flex Day — Full Body",
+        "subtitle": "Head-to-toe stretch and splits progression",
+        "icon": "🧘",
+        "color": "#e8b84b",
+        "sections": [
+            {
+                "title": "Upper Body",
+                "time": "5 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Neck Lateral Stretch",
+                        "detail": "Ear toward shoulder, hand gently adds pressure. Other hand pressed toward the floor.",
+                        "sets": "20s/side",
+                        "why": "Releases upper trap tension from keyboard and chalk-bag posture. Also reduces referred tightness into the shoulder.",
+                    },
+                    {
+                        "name": "Chest/Pec Stretch",
+                        "detail": "Arm at 90° in a doorframe, lean into the stretch. Try three heights — shoulder level, above, below.",
+                        "sets": "30s/side",
+                        "why": "Chronically tight pecs pull the shoulder into internal rotation — a major impingement driver. Climbers almost never stretch them.",
+                    },
+                    {
+                        "name": "Lat & Shoulder Stretch",
+                        "detail": "Kneel facing wall, hands on wall overhead. Sink chest toward the floor. Hold.",
+                        "sets": "30s",
+                        "why": "Tight lats are one of the most common causes of shoulder impingement in climbers. This is the antidote.",
+                    },
+                    {
+                        "name": "Thoracic Rotation",
+                        "detail": "Hand behind head, rotate elbow to ceiling. Hold 2s. Movement from mid-back, not lower back.",
+                        "sets": "10/side",
+                        "why": "Restores thoracic mobility lost from desk posture — essential to keep the shoulder from compensating.",
+                    },
+                    {
+                        "name": "Upper Back Cat-Cow",
+                        "detail": "Hands and knees. Round just the upper back to the ceiling (cat), then drop it toward the floor (cow). Isolate the thoracic spine.",
+                        "sets": "10 slow reps",
+                        "why": "Active mobility through the full thoracic range. Maintains the flexibility gained from rotation work.",
+                    },
+                ],
+            },
+            {
+                "title": "Lower Body",
+                "time": "6 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Deep Squat Hold",
+                        "detail": "Feet wide, toes out. Sink deep, use doorframe if needed. Breathe and let the hips open over time.",
+                        "sets": "60s",
+                        "why": "Hips, ankles, and lower back simultaneously. Probably the highest-ROI mobility exercise for climbing.",
+                    },
+                    {
+                        "name": "Pigeon Pose",
+                        "detail": "Front shin across the mat, rear leg extended. Fold forward over the front shin. Breathe into the hip.",
+                        "sets": "60s/side",
+                        "why": "Deep hip external rotators for flagging and hip turnout. Limited rotation forces compensation through the spine and shoulders.",
+                    },
+                    {
+                        "name": "Frog Stretch",
+                        "detail": "Hands and knees, slide knees wide (feet pointing out). Sink hips toward floor. Don't force it — let gravity work.",
+                        "sets": "60s",
+                        "why": "Hip abduction stretch — stemming, rock-overs, mantles. Keeps your centre of gravity close to the wall.",
+                    },
+                    {
+                        "name": "Standing Forward Fold",
+                        "detail": "Feet hip-width. Hinge from hips, let the head and neck hang completely. Soft knees if needed.",
+                        "sets": "45s",
+                        "why": "Full posterior chain decompression — hamstrings, calves, lower back, neck. Perfect after any training session.",
+                    },
+                    {
+                        "name": "Calf & Ankle Stretch",
+                        "detail": "Foot against wall base, drive knee forward over toes. Straight leg (gastrocnemius) then bent knee (soleus).",
+                        "sets": "30s/side each",
+                        "why": "Both calf muscles are needed for full ankle dorsiflexion. Better footwork on anything technical.",
+                    },
+                ],
+            },
+            {
+                "title": "Hip Flexors & Hamstrings",
+                "time": "5 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Kneeling Hip Flexor Stretch",
+                        "detail": "Rear knee down, front foot flat. Posteriorly tilt the pelvis (tuck under), lean forward gently.",
+                        "sets": "45s/side",
+                        "why": "Tight hip flexors are the number one limit for front splits. The pelvic tilt is the key — without it you are just stretching the quad.",
+                    },
+                    {
+                        "name": "Half Splits",
+                        "detail": "From lunge, shift hips back, straighten front leg. Hinge forward with a flat back. Walk hands forward.",
+                        "sets": "45s/side",
+                        "why": "Hamstring flexibility in the position that transfers directly to front splits and heel hooks at head height.",
+                    },
+                    {
+                        "name": "Seated Hamstring Stretch",
+                        "detail": "One leg straight, one bent foot to inner thigh. Hinge forward from hips (flat back) over the straight leg.",
+                        "sets": "45s/side",
+                        "why": "Targets the hamstring insertion from a different angle than half splits — the two together cover the full muscle.",
+                    },
                 ],
             },
             {
                 "title": "Splits Progression",
-                "time": "8 min",
+                "time": "10 min",
+                "bonus": True,
                 "exercises": [
-                    {"name": "Kneeling Hip Flexor Stretch", "detail": "Rear knee down, front foot flat. Tuck pelvis under, lean forward gently.", "sets": "45s/side", "why": "Tight hip flexors are the #1 limiter for front splits and high steps on the wall."},
-                    {"name": "Half Splits (Runner's Stretch)", "detail": "From kneeling lunge, shift hips back, straighten front leg. Fold forward with flat back.", "sets": "45s/side", "why": "Hamstring flexibility in a position that transfers directly to front splits."},
-                    {"name": "Front Split Progression", "detail": "Slide into deepest comfortable front split. Support through hands. Hold at end range.", "sets": "60s/side", "why": "Progressive overload for flexibility — time under stretch at true end range. High feet and heel hooks at head height."},
-                    {"name": "Pancake Stretch", "detail": "Seated, legs wide in V. Hinge forward from hips with flat back.", "sets": "60s hold", "why": "Adductors and hamstrings together — the two groups limiting middle splits."},
-                    {"name": "Middle Split Progression", "detail": "Standing or against wall, slide feet wide. Hands on floor for support. Hold at end range.", "sets": "60s hold", "why": "Maps directly to wide stemming and straddle positions."},
-                ],
-            },
-            {
-                "title": "General Strength",
-                "time": "10 min — 3× per week",
-                "exercises": [
-                    {"name": "Push-Ups", "detail": "Full range, core locked. Slow eccentric to 3s if too easy.", "sets": "3×8-12", "why": "Balances pulling dominance. Also trains serratus anterior — critical for your left shoulder."},
-                    {"name": "Split Squats", "detail": "Each leg. Keep upright, control the descent.", "sets": "3×10/leg", "why": "Strong legs mean less arm reliance. Single-leg builds ankle and knee stability."},
-                    {"name": "Dead Bugs", "detail": "Back pressed to floor, extend opposite arm and leg slowly.", "sets": "3×8/side", "why": "Deep core stability. Without it, force leaks through your torso to shoulders and wrists."},
-                    {"name": "Dumbbell Bent-Over Rows", "detail": "Hinge at hips, flat back. Row dumbbell to hip, squeeze shoulder blade.", "sets": "3×12/arm", "why": "Mid-back and posterior shoulder strength. Single-arm addresses left/right imbalance."},
-                    {"name": "Plank", "detail": "Active tension — squeeze everything. Not passive holding.", "sets": "2×30-45s", "why": "Core as a rigid unit — exactly how it works during climbing."},
+                    {
+                        "name": "Front Split Progression",
+                        "detail": "Slide into your deepest front split. Support through hands on the floor. Breathe and hold at true end range.",
+                        "sets": "60s/side",
+                        "why": "Time at end range drives flexibility adaptation. Don't bounce — a sustained hold changes the tissue. Heel hooks at head height are the payoff.",
+                    },
+                    {
+                        "name": "Pancake Stretch",
+                        "detail": "Seated, legs wide in V. Flat back, hinge from hips. Walk hands forward on the floor. Hold.",
+                        "sets": "60s",
+                        "why": "Adductors and hamstrings together — the two groups limiting middle splits and wide stemming.",
+                    },
+                    {
+                        "name": "Middle Split Progression",
+                        "detail": "Stand and slide feet wide. Hands on furniture for support. Sink slowly to your end range. Breathe. Hold.",
+                        "sets": "60s",
+                        "why": "The payoff for all the individual work. Consistency here is what moves the needle — even small gains per session compound.",
+                    },
                 ],
             },
         ],
     },
-    "easy": {
-        "label": "Easy / Recovery Day",
-        "subtitle": "Prehab and flexibility only — no strength",
+
+    "recovery": {
+        "label": "Recovery Day",
+        "subtitle": "Light movement and prehab maintenance — no strain",
         "icon": "🌿",
         "color": "#6abf8a",
         "sections": [
             {
-                "title": "Wrist & Forearm Prehab",
-                "time": "5 min",
+                "title": "Wrist & Forearm",
+                "time": "4 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wrist Circles", "detail": "10 each direction, each wrist.", "sets": None, "why": "Gentle daily maintenance to prevent stiffness."},
-                    {"name": "Prayer Stretch & Reverse", "detail": "Hold 20s each.", "sets": "2×20s", "why": "Light stretching to keep forearm tissue pliable without adding training stress."},
-                    {"name": "Tabletop Wrist Loading", "detail": "Rock forward over wrists, both directions.", "sets": "2×20s", "why": "Even the gentle version maintains wrist extension tolerance."},
-                    {"name": "Dorsal Wrist Mobilisation", "detail": "Back of hand on table, press down gently.", "sets": "3×20s", "why": "Stretch, not strengthening — appropriate for recovery days."},
+                    {
+                        "name": "Wrist Circles",
+                        "detail": "10 each direction, each wrist. Very slow today.",
+                        "sets": None,
+                        "why": "Daily wrist circles maintain synovial fluid distribution even on recovery days. Takes 30 seconds.",
+                    },
+                    {
+                        "name": "Prayer Stretch & Reverse",
+                        "detail": "Palms together, then backs of hands together. 20s each. Gentle only.",
+                        "sets": "2×20s",
+                        "why": "Light stretching on recovery days maintains tissue length without adding training stress.",
+                    },
+                    {
+                        "name": "Finger Extensor Band",
+                        "detail": "Light version — just 2 sets today.",
+                        "sets": "2×15/hand",
+                        "why": "These recover fast. Even on rest days, a light set maintains the flexor/extensor balance that protects your wrist.",
+                    },
+                    {
+                        "name": "Dorsal Wrist Mobilisation",
+                        "detail": "Back of hand on table, press down gently. Hold without forcing it.",
+                        "sets": "2×20s",
+                        "why": "Stretch only today — maintains joint capsule pliability between sessions without adding stress.",
+                    },
                 ],
             },
             {
-                "title": "Shoulder Stability",
-                "time": "5 min",
+                "title": "Shoulder & Neck",
+                "time": "4 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Wall Slides", "detail": "Back on wall, slide arms up and down.", "sets": "2×10", "why": "Motor control, not strength. Reinforces good patterns without fatigue."},
-                    {"name": "Prone Y-T-W Raises", "detail": "Face down. Y, T, W. Thumbs up.", "sets": "2×6/letter", "why": "Light enough for daily use. Frequency builds the neuromuscular connection."},
-                    {"name": "Side-Lying External Rotation", "detail": "Left side focus.", "sets": "2×12", "why": "Most important daily habit for your left shoulder."},
+                    {
+                        "name": "Wall Slides",
+                        "detail": "Motor control only today — slow and precise. Not a strength exercise.",
+                        "sets": "2×10",
+                        "why": "Reinforces the scapular movement pattern without any fatigue. Frequency builds the neuromuscular habit.",
+                    },
+                    {
+                        "name": "Side-Lying External Rotation",
+                        "detail": "Left side focus. Light and controlled. No weight today.",
+                        "sets": "2×12",
+                        "why": "Daily infraspinatus frequency matters more than intensity. Even light reps accumulate the volume needed.",
+                    },
+                    {
+                        "name": "Neck Lateral Stretch",
+                        "detail": "Ear to shoulder, gentle hand pressure, other hand toward floor.",
+                        "sets": "20s/side",
+                        "why": "Daily neck release — especially important given your keyboard workload. Prevents the tension chain that feeds into shoulder issues.",
+                    },
                 ],
             },
             {
-                "title": "Climbing Flexibility",
-                "time": "10 min",
+                "title": "Full Body Light",
+                "time": "4 min",
+                "bonus": False,
                 "exercises": [
-                    {"name": "Deep Squat Hold", "detail": "Feet wide, sink deep.", "sets": "60s hold", "why": "Flexibility is built through frequency. Muscles relax deeper on easy days."},
-                    {"name": "Pigeon Pose", "detail": "Each side, ease into it.", "sets": "60s/side", "why": "Muscles are less guarded on recovery days — take advantage for range gains."},
-                    {"name": "Frog Stretch", "detail": "Knees wide, sink hips.", "sets": "60s hold", "why": "One of the highest-return flexibility exercises for climbing."},
-                    {"name": "Thoracic Rotation", "detail": "Hand behind head, rotate to ceiling.", "sets": "10/side", "why": "Prevents thoracic stiffness that feeds into shoulder problems."},
-                    {"name": "Lat & Shoulder Stretch", "detail": "Kneel, hands on wall overhead, sink chest.", "sets": "30s hold", "why": "Keeps lats from undoing your shoulder stability work."},
-                ],
-            },
-            {
-                "title": "Splits Progression (Light)",
-                "time": "5 min",
-                "exercises": [
-                    {"name": "Kneeling Hip Flexor Stretch", "detail": "Rear knee down, front foot flat. Tuck pelvis, lean forward.", "sets": "45s/side", "why": "Recovery days are ideal — gentle, frequent stretching makes more progress than intense sessions."},
-                    {"name": "Half Splits (Runner's Stretch)", "detail": "Shift hips back, straighten front leg. Fold forward with flat back.", "sets": "45s/side", "why": "Hamstrings are less guarded on easy days — deeper range is available."},
-                    {"name": "Pancake Stretch", "detail": "Seated, legs wide. Hinge forward from hips with flat back.", "sets": "60s hold", "why": "Gentle adductor and hamstring work supporting middle split progression."},
+                    {
+                        "name": "Cat-Cow",
+                        "detail": "Hands and knees. Round spine to ceiling (cat), drop to floor (cow). Move slowly through the whole spine.",
+                        "sets": "10 slow reps",
+                        "why": "Spinal mobility and lower back decompression. A gentle way to move every vertebra without loading anything.",
+                    },
+                    {
+                        "name": "Child's Pose",
+                        "detail": "Kneel, sit back toward heels, arms extended forward on floor. Breathe into your lower back.",
+                        "sets": "30s",
+                        "why": "Full posterior chain decompression. One of the best recovery stretches — nothing strenuous, pure release.",
+                    },
+                    {
+                        "name": "Deep Squat Hold",
+                        "detail": "Sink in and breathe. Relax the hips. Use a doorframe if needed.",
+                        "sets": "45s",
+                        "why": "Flexibility is built through frequency. Recovery days are underrated for hip and ankle progress.",
+                    },
+                    {
+                        "name": "Pigeon Pose",
+                        "detail": "Each side. Muscles are less guarded on rest days — you may find extra range today.",
+                        "sets": "45s/side",
+                        "why": "Hip rotator maintenance. Lower neural guard on recovery days often means deeper stretch available.",
+                    },
                 ],
             },
         ],
     },
 }
 
-WEEKLY_SCHEDULE = [
-    {"day": "Monday",    "type": "rest",     "note": "Full routine — strength + splits"},
-    {"day": "Tuesday",   "type": "easy",     "note": "Recovery — flex + splits"},
-    {"day": "Wednesday", "type": "climbing", "note": "Prehab → climb"},
-    {"day": "Thursday",  "type": "rest",     "note": "Full routine — strength + splits"},
-    {"day": "Friday",    "type": "easy",     "note": "Recovery — flex + splits"},
-    {"day": "Saturday",  "type": "climbing", "note": "Prehab → climb (skip if 1 session/wk)"},
-    {"day": "Sunday",    "type": None,       "note": "Full rest — nothing"},
-]
+# Rolling cycle — climbing days insert without advancing this
+CYCLE = ["training_a", "recovery", "training_b", "recovery", "flex", "rest"]
 
-DAY_ORDER = list(ROUTINES.keys())
+# Day types that have routines (rest has no exercises)
+DAY_ORDER = ["climbing", "training_a", "training_b", "flex", "recovery"]
+
+# Display info for rest (no routine, logged directly from main screen)
+REST_INFO = {
+    "label": "Rest Day",
+    "icon": "😴",
+    "color": "#555555",
+}
+
+CYCLE_LABELS = {
+    "training_a": "Training A",
+    "recovery":   "Recovery",
+    "training_b": "Training B",
+    "flex":       "Flex Day",
+    "rest":       "Rest",
+}

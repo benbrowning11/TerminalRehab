@@ -1,5 +1,4 @@
 import sqlite3
-import json
 import os
 from pathlib import Path
 from datetime import datetime
@@ -14,7 +13,8 @@ def _connect():
         CREATE TABLE IF NOT EXISTS completed_days (
             date TEXT PRIMARY KEY,
             day_type TEXT NOT NULL,
-            completed_at TEXT NOT NULL
+            completed_at TEXT NOT NULL,
+            cycle_index INTEGER
         )
     """)
     conn.execute("""
@@ -34,11 +34,35 @@ def get_completed_days():
     return {row[0]: row[1] for row in rows}
 
 
+def get_next_cycle_index():
+    """Return the cycle index to assign to the next completed non-climbing day."""
+    from routines import CYCLE
+    conn = _connect()
+    row = conn.execute(
+        "SELECT cycle_index FROM completed_days "
+        "WHERE cycle_index IS NOT NULL "
+        "ORDER BY completed_at DESC LIMIT 1"
+    ).fetchone()
+    conn.close()
+    if row is None:
+        return 0
+    return (row[0] + 1) % len(CYCLE)
+
+
+def get_suggested_type():
+    """Return the routine type suggested for today based on the cycle."""
+    from routines import CYCLE
+    return CYCLE[get_next_cycle_index()]
+
+
 def set_completed(date_key, day_type):
+    # Climbing days don't advance the cycle
+    cycle_index = None if day_type == "climbing" else get_next_cycle_index()
     conn = _connect()
     conn.execute(
-        "INSERT OR REPLACE INTO completed_days (date, day_type, completed_at) VALUES (?, ?, ?)",
-        (date_key, day_type, datetime.now().isoformat()),
+        "INSERT OR REPLACE INTO completed_days (date, day_type, completed_at, cycle_index) "
+        "VALUES (?, ?, ?, ?)",
+        (date_key, day_type, datetime.now().isoformat(), cycle_index),
     )
     conn.commit()
     conn.close()
@@ -50,15 +74,6 @@ def remove_completed(date_key):
     conn.execute("DELETE FROM checked_exercises WHERE id LIKE ?", (f"{date_key}-%",))
     conn.commit()
     conn.close()
-
-
-def is_exercise_checked(exercise_id):
-    conn = _connect()
-    row = conn.execute(
-        "SELECT checked FROM checked_exercises WHERE id = ?", (exercise_id,)
-    ).fetchone()
-    conn.close()
-    return bool(row and row[0])
 
 
 def get_checked_exercises(date_prefix):
@@ -94,11 +109,9 @@ def toggle_exercise(exercise_id):
 def get_streak():
     completed = get_completed_days()
     from datetime import date, timedelta
-
     count = 0
     d = date.today()
-    key = d.isoformat()
-    if key not in completed:
+    if d.isoformat() not in completed:
         d -= timedelta(days=1)
     while d.isoformat() in completed:
         count += 1
