@@ -24,15 +24,18 @@ sendit
 ```
 
 ### Main screen
-- `1` — Climbing day routine
-- `2` — Rest day routine  
-- `3` — Easy / recovery day
-- `w` — Weekly schedule
-- `c` — Calendar (GitHub-style)
+- `1` — Climbing day (pre-session prehab)
+- `2` — Training A (upper body, shoulder, wrist)
+- `3` — Training B (lower/core + elbow rehab)
+- `4` — Flex Day (full body stretch + splits)
+- `5` — Recovery (light mobility)
+- `r` — Log a rest day
+- `c` — Cycle view (rolling schedule)
+- `y` — Calendar (GitHub-style)
 - `q` — Quit
 
 ### Inside a routine
-- `j`/`k` — Move up/down
+- `j`/`k` — Move down/up
 - `space` — Toggle exercise complete
 - `i` — Show "Why this matters" for current exercise
 - `d` — Mark day as complete
@@ -59,9 +62,8 @@ No accounts, no servers, no sync — your data stays on your machine.
 
 ## Adding a new day type
 
-Edit `routines.py` and add a new entry to the `ROUTINES` dict. 
-Follow the same shape as the existing ones. Update `DAY_ORDER` 
-and `WEEKLY_SCHEDULE` if needed.
+Edit `routines.py` and add a new entry to the `ROUTINES` dict.
+Follow the same shape as existing ones. Update `DAY_ORDER` and `CYCLE` if needed.
 
 ## Files
 

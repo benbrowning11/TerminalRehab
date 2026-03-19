@@ -12,10 +12,15 @@ echo "  ⛰  SEND IT — climbing prehab & strength"
 echo "  Installing..."
 echo ""
 
-# Install textual if not present
-if ! python3 -c "import textual" 2>/dev/null; then
+# Set up a venv with textual
+VENV_DIR="$INSTALL_DIR/.venv"
+if [ ! -f "$VENV_DIR/bin/python3" ]; then
+    echo "  → Creating venv..."
+    python3 -m venv "$VENV_DIR"
+fi
+if ! "$VENV_DIR/bin/python3" -c "import textual" 2>/dev/null; then
     echo "  → Installing textual..."
-    pip install textual --break-system-packages -q
+    "$VENV_DIR/bin/pip" install textual -q
 fi
 
 # Create install directory
@@ -31,7 +36,7 @@ cp routines.py "$INSTALL_DIR/"
 cat > "$BIN_DIR/sendit" << 'LAUNCHER'
 #!/bin/bash
 cd "$HOME/.local/share/sendit"
-exec python3 sendit.py "$@"
+exec "$HOME/.local/share/sendit/.venv/bin/python3" sendit.py "$@"
 LAUNCHER
 chmod +x "$BIN_DIR/sendit"
 
