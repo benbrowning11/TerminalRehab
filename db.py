@@ -133,6 +133,33 @@ def get_year_data(year):
     return {row[0]: row[1] for row in rows}
 
 
+def get_best_streak():
+    from datetime import date
+    completed = get_completed_days()
+    if not completed:
+        return 0
+    dates = sorted(completed.keys())
+    best = current = 1
+    for i in range(1, len(dates)):
+        d1 = date.fromisoformat(dates[i - 1])
+        d2 = date.fromisoformat(dates[i])
+        if (d2 - d1).days == 1:
+            current += 1
+            best = max(best, current)
+        else:
+            current = 1
+    return best
+
+
+def get_type_counts():
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT day_type, COUNT(*) FROM completed_days GROUP BY day_type"
+    ).fetchall()
+    conn.close()
+    return {row[0]: row[1] for row in rows}
+
+
 def clear_all():
     conn = _connect()
     conn.execute("DELETE FROM completed_days")

@@ -31,6 +31,7 @@ mkdir -p "$BIN_DIR"
 cp sendit.py "$INSTALL_DIR/"
 cp db.py "$INSTALL_DIR/"
 cp routines.py "$INSTALL_DIR/"
+cp exercise_how.py "$INSTALL_DIR/"
 
 # Create launcher script
 cat > "$BIN_DIR/sendit" << 'LAUNCHER'
