@@ -1,0 +1,128 @@
+import sqlite3
+import json
+import os
+from pathlib import Path
+from datetime import datetime
+
+DB_PATH = Path(os.environ.get("SENDIT_DB", Path.home() / ".local" / "share" / "sendit" / "sendit.db"))
+
+
+def _connect():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS completed_days (
+            date TEXT PRIMARY KEY,
+            day_type TEXT NOT NULL,
+            completed_at TEXT NOT NULL
+        )
+    """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS checked_exercises (
+            id TEXT PRIMARY KEY,
+            checked INTEGER NOT NULL DEFAULT 1
+        )
+    """)
+    conn.commit()
+    return conn
+
+
+def get_completed_days():
+    conn = _connect()
+    rows = conn.execute("SELECT date, day_type FROM completed_days").fetchall()
+    conn.close()
+    return {row[0]: row[1] for row in rows}
+
+
+def set_completed(date_key, day_type):
+    conn = _connect()
+    conn.execute(
+        "INSERT OR REPLACE INTO completed_days (date, day_type, completed_at) VALUES (?, ?, ?)",
+        (date_key, day_type, datetime.now().isoformat()),
+    )
+    conn.commit()
+    conn.close()
+
+
+def remove_completed(date_key):
+    conn = _connect()
+    conn.execute("DELETE FROM completed_days WHERE date = ?", (date_key,))
+    conn.execute("DELETE FROM checked_exercises WHERE id LIKE ?", (f"{date_key}-%",))
+    conn.commit()
+    conn.close()
+
+
+def is_exercise_checked(exercise_id):
+    conn = _connect()
+    row = conn.execute(
+        "SELECT checked FROM checked_exercises WHERE id = ?", (exercise_id,)
+    ).fetchone()
+    conn.close()
+    return bool(row and row[0])
+
+
+def get_checked_exercises(date_prefix):
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT id FROM checked_exercises WHERE id LIKE ? AND checked = 1",
+        (f"{date_prefix}-%",),
+    ).fetchall()
+    conn.close()
+    return {row[0] for row in rows}
+
+
+def toggle_exercise(exercise_id):
+    conn = _connect()
+    row = conn.execute(
+        "SELECT checked FROM checked_exercises WHERE id = ?", (exercise_id,)
+    ).fetchone()
+    if row:
+        new_val = 0 if row[0] else 1
+        conn.execute(
+            "UPDATE checked_exercises SET checked = ? WHERE id = ?",
+            (new_val, exercise_id),
+        )
+    else:
+        conn.execute(
+            "INSERT INTO checked_exercises (id, checked) VALUES (?, 1)",
+            (exercise_id,),
+        )
+    conn.commit()
+    conn.close()
+
+
+def get_streak():
+    completed = get_completed_days()
+    from datetime import date, timedelta
+
+    count = 0
+    d = date.today()
+    key = d.isoformat()
+    if key not in completed:
+        d -= timedelta(days=1)
+    while d.isoformat() in completed:
+        count += 1
+        d -= timedelta(days=1)
+    return count
+
+
+def get_total():
+    return len(get_completed_days())
+
+
+def get_year_data(year):
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT date, day_type FROM completed_days WHERE date LIKE ?",
+        (f"{year}-%",),
+    ).fetchall()
+    conn.close()
+    return {row[0]: row[1] for row in rows}
+
+
+def clear_all():
+    conn = _connect()
+    conn.execute("DELETE FROM completed_days")
+    conn.execute("DELETE FROM checked_exercises")
+    conn.commit()
+    conn.close()
