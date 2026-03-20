@@ -1,13 +1,16 @@
 """
 Loads and assembles routine data from the data/ directory.
 
-Exercises are defined once in data/exercises.json.
-Routines and bonus sections reference exercises by ID, with optional field overrides:
+Exercises are defined in data/exercises/<id>.json with structured fields:
+  sets (int), duration (int|null, seconds), reps (int|null), sides (bool),
+  display (str|null), name, detail, why.
 
-  "exercise_id"                      → use canonical definition as-is
-  {"ref": "exercise_id", "sets": …}  → override specific fields
+Routines in data/routines/<id>.json reference exercises by ID with optional
+field overrides. Only these fields may be overridden:
+  sets, duration, reps, sides, display, detail, why
 
-Exports: ROUTINES, BONUS_SECTIONS, CYCLE, PRESLEEP_TYPES, DAY_ORDER, REST_INFO, CYCLE_LABELS
+Exports: ROUTINES, BONUS_SECTIONS, CYCLE, PRESLEEP_TYPES, DAY_ORDER, REST_INFO,
+         CYCLE_LABELS, exercise_sets_display
 """
 
 import json
@@ -15,23 +18,57 @@ from pathlib import Path
 
 _DATA = Path(__file__).parent / "data"
 
+_REQUIRED_EXERCISE_FIELDS = {"name", "detail", "why"}
+_ALLOWED_OVERRIDES = {"sets", "duration", "reps", "sides", "display", "detail", "why"}
+
 
 def _load(path):
     with open(path) as f:
         return json.load(f)
 
 
+def _load_exercises(data_dir):
+    library = {}
+    ex_dir = data_dir / "exercises"
+    if not ex_dir.is_dir():
+        raise FileNotFoundError(f"Exercises directory not found: {ex_dir}")
+    for path in sorted(ex_dir.glob("*.json")):
+        ex = _load(path)
+        _validate_exercise(path.stem, ex)
+        library[path.stem] = ex
+    return library
+
+
+def _validate_exercise(key, ex):
+    missing = _REQUIRED_EXERCISE_FIELDS - ex.keys()
+    if missing:
+        raise ValueError(f"Exercise {key!r} is missing required fields: {sorted(missing)}")
+    for field in ("sets", "duration", "reps"):
+        if field in ex and ex[field] is not None and not isinstance(ex[field], int):
+            raise ValueError(f"Exercise {key!r}: field {field!r} must be int or null, got {ex[field]!r}")
+    if "sides" in ex and not isinstance(ex.get("sides"), bool):
+        raise ValueError(f"Exercise {key!r}: field 'sides' must be bool, got {ex['sides']!r}")
+
+
 def _resolve_exercise(ref, library):
     """Merge an exercise ref (string or override dict) with the library entry."""
     if isinstance(ref, str):
-        key = ref
-        overrides = {}
+        key, overrides = ref, {}
     else:
         key = ref["ref"]
         overrides = {k: v for k, v in ref.items() if k != "ref"}
+        invalid = set(overrides) - _ALLOWED_OVERRIDES
+        if invalid:
+            raise ValueError(
+                f"Exercise ref {key!r}: invalid override fields: {sorted(invalid)}. "
+                f"Allowed: {sorted(_ALLOWED_OVERRIDES)}"
+            )
 
     if key not in library:
-        raise KeyError(f"Exercise not found in library: {key!r}")
+        raise KeyError(
+            f"Exercise {key!r} not found. "
+            f"Available: {sorted(library)}"
+        )
 
     return {**library[key], **overrides}
 
@@ -44,8 +81,36 @@ def _resolve_section(raw_section, library):
     }
 
 
+def exercise_sets_display(ex):
+    """Generate a human-readable sets/reps/duration string for display."""
+    if ex.get("display"):
+        return ex["display"]
+    sets = ex.get("sets") or 1
+    duration = ex.get("duration")
+    reps = ex.get("reps")
+    sides = ex.get("sides", False)
+    side_label = "/side" if sides else ""
+
+    if duration:
+        mins, secs = divmod(duration, 60)
+        if mins and not secs:
+            dur_str = f"{mins} min"
+        else:
+            dur_str = f"{duration}s"
+        if sets > 1:
+            return f"{sets}×{dur_str}{side_label}"
+        else:
+            return f"{dur_str}{side_label}"
+    elif reps:
+        if sets > 1:
+            return f"{sets}×{reps}{side_label}"
+        else:
+            return f"{reps}{side_label}"
+    return None
+
+
 def _build():
-    library = _load(_DATA / "exercises.json")
+    library = _load_exercises(_DATA)
 
     bonus_sections = {
         key: _resolve_section(section, library)
@@ -72,8 +137,8 @@ def _build():
 
 ROUTINES, BONUS_SECTIONS, _config = _build()
 
-CYCLE         = _config["cycle"]
+CYCLE          = _config["cycle"]
 PRESLEEP_TYPES = _config["presleep_types"]
-DAY_ORDER     = _config["day_order"]
-REST_INFO     = _config["rest_info"]
-CYCLE_LABELS  = _config["cycle_labels"]
+DAY_ORDER      = _config["day_order"]
+REST_INFO      = _config["rest_info"]
+CYCLE_LABELS   = _config["cycle_labels"]

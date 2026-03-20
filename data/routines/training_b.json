@@ -29,7 +29,7 @@
       "exercises": [
         {
           "ref": "deep_squat_hold",
-          "sets": "60s",
+          "duration": 60,
           "detail": "Feet wide, toes out. Sink deep, elbows push knees out from inside. Breathe and let it open.",
           "why": "Hip and ankle mobility for high feet and heel hooks. Progress is measured in how upright you can stay."
         },

@@ -8,11 +8,11 @@ from textual.reactive import reactive
 from rich.text import Text
 
 import db
-from routines import ROUTINES, BONUS_SECTIONS
+from routines import ROUTINES, BONUS_SECTIONS, exercise_sets_display
 from exercise_how import HOW_TO
 from helpers import today_key
 from screens.info import InfoScreen
-from screens.timer import TimerScreen, parse_timer_phases
+from screens.timer import TimerScreen, exercise_timer_phases
 
 
 class RoutineScreen(Screen):
@@ -132,7 +132,7 @@ class RoutineScreen(Screen):
         if not item or item["type"] != "exercise":
             return
         ex = item["exercise"]
-        phases = parse_timer_phases(ex.get("sets"))
+        phases = exercise_timer_phases(ex)
         if not phases:
             return
         self.app.push_screen(TimerScreen(ex["name"], ex.get("detail", ""), phases))
@@ -210,8 +210,9 @@ class RoutineScreen(Screen):
                 text.append(prefix)
                 text.append(f"[{check}] ", style=check_style)
                 text.append(f"{ex['name']}", style=name_style)
-                if ex.get("sets"):
-                    text.append(f"  {ex['sets']}", style=color)
+                sets_str = exercise_sets_display(ex)
+                if sets_str:
+                    text.append(f"  {sets_str}", style=color)
                 text.append("\n")
                 if is_cursor:
                     text.append(f"       {ex['detail']}\n", style="dim italic")

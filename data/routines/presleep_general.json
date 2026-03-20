@@ -10,7 +10,7 @@
       "exercises": [
         {
           "ref": "neck_lateral_stretch",
-          "sets": "30s/side",
+          "duration": 30,
           "detail": "Ear toward shoulder, let the weight of your hand add a gentle pull. 30s each side. No forcing.",
           "why": "Upper trap tension from sitting accumulates silently all day. Release it now and you will sleep with your shoulders lower."
         },
@@ -33,19 +33,19 @@
       "exercises": [
         {
           "ref": "deep_squat_hold",
-          "sets": "60s",
+          "duration": 60,
           "detail": "Sink slowly, hold a doorframe. Close your eyes. Breathe into the hips. No effort — just weight and gravity.",
           "why": "Releases accumulated tension in the hips, lower back, and ankles. Longer holds before sleep drive more release than rushed reps."
         },
         {
           "ref": "pigeon_pose",
-          "sets": "90s/side",
+          "duration": 90,
           "detail": "Bring one shin across, lower all the way down. Close your eyes. Breathe. Stay longer than usual — you have the time.",
           "why": "The hip rotators hold tension invisibly all day. Sleep gives no opportunity to release it — this does."
         },
         {
           "ref": "standing_forward_fold",
-          "sets": "60s",
+          "duration": 60,
           "why": "Full posterior chain decompression. The weight of the upper body gently tractions the whole spine."
         }
       ]
@@ -61,7 +61,7 @@
         },
         {
           "ref": "childs_pose",
-          "sets": "90s",
+          "duration": 90,
           "detail": "Final hold. Arms forward. Eyes closed. Breathe slow and deep. Stay as long as you like.",
           "why": "Ending here — held long — makes the transition to sleep easier. There is nothing more to do."
         }

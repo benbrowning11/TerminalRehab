@@ -11,7 +11,7 @@
         "chin_tucks",
         {
           "ref": "neck_lateral_stretch",
-          "sets": "30s/side",
+          "duration": 30,
           "detail": "Ear toward shoulder, hand on top of head for gentle added pressure. Other hand pressed toward the floor to anchor the shoulder.",
           "why": "Releases upper trap tension from keyboard posture — the main muscle driving the neck hunch."
         },
@@ -40,7 +40,7 @@
         },
         {
           "ref": "prayer_stretch_reverse",
-          "sets": "2×30s",
+          "duration": 30,
           "detail": "Palms together, push down. Then backs of hands together, push up. 30s each.",
           "why": "Consistent wrist stretching is how you stay ahead of dorsal wrist pain from climbing and typing combined."
         },
@@ -58,7 +58,7 @@
         "posterior_pelvic_tilt",
         {
           "ref": "kneeling_hip_flexor_stretch",
-          "sets": "60s/side",
+          "duration": 60,
           "detail": "Rear knee down, front foot flat. Tuck pelvis under hard (posterior tilt), lean forward gently. Feel it deep in the front of the rear hip.",
           "why": "Tight hip flexors are the primary cause of anterior pelvic tilt — they pull the pelvis forward. Long holds here are what move the needle."
         },
@@ -72,7 +72,7 @@
         },
         {
           "ref": "pigeon_pose",
-          "sets": "60s/side",
+          "duration": 60,
           "detail": "Front shin across the mat, rear leg extended back. Fold forward over the front shin. Breathe into the hip.",
           "why": "Tight hip rotators contribute to anterior tilt and limit climbing hip turnout. The two are connected."
         }

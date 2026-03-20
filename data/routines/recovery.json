@@ -20,13 +20,13 @@
         },
         {
           "ref": "finger_extensor_band",
-          "sets": "2×15/hand",
+          "sets": 2,
           "detail": "Light version — just 2 sets today.",
           "why": "These recover fast. Even on rest days, a light set maintains the flexor/extensor balance that protects your wrist."
         },
         {
           "ref": "dorsal_wrist_mobilisation",
-          "sets": "2×20s",
+          "sets": 2,
           "detail": "Back of hand on table, press down gently. Hold without forcing it.",
           "why": "Stretch only today — maintains joint capsule pliability between sessions without adding stress."
         }
@@ -59,7 +59,7 @@
         "cat_cow",
         {
           "ref": "childs_pose",
-          "sets": "30s",
+          "duration": 30,
           "detail": "Kneel, sit back toward heels, arms extended forward on floor. Breathe into your lower back.",
           "why": "Full posterior chain decompression. One of the best recovery stretches — nothing strenuous, pure release."
         },

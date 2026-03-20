@@ -1,5 +1,3 @@
-import re
-
 from textual.binding import Binding
 from textual.screen import ModalScreen
 from textual.widgets import Static
@@ -9,45 +7,24 @@ from rich.text import Text
 PREP_SECONDS = 5
 
 
-def parse_timer_phases(sets_str):
+def exercise_timer_phases(ex):
     """Return [(label, seconds), ...] or None if not a timed exercise."""
-    if not sets_str:
+    duration = ex.get("duration")
+    if not duration:
         return None
-    s = sets_str.strip().lower().replace(" ", "")
+    sets = ex.get("sets") or 1
+    sides = ex.get("sides", False)
 
-    # "90s/side", "30s/side"
-    m = re.match(r'^(\d+)s/side$', s)
-    if m:
-        secs = int(m.group(1))
-        return [("Left side", secs), ("Right side", secs)]
-
-    # "2min"
-    m = re.match(r'^(\d+)min$', s)
-    if m:
-        return [("Hold", int(m.group(1)) * 60)]
-
-    # "90s"
-    m = re.match(r'^(\d+)s$', s)
-    if m:
-        return [("Hold", int(m.group(1)))]
-
-    # "3×20s" or "3x20s"
-    m = re.match(r'^(\d+)[x×](\d+)s$', s)
-    if m:
-        reps, secs = int(m.group(1)), int(m.group(2))
-        return [(f"Set {i + 1} of {reps}", secs) for i in range(reps)]
-
-    # "3×20s/side"
-    m = re.match(r'^(\d+)[x×](\d+)s/side$', s)
-    if m:
-        reps, secs = int(m.group(1)), int(m.group(2))
-        phases = []
-        for i in range(reps):
-            phases.append((f"Set {i + 1} — Left", secs))
-            phases.append((f"Set {i + 1} — Right", secs))
-        return phases
-
-    return None
+    phases = []
+    for s in range(sets):
+        prefix = f"Set {s + 1} of {sets} — " if sets > 1 else ""
+        if sides:
+            phases.append((f"{prefix}Left side", duration))
+            phases.append((f"{prefix}Right side", duration))
+        else:
+            label = prefix.rstrip(" — ") if prefix else "Hold"
+            phases.append((label, duration))
+    return phases or None
 
 
 class TimerScreen(ModalScreen):
