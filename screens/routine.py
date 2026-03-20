@@ -135,7 +135,7 @@ class RoutineScreen(Screen):
         phases = exercise_timer_phases(ex)
         if not phases:
             return
-        self.app.push_screen(TimerScreen(ex["name"], ex.get("detail", ""), phases))
+        self.app.push_screen(TimerScreen(ex, phases))
 
     def action_show_info(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None

@@ -1,7 +1,10 @@
 from textual.binding import Binding
+from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import ModalScreen
-from textual.widgets import Static
+from textual.widgets import Static, Digits
 from rich.text import Text
+
+from exercise_how import HOW_TO
 
 
 PREP_SECONDS = 5
@@ -32,13 +35,55 @@ class TimerScreen(ModalScreen):
     TimerScreen {
         align: center middle;
     }
-    #timer-box {
-        width: 58;
-        height: 24;
+    #timer-layout {
+        width: 120;
+        height: 38;
         border: round #555555;
         background: $surface;
-        padding: 1 3;
+    }
+    #timer-left {
+        width: 1fr;
+        height: 100%;
+        align: center middle;
+        background: #1a1f2e;
+        border-right: solid #333333;
+    }
+    #timer-right {
+        width: 1fr;
+        height: 100%;
+        padding: 1 2;
+    }
+    #phase-label {
+        width: 100%;
+        text-align: center;
         content-align: center middle;
+        background: transparent;
+    }
+    #timer-digits {
+        width: 100%;
+        text-align: center;
+        content-align: center middle;
+        margin: 1 0;
+        background: transparent;
+    }
+    #timer-status {
+        width: 100%;
+        text-align: center;
+        content-align: center middle;
+        background: transparent;
+    }
+    #timer-dots {
+        width: 100%;
+        text-align: center;
+        content-align: center middle;
+        margin: 1 0;
+        background: transparent;
+    }
+    #timer-hint {
+        width: 100%;
+        text-align: center;
+        content-align: center middle;
+        background: transparent;
     }
     """
 
@@ -48,23 +93,53 @@ class TimerScreen(ModalScreen):
         Binding("q", "close_timer", "Close"),
     ]
 
-    def __init__(self, exercise_name, detail, phases):
+    def __init__(self, exercise, phases):
         super().__init__()
-        self.exercise_name = exercise_name
-        self.detail = detail
+        self.exercise = exercise
+        self.exercise_name = exercise["name"]
+        self.detail = exercise.get("detail", "")
         self.phases = phases
         self.phase_idx = 0
         self.remaining = phases[0][1]
         self.is_prep = False
-        self.paused = False
+        self.paused = True
         self.complete = False
 
     def compose(self):
-        yield Static(id="timer-box")
+        with Horizontal(id="timer-layout"):
+            with Vertical(id="timer-left"):
+                yield Static("", id="phase-label")
+                yield Digits("0:00", id="timer-digits")
+                yield Static("", id="timer-status")
+                yield Static("", id="timer-dots")
+                yield Static("", id="timer-hint")
+            with VerticalScroll(id="timer-right", can_focus=False):
+                yield Static(id="timer-info-panel")
 
     def on_mount(self):
+        self._render_info_panel()
         self.refresh_display()
         self.set_interval(1.0, self._tick)
+
+    def _render_info_panel(self):
+        ex = self.exercise
+        text = Text("\n")
+        text.append(f"{ex['name']}\n", style="bold")
+        if ex.get("sets"):
+            text.append(f"{ex['sets']}\n", style="bold #c4895a")
+        text.append("\n")
+
+        text.append("HOW TO DO IT\n", style="bold white")
+        text.append("─────────────────────────────────────────\n", style="#555555")
+        how = HOW_TO.get(ex["name"], ex.get("detail", "No instructions available yet."))
+        for line in how.splitlines():
+            text.append(f"{line}\n")
+        text.append("\n")
+
+        text.append("WHY THIS MATTERS\n", style="bold #c4895a")
+        text.append("─────────────────────────────────────────\n", style="#c4895a")
+        text.append(f"{ex.get('why', '')}\n\n")
+        self.query_one("#timer-info-panel").update(text)
 
     def _tick(self):
         if self.paused or self.complete:
@@ -108,7 +183,8 @@ class TimerScreen(ModalScreen):
         m, s = divmod(max(secs, 0), 60)
         return f"{m}:{s:02d}"
 
-    def _dots(self, t):
+    def _dots(self):
+        t = Text(justify="center")
         for i in range(len(self.phases)):
             if i > 0:
                 t.append("   ")
@@ -118,59 +194,51 @@ class TimerScreen(ModalScreen):
                 t.append("●", style="bold white")
             else:
                 t.append("○", style="dim")
+        return t
 
     def refresh_display(self):
-        t = Text(justify="center")
+        digits = self.query_one("#timer-digits", Digits)
+        phase_label = self.query_one("#phase-label", Static)
+        status = self.query_one("#timer-status", Static)
+        dots = self.query_one("#timer-dots", Static)
+        hint = self.query_one("#timer-hint", Static)
 
         if self.complete:
-            t.append("\n\n")
-            t.append("✓  Complete!\n", style="bold green")
-            t.append("\n")
-            t.append(f"{self.exercise_name}\n", style="bold")
-            t.append("\n\n\n")
-            t.append("[space] close   [q] close", style="dim")
+            phase_label.update(Text("✓  Complete!", style="bold green", justify="center"))
+            digits.update("0:00")
+            digits.styles.color = "green"
+            status.update("")
+            dots.update("")
+            hint.update(Text("[space] close   [q] close", style="dim", justify="center"))
 
         elif self.is_prep:
             next_label = self.phases[self.phase_idx][0]
-            t.append("\n")
-            t.append(f"{next_label}\n", style="bold #c4895a")
-            t.append("\n")
-            t.append("Get ready\n", style="dim")
-            t.append("\n")
-            t.append(f"{self.remaining}\n", style="bold white")
-            t.append("\n")
-            self._dots(t)
-            t.append("\n\n")
-            t.append(f"{self.exercise_name}\n", style="bold")
-            if self.detail:
-                t.append(f"{self.detail}\n", style="dim italic")
-            t.append("\n")
-            t.append("[space] start now   [q] close", style="dim")
+            phase_label.update(Text(next_label, style="bold #c4895a", justify="center"))
+            digits.update(str(self.remaining))
+            digits.styles.color = "white"
+            status.update(Text("Get ready", style="dim", justify="center"))
+            dots.update(self._dots())
+            hint.update(Text("[space] start now   [q] close", style="dim", justify="center"))
 
         else:
-            phase_label = self.phases[self.phase_idx][0]
+            label = self.phases[self.phase_idx][0]
             time_str = self._fmt(self.remaining)
+
             if self.remaining <= 5:
-                time_style = "bold red"
+                color = "red"
             elif self.remaining <= 15:
-                time_style = "bold yellow"
+                color = "yellow"
             else:
-                time_style = "bold green"
+                color = "green"
 
-            t.append("\n")
-            t.append(f"{phase_label}\n", style="bold #7a8bb8")
-            t.append("\n")
+            phase_label.update(Text(label, style="bold #7a8bb8", justify="center"))
+            digits.update(time_str)
+            digits.styles.color = color
+
             if self.paused:
-                t.append(f"{time_str}  PAUSED\n", style=time_style)
+                status.update(Text("PAUSED — press space to start", style="bold yellow", justify="center"))
             else:
-                t.append(f"{time_str}\n", style=time_style)
-            t.append("\n")
-            self._dots(t)
-            t.append("\n\n")
-            t.append(f"{self.exercise_name}\n", style="bold")
-            if self.detail:
-                t.append(f"{self.detail}\n", style="dim italic")
-            t.append("\n")
-            t.append("[space] pause   [q] close", style="dim")
+                status.update("")
 
-        self.query_one("#timer-box").update(t)
+            dots.update(self._dots())
+            hint.update(Text("[space] pause   [q] close", style="dim", justify="center"))
