@@ -1,12 +1,12 @@
-# SEND IT
+# TerminalRehab
 
 Climbing prehab & strength tracker. A keyboard-driven TUI built for Omarchy.
 
 ## Install
 
 ```bash
-git clone <your-repo> sendit
-cd sendit
+git clone <your-repo> terminalrehab
+cd terminalrehab
 chmod +x install.sh
 ./install.sh
 ```
@@ -14,13 +14,13 @@ chmod +x install.sh
 Or just run directly:
 ```bash
 pip install textual --break-system-packages
-python3 sendit.py
+python3 terminalrehab.py
 ```
 
 ## Usage
 
 ```
-sendit
+terminalrehab
 ```
 
 ### Main screen
@@ -50,14 +50,14 @@ sendit
 Add to `~/.config/hypr/hyprland.conf`:
 
 ```conf
-bind = $mainMod SHIFT, S, exec, alacritty -e sendit
+bind = $mainMod SHIFT, S, exec, alacritty -e terminalrehab
 ```
 
-Then `Super+Shift+S` opens SEND IT.
+Then `Super+Shift+S` opens TerminalRehab.
 
 ## Data
 
-Stored locally in `~/.local/share/sendit/sendit.db` (SQLite). 
+Stored locally in `~/.local/share/terminalrehab/terminalrehab.db` (SQLite).
 No accounts, no servers, no sync — your data stays on your machine.
 
 ## Adding a new day type
@@ -68,8 +68,8 @@ Follow the same shape as existing ones. Update `DAY_ORDER` and `CYCLE` if needed
 ## Files
 
 ```
-sendit.py      — Main TUI app (Textual)
-routines.py    — All exercise data and weekly schedule
-db.py          — SQLite storage layer
-install.sh     — Installer for Omarchy
+terminalrehab.py  — Main TUI app (Textual)
+routines.py       — All exercise data and weekly schedule
+db.py             — SQLite storage layer
+install.sh        — Installer for Omarchy
 ```

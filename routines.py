@@ -1,5 +1,5 @@
 """
-Routine definitions for SEND IT.
+Routine definitions for TerminalRehab.
 
 5 active day types: climbing, training_a, training_b, flex, recovery
 CYCLE defines the rolling schedule — climbing inserts without advancing it.
@@ -504,6 +504,240 @@ ROUTINES = {
         ],
     },
 
+    "presleep_general": {
+        "label": "General Wind-Down",
+        "subtitle": "Full body release — decompress, breathe, let the day go",
+        "icon": "🌙",
+        "color": "#7a8bb8",
+        "sections": [
+            {
+                "title": "Upper Body Release",
+                "time": "6 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Neck Lateral Stretch",
+                        "detail": "Ear toward shoulder, let the weight of your hand add a gentle pull. 30s each side. No forcing.",
+                        "sets": "30s/side",
+                        "why": "Upper trap tension from sitting accumulates silently all day. Release it now and you will sleep with your shoulders lower.",
+                    },
+                    {
+                        "name": "Upper Back Cat-Cow",
+                        "detail": "Hands and knees. Round only the upper and mid back — not the lower. One slow breath per rep.",
+                        "sets": "10 slow reps",
+                        "why": "Decompresses the thoracic discs after hours upright. Slow movement activates the parasympathetic nervous system.",
+                    },
+                    {
+                        "name": "Chest/Pec Stretch",
+                        "detail": "Arm at 90° in a doorframe, lean gently into the stretch. Try all three heights. Breathe into the opening.",
+                        "sets": "30s/side",
+                        "why": "The chest closes all day at a desk. Opening it before bed allows fuller, slower breathing — the foundation of deep sleep.",
+                    },
+                    {
+                        "name": "Child's Pose",
+                        "detail": "Sit back toward heels, arms forward on the floor. Breathe slowly into your lower back. Feel it expand with each inhale.",
+                        "sets": "60s",
+                        "why": "The body knows this shape as rest. The gentle forward fold signals safety to the nervous system.",
+                    },
+                ],
+            },
+            {
+                "title": "Hips & Lower Body",
+                "time": "8 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Deep Squat Hold",
+                        "detail": "Sink slowly, hold a doorframe. Close your eyes. Breathe into the hips. No effort — just weight and gravity.",
+                        "sets": "60s",
+                        "why": "Releases accumulated tension in the hips, lower back, and ankles. Longer holds before sleep drive more release than rushed reps.",
+                    },
+                    {
+                        "name": "Pigeon Pose",
+                        "detail": "Bring one shin across, lower all the way down. Close your eyes. Breathe. Stay longer than usual — you have the time.",
+                        "sets": "90s/side",
+                        "why": "The hip rotators hold tension invisibly all day. Sleep gives no opportunity to release it — this does.",
+                    },
+                    {
+                        "name": "Standing Forward Fold",
+                        "detail": "Hinge from hips, let everything hang completely. Head, neck, arms — fully loose. Breathe out to go deeper.",
+                        "sets": "60s",
+                        "why": "Full posterior chain decompression. The weight of the upper body gently tractions the whole spine.",
+                    },
+                ],
+            },
+            {
+                "title": "Final Release",
+                "time": "3 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Cat-Cow",
+                        "detail": "Full spine — tailbone to neck. Slow breath with each movement. Soften everything that was tight.",
+                        "sets": "10 slow reps",
+                        "why": "A gentle bookend that moves every vertebra slowly. Signals the body that the day is done.",
+                    },
+                    {
+                        "name": "Child's Pose",
+                        "detail": "Final hold. Arms forward. Eyes closed. Breathe slow and deep. Stay as long as you like.",
+                        "sets": "90s",
+                        "why": "Ending here — held long — makes the transition to sleep easier. There is nothing more to do.",
+                    },
+                ],
+            },
+        ],
+    },
+
+    "presleep_splits": {
+        "label": "Splits Progression",
+        "subtitle": "Flexibility before bed — long passive holds drive real gains overnight",
+        "icon": "🌙",
+        "color": "#7a8bb8",
+        "sections": [
+            {
+                "title": "Hip Flexors",
+                "time": "8 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Kneeling Hip Flexor Stretch",
+                        "detail": "Rear knee down. Tuck the pelvis under hard — this is the key. Lean forward gently. Deepen with each exhale.",
+                        "sets": "90s/side",
+                        "why": "Tight hip flexors are the number one limiter for front splits. The pelvic tuck is non-negotiable — without it you stretch the quad, not the flexor. Before sleep the nervous system is quieter — use that.",
+                    },
+                    {
+                        "name": "Half Splits",
+                        "detail": "From the lunge, shift hips back and straighten the front leg. Flat back — hinge from the hips, not by rounding. Walk hands forward.",
+                        "sets": "90s/side",
+                        "why": "Hamstring flexibility in the exact position that transfers to front splits. The body is less guarded before sleep — you will find more range here than in the morning.",
+                    },
+                ],
+            },
+            {
+                "title": "Hamstrings & Adductors",
+                "time": "8 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Seated Hamstring Stretch",
+                        "detail": "One leg straight, one foot to inner thigh. Sit tall first, then hinge from hips. Keep the back flat — stop before it rounds.",
+                        "sets": "90s/side",
+                        "why": "Targets the hamstring from a different angle than half splits — together they cover the full muscle length. Longer holds before bed drive more connective tissue adaptation.",
+                    },
+                    {
+                        "name": "Frog Stretch",
+                        "detail": "Hands and knees, slide knees wide, feet out in line. Lower hips toward the floor on forearms. Breathe and let gravity work.",
+                        "sets": "2 min",
+                        "why": "The primary adductor stretch for middle splits. Two minutes here is where real gains come from. Do not bounce or force.",
+                    },
+                    {
+                        "name": "Pancake Stretch",
+                        "detail": "Legs wide in a V, sit tall, hinge from hips with a flat back. Walk hands forward on the floor. Stop before the back rounds.",
+                        "sets": "90s",
+                        "why": "Adductors and hamstrings simultaneously — the two groups that limit middle splits. Progress is slow but it comes with consistency.",
+                    },
+                ],
+            },
+            {
+                "title": "Split Holds",
+                "time": "8 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Front Split Progression",
+                        "detail": "Slide into your deepest front split, hands on the floor beside your hips. Breathe and hold at true end range. Square your hips.",
+                        "sets": "90s/side",
+                        "why": "Time at end range is what changes tissue. 90 seconds before sleep — when muscles are less guarded — is worth more than 30 seconds during the day.",
+                    },
+                    {
+                        "name": "Middle Split Progression",
+                        "detail": "Slide feet wide, support with hands on the floor. Sink slowly. Keep the torso upright. Hold your true end range.",
+                        "sets": "2 min",
+                        "why": "The payoff for all the adductor work above. Two minutes here, consistently, is what moves the needle. Even small nightly gains compound fast.",
+                    },
+                ],
+            },
+        ],
+    },
+
+    "presleep_upper": {
+        "label": "Upper Body Flexibility",
+        "subtitle": "Shoulders, chest, neck and thoracic — undo the day's desk posture",
+        "icon": "🌙",
+        "color": "#7a8bb8",
+        "sections": [
+            {
+                "title": "Neck & Chest",
+                "time": "7 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Neck Lateral Stretch",
+                        "detail": "Ear toward shoulder, gentle hand pressure on top of head. Other hand pressed toward the floor to anchor the shoulder down. 45s each side.",
+                        "sets": "45s/side",
+                        "why": "The upper traps shorten all day from keyboard posture. Longer holds before sleep give time for the nervous system to stop guarding — you'll access more range.",
+                    },
+                    {
+                        "name": "Chest/Pec Stretch",
+                        "detail": "Arm at 90° in doorframe, lean gently into the stretch. Hold at all three heights — shoulder, above, below. Breathe into each position.",
+                        "sets": "45s/side",
+                        "why": "Tight pecs pull the shoulders into internal rotation and feed into impingement. This is the direct antidote to a day at a desk or on a wall.",
+                    },
+                    {
+                        "name": "Lat & Shoulder Stretch",
+                        "detail": "Kneel facing a wall, both hands on the wall at chest height. Sink your chest toward the floor. Let gravity do the work.",
+                        "sets": "60s",
+                        "why": "Tight lats are one of the most common causes of shoulder impingement in climbers. Extended hold before sleep allows deeper release than a quick daytime stretch.",
+                    },
+                ],
+            },
+            {
+                "title": "Thoracic Spine",
+                "time": "7 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Thoracic Rotation",
+                        "detail": "Seated, hand behind head. Rotate your elbow toward the ceiling. Hold 2s at top. The movement comes from mid-back — not lower back.",
+                        "sets": "15/side",
+                        "why": "A stiff thoracic spine compensates through the shoulder and lower back. Consistent nightly rotation work is the most effective way to reclaim this range.",
+                    },
+                    {
+                        "name": "Upper Back Cat-Cow",
+                        "detail": "Hands and knees. Round only the upper and mid back to the ceiling, then drop it toward the floor. Isolate the thoracic spine. One breath per rep.",
+                        "sets": "12 slow reps",
+                        "why": "Active thoracic mobility through the full range. Slow repetition before sleep builds the movement pattern while reinforcing the parasympathetic response.",
+                    },
+                    {
+                        "name": "Child's Pose",
+                        "detail": "Sit back toward heels, arms extended forward. Let the upper back round gently. Breathe into the space between your shoulder blades.",
+                        "sets": "90s",
+                        "why": "Decompresses the thoracic spine from end-range extension into full flexion — the opposite of sitting. The long hold lets the erectors fully release.",
+                    },
+                ],
+            },
+            {
+                "title": "Wrist & Forearm",
+                "time": "5 min",
+                "bonus": False,
+                "exercises": [
+                    {
+                        "name": "Prayer Stretch & Reverse",
+                        "detail": "Palms together, lower toward waist. Then backs of hands together, raise toward chest. 30s each direction. Breathe.",
+                        "sets": "30s each",
+                        "why": "Climbers and keyboard users both accumulate flexor tightness. Consistent nightly stretching is how you stay ahead of it without needing physiotherapy.",
+                    },
+                    {
+                        "name": "Dorsal Wrist Mobilisation",
+                        "detail": "Back of hand flat on a table, fingers toward you. Lean your bodyweight gently forward. Hold without forcing. Try a few different hand angles.",
+                        "sets": "3×20s",
+                        "why": "Opens the dorsal wrist capsule that gets compressed during slopers, crimps, and typing. One of the highest-value daily habits for wrist longevity.",
+                    },
+                ],
+            },
+        ],
+    },
+
     "recovery": {
         "label": "Recovery Day",
         "subtitle": "Light movement and prehab maintenance — no strain",
@@ -604,8 +838,11 @@ ROUTINES = {
 # Rolling cycle — climbing days insert without advancing this
 CYCLE = ["training_a", "recovery", "training_b", "recovery", "flex", "rest"]
 
+# Presleep subtypes — shown via the night menu, not numbered on main screen
+PRESLEEP_TYPES = ["presleep_general", "presleep_splits", "presleep_upper"]
+
 # Day types that have routines (rest has no exercises)
-DAY_ORDER = ["climbing", "training_a", "training_b", "flex", "recovery"]
+DAY_ORDER = ["climbing", "training_a", "training_b", "flex", "recovery"] + PRESLEEP_TYPES
 
 # Display info for rest (no routine, logged directly from main screen)
 REST_INFO = {
@@ -615,9 +852,12 @@ REST_INFO = {
 }
 
 CYCLE_LABELS = {
-    "training_a": "Training A",
-    "recovery":   "Recovery",
-    "training_b": "Training B",
-    "flex":       "Flex Day",
-    "rest":       "Rest",
+    "training_a":     "Training A",
+    "recovery":       "Recovery",
+    "training_b":     "Training B",
+    "flex":           "Flex Day",
+    "rest":           "Rest",
+    "presleep_general": "General Wind-Down",
+    "presleep_splits":  "Splits Progression",
+    "presleep_upper":   "Upper Body Flexibility",
 }

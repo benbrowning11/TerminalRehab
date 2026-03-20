@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-SEND IT — climbing prehab & strength tracker
+TerminalRehab — climbing prehab & strength tracker
 A keyboard-driven TUI for Omarchy / Hyprland
 """
 
+import subprocess
 from datetime import date, timedelta
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -14,7 +15,7 @@ from textual.reactive import reactive
 from rich.text import Text
 
 import db
-from routines import ROUTINES, CYCLE, DAY_ORDER, REST_INFO, CYCLE_LABELS
+from routines import ROUTINES, CYCLE, DAY_ORDER, REST_INFO, CYCLE_LABELS, PRESLEEP_TYPES
 from exercise_how import HOW_TO
 
 # ── Helpers ──────────────────────────────────────────────────
@@ -307,6 +308,7 @@ class RoutineScreen(Screen):
     ]
 
     cursor = reactive(0)
+    _elapsed = reactive(0)
 
     def __init__(self, day_type):
         super().__init__()
@@ -343,6 +345,24 @@ class RoutineScreen(Screen):
         while self.cursor < len(self.flat_items) and self._non_selectable(self.flat_items[self.cursor]):
             self.cursor += 1
         self.refresh_display()
+        db.set_session_type(self.date_key, self.day_type)
+        self.set_interval(1.0, self._tick_timer)
+        try:
+            self._inhibit_proc = subprocess.Popen(
+                ["systemd-inhibit", "--what=idle:sleep", "--who=Send",
+                 "--why=Exercise in progress", "--mode=block", "sleep", "infinity"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            self._inhibit_proc = None
+
+    def _tick_timer(self):
+        self._elapsed += 1
+        self.refresh_display()
+
+    def on_unmount(self):
+        if getattr(self, "_inhibit_proc", None):
+            self._inhibit_proc.terminate()
 
     def on_resize(self):
         self.query_one("#routine-right").display = self.size.width >= 100
@@ -370,8 +390,10 @@ class RoutineScreen(Screen):
     def action_toggle_check(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
         if item and item["type"] == "exercise":
+            was_checked = item["id"] in db.get_checked_exercises(self.date_key)
             db.toggle_exercise(item["id"])
-            self.action_cursor_down()  # auto-advance to next
+            if not was_checked:
+                self.action_cursor_down()  # auto-advance only when checking
 
     def action_show_info(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
@@ -400,10 +422,15 @@ class RoutineScreen(Screen):
         total_core = len(core_items)
         total_bonus = len(bonus_items)
 
+        mins, secs = divmod(self._elapsed, 60)
+        hrs, mins = divmod(mins, 60)
+        timer_str = f"{hrs}:{mins:02d}:{secs:02d}" if hrs else f"{mins:02d}:{secs:02d}"
+
         text = Text("\n")
         text.append(f"  {r['icon']} {r['label']}", style=f"bold {color}")
         if is_done:
             text.append("  ✓ COMPLETED", style="bold green")
+        text.append(f"  ⏱ {timer_str}", style="dim")
         text.append(f"\n  {r['subtitle']}\n", style="dim")
 
         bar_width = 28
@@ -484,6 +511,118 @@ class RoutineScreen(Screen):
         self.query_one("#routine-info").update(panel)
 
 
+# ── Pre-Sleep Menu ───────────────────────────────────────────
+
+class PreSleepMenuScreen(Screen):
+    BINDINGS = [
+        Binding("j", "cursor_down", show=False),
+        Binding("k", "cursor_up", show=False),
+        Binding("down", "cursor_down", show=False),
+        Binding("up", "cursor_up", show=False),
+        Binding("enter", "select", "Open"),
+        Binding("escape", "dismiss", "Back"),
+    ]
+
+    cursor = reactive(0)
+
+    def compose(self) -> ComposeResult:
+        yield Header(show_clock=False)
+        yield VerticalScroll(Static(id="presleep-menu"), can_focus=False)
+        yield Footer()
+
+    def on_mount(self):
+        self.refresh_display()
+
+    def on_key(self, event) -> None:
+        if event.key in ("escape", "q"):
+            self.app.pop_screen()
+
+    def watch_cursor(self, _):
+        self.refresh_display()
+
+    def action_cursor_up(self):
+        self.cursor = max(0, self.cursor - 1)
+
+    def action_cursor_down(self):
+        self.cursor = min(len(PRESLEEP_TYPES) - 1, self.cursor + 1)
+
+    def action_select(self):
+        key = PRESLEEP_TYPES[self.cursor]
+        self.app.pop_screen()
+        self.app.push_screen(RoutineScreen(key))
+
+    def action_dismiss(self):
+        self.app.pop_screen()
+
+    def refresh_display(self):
+        text = Text("\n")
+        text.append("  🌙 PRE-SLEEP STRETCHING\n", style="bold #7a8bb8")
+        text.append("  Choose your focus for tonight:\n\n", style="dim")
+        text.append("  ─────────────────────────────────────────\n", style="dim")
+
+        for i, key in enumerate(PRESLEEP_TYPES):
+            r = ROUTINES[key]
+            is_cursor = i == self.cursor
+            prefix = "\n ▸ " if is_cursor else "\n   "
+            name_style = f"bold reverse" if is_cursor else "bold"
+            text.append(prefix)
+            text.append(f"{r['label']}", style=name_style)
+            text.append(f"\n     {r['subtitle']}\n", style="dim")
+
+        text.append("\n  ─────────────────────────────────────────\n", style="dim")
+        text.append("  [j/k] navigate   [enter] open   [escape] back\n\n", style="dim")
+        self.query_one("#presleep-menu").update(text)
+
+
+# ── Resume Screen ────────────────────────────────────────────
+
+class ResumeScreen(Screen):
+    BINDINGS = [
+        Binding("r", "resume", "Resume"),
+        Binding("escape", "dismiss", "Dismiss"),
+    ]
+
+    def __init__(self, day_type, checked_count, total_count):
+        super().__init__()
+        self.day_type = day_type
+        self.checked_count = checked_count
+        self.total_count = total_count
+
+    def compose(self) -> ComposeResult:
+        yield Header(show_clock=False)
+        yield VerticalScroll(Static(id="resume-display"), can_focus=False)
+        yield Footer()
+
+    def on_mount(self):
+        r = ROUTINES[self.day_type]
+        color = r["color"]
+        bar_width = 28
+        filled = int((self.checked_count / self.total_count) * bar_width) if self.total_count else 0
+
+        text = Text("\n")
+        text.append("  SESSION IN PROGRESS\n", style="bold yellow")
+        text.append("  ─────────────────────────────────────────\n\n", style="dim")
+        text.append(f"  {r['icon']} {r['label']}\n", style=f"bold {color}")
+        text.append(f"  {r['subtitle']}\n\n", style="dim")
+        text.append("  ")
+        text.append("█" * filled, style=color)
+        text.append("░" * (bar_width - filled), style="#333333")
+        text.append(f"  {self.checked_count}/{self.total_count} exercises\n\n", style="dim")
+        text.append("  [r] Resume   [escape] Dismiss\n\n", style="dim")
+        self.query_one("#resume-display").update(text)
+
+    def on_key(self, event) -> None:
+        if event.key in ("escape", "q"):
+            self.action_dismiss()
+
+    def action_resume(self):
+        self.app.pop_screen()
+        self.app.push_screen(RoutineScreen(self.day_type))
+
+    def action_dismiss(self):
+        self.app.pop_screen()
+
+
 # ── Main Screen ──────────────────────────────────────────────
 
 class MainScreen(Screen):
@@ -493,6 +632,7 @@ class MainScreen(Screen):
         Binding("3", "open_training_b", "Training B"),
         Binding("4", "open_flex", "Flex"),
         Binding("5", "open_recovery", "Recovery"),
+        Binding("n", "open_presleep", "Pre-Sleep"),
         Binding("r", "log_rest", "Rest"),
         Binding("c", "open_cycle", "Cycle"),
         Binding("s", "open_stats", "Stats"),
@@ -506,6 +646,22 @@ class MainScreen(Screen):
 
     def on_mount(self):
         self.refresh_main()
+        self._check_resume()
+
+    def _check_resume(self):
+        today = today_key()
+        session_type = db.get_session_type(today)
+        if not session_type or session_type not in ROUTINES:
+            return
+        checked = db.get_checked_exercises(today)
+        if not checked:
+            return
+        completed = db.get_completed_days()
+        if today in completed:
+            return
+        r = ROUTINES[session_type]
+        total = sum(len(s["exercises"]) for s in r["sections"] if not s.get("bonus", False))
+        self.app.push_screen(ResumeScreen(session_type, len(checked), total))
 
     def on_screen_resume(self):
         self.refresh_main()
@@ -517,6 +673,7 @@ class MainScreen(Screen):
             case "3": self.action_open_training_b()
             case "4": self.action_open_flex()
             case "5": self.action_open_recovery()
+            case "n": self.action_open_presleep()
             case "r": self.action_log_rest()
             case "c": self.action_open_cycle()
             case "s": self.action_open_stats()
@@ -555,7 +712,7 @@ class MainScreen(Screen):
         text.append("  ─────────────────────────────────────────\n", style="dim")
         text.append("  Choose your day:\n\n", style="bold")
 
-        for i, key in enumerate(DAY_ORDER, 1):
+        for i, key in enumerate([k for k in DAY_ORDER if k != "presleep"], 1):
             r = ROUTINES[key]
             is_done = today_type == key
             is_suggested = suggested_type == key
@@ -576,6 +733,15 @@ class MainScreen(Screen):
             text.append("  ✓", style="green")
         elif is_rest_suggested:
             text.append("  ←", style=REST_INFO["color"])
+        text.append("\n")
+
+        is_ps_done = today_type in PRESLEEP_TYPES
+        text.append(f"\n  [n] ", style="bold #7a8bb8")
+        text.append("🌙 Pre-Sleep Stretch", style="bold green" if is_ps_done else "bold")
+        if is_ps_done:
+            text.append(f"  ✓ {ROUTINES[today_type]['label']}", style="green")
+        else:
+            text.append("  General · Splits · Upper Body", style="dim")
         text.append("\n")
 
         text.append("\n  ─────────────────────────────────────────\n", style="dim")
@@ -613,6 +779,9 @@ class MainScreen(Screen):
     def action_open_recovery(self):
         self.app.push_screen(RoutineScreen("recovery"))
 
+    def action_open_presleep(self):
+        self.app.push_screen(PreSleepMenuScreen())
+
     def action_log_rest(self):
         completed = db.get_completed_days()
         today = today_key()
@@ -631,8 +800,8 @@ class MainScreen(Screen):
 
 # ── App ──────────────────────────────────────────────────────
 
-class SendIt(App):
-    TITLE = "SEND IT"
+class TerminalRehab(App):
+    TITLE = "TerminalRehab"
     SUB_TITLE = "climbing prehab & strength"
     CSS = """
     Screen {
@@ -653,13 +822,16 @@ class SendIt(App):
     }
     #routine-body {
         height: 1fr;
+        width: 100%;
     }
     #routine-left {
         width: 1fr;
+        height: 100%;
         background: #0f1115;
     }
     #routine-right {
         width: 44;
+        height: 100%;
         background: #0d0f13;
         border-left: solid #1e2128;
         display: none;
@@ -674,16 +846,16 @@ def main():
     import traceback
     from pathlib import Path
     try:
-        app = SendIt()
+        app = TerminalRehab()
         app.run()
     except Exception:
-        log_path = Path.home() / ".local" / "share" / "sendit" / "crash.log"
+        log_path = Path.home() / ".local" / "share" / "terminalrehab" / "crash.log"
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with open(log_path, "a") as f:
             from datetime import datetime
             f.write(f"\n--- {datetime.now().isoformat()} ---\n")
             traceback.print_exc(file=f)
-        print(f"SEND IT crashed. Log saved to {log_path}")
+        print(f"TerminalRehab crashed. Log saved to {log_path}")
         raise
 
 

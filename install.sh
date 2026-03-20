@@ -1,14 +1,14 @@
 #!/bin/bash
-# SEND IT — install script for Omarchy
+# TerminalRehab — install script for Omarchy
 # Run: chmod +x install.sh && ./install.sh
 
 set -e
 
-INSTALL_DIR="$HOME/.local/share/sendit"
+INSTALL_DIR="$HOME/.local/share/terminalrehab"
 BIN_DIR="$HOME/.local/bin"
 
 echo ""
-echo "  ⛰  SEND IT — climbing prehab & strength"
+echo "  ⛰  TerminalRehab — climbing prehab & strength"
 echo "  Installing..."
 echo ""
 
@@ -28,18 +28,18 @@ mkdir -p "$INSTALL_DIR"
 mkdir -p "$BIN_DIR"
 
 # Copy files
-cp sendit.py "$INSTALL_DIR/"
+cp terminalrehab.py "$INSTALL_DIR/"
 cp db.py "$INSTALL_DIR/"
 cp routines.py "$INSTALL_DIR/"
 cp exercise_how.py "$INSTALL_DIR/"
 
 # Create launcher script
-cat > "$BIN_DIR/sendit" << 'LAUNCHER'
+cat > "$BIN_DIR/terminalrehab" << 'LAUNCHER'
 #!/bin/bash
-cd "$HOME/.local/share/sendit"
-exec "$HOME/.local/share/sendit/.venv/bin/python3" sendit.py "$@"
+cd "$HOME/.local/share/terminalrehab"
+exec "$HOME/.local/share/terminalrehab/.venv/bin/python3" terminalrehab.py "$@"
 LAUNCHER
-chmod +x "$BIN_DIR/sendit"
+chmod +x "$BIN_DIR/terminalrehab"
 
 # Ensure ~/.local/bin is in PATH
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
@@ -51,16 +51,16 @@ if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
 fi
 
 echo "  ✓ Installed to $INSTALL_DIR"
-echo "  ✓ Launcher at $BIN_DIR/sendit"
+echo "  ✓ Launcher at $BIN_DIR/terminalrehab"
 echo ""
-echo "  Run with:  sendit"
+echo "  Run with:  terminalrehab"
 echo ""
 echo "  ── Hyprland keybind (optional) ──"
 echo "  Add to ~/.config/hypr/hyprland.conf:"
 echo ""
-echo "    bind = \$mainMod SHIFT, S, exec, alacritty -e sendit"
+echo "    bind = \$mainMod SHIFT, S, exec, alacritty -e terminalrehab"
 echo ""
-echo "  Then Super+Shift+S opens SEND IT in a new terminal."
+echo "  Then Super+Shift+S opens TerminalRehab in a new terminal."
 echo ""
 echo "  Done! 🧗"
 echo ""

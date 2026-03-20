@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from datetime import datetime
 
-DB_PATH = Path(os.environ.get("SENDIT_DB", Path.home() / ".local" / "share" / "sendit" / "sendit.db"))
+DB_PATH = Path(os.environ.get("TERMINALREHAB_DB", Path.home() / ".local" / "share" / "terminalrehab" / "terminalrehab.db"))
 
 
 def _connect():
@@ -21,6 +21,12 @@ def _connect():
         CREATE TABLE IF NOT EXISTS checked_exercises (
             id TEXT PRIMARY KEY,
             checked INTEGER NOT NULL DEFAULT 1
+        )
+    """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS sessions (
+            date TEXT PRIMARY KEY,
+            day_type TEXT NOT NULL
         )
     """)
     conn.commit()
@@ -56,8 +62,8 @@ def get_suggested_type():
 
 
 def set_completed(date_key, day_type):
-    # Climbing days don't advance the cycle
-    cycle_index = None if day_type == "climbing" else get_next_cycle_index()
+    # Climbing and presleep variants don't advance the cycle
+    cycle_index = None if day_type == "climbing" or day_type.startswith("presleep") else get_next_cycle_index()
     conn = _connect()
     conn.execute(
         "INSERT OR REPLACE INTO completed_days (date, day_type, completed_at, cycle_index) "
@@ -84,6 +90,25 @@ def get_checked_exercises(date_prefix):
     ).fetchall()
     conn.close()
     return {row[0] for row in rows}
+
+
+def set_session_type(date_key, day_type):
+    conn = _connect()
+    conn.execute(
+        "INSERT OR REPLACE INTO sessions (date, day_type) VALUES (?, ?)",
+        (date_key, day_type),
+    )
+    conn.commit()
+    conn.close()
+
+
+def get_session_type(date_key):
+    conn = _connect()
+    row = conn.execute(
+        "SELECT day_type FROM sessions WHERE date = ?", (date_key,)
+    ).fetchone()
+    conn.close()
+    return row[0] if row else None
 
 
 def toggle_exercise(exercise_id):
