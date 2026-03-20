@@ -1,0 +1,260 @@
+{
+  "wrist_circles": {
+    "name": "Wrist Circles",
+    "detail": "10 each direction, each wrist. Slow, full range.",
+    "sets": null,
+    "why": "Warms synovial fluid in the wrist joint and primes the dorsal structures before any loading. Non-negotiable before climbing."
+  },
+  "prayer_stretch_reverse": {
+    "name": "Prayer Stretch & Reverse",
+    "detail": "Palms together, push down. Then backs of hands together, push down. 20s each.",
+    "sets": "2×20s",
+    "why": "Lengthens flexors (prayer) and extensors (reverse). The reverse decompresses the dorsal wrist that takes stress on slopers — your specific problem area."
+  },
+  "finger_extensor_band": {
+    "name": "Finger Extensor Band",
+    "detail": "Rubber band around all fingertips, spread fingers against resistance. Full open.",
+    "sets": "3×15/hand",
+    "why": "Climbing massively overdevelops the finger flexors. This restores balance and reduces the uneven pull on your dorsal wrist tendons."
+  },
+  "dorsal_wrist_mobilisation": {
+    "name": "Dorsal Wrist Mobilisation",
+    "detail": "Back of hand flat on table, fingers toward you. Gently press hand down and lean forward over it.",
+    "sets": "3×20s",
+    "why": "Opens the dorsal wrist capsule that gets compressed during slopers and crimps. Directly targets your pain location."
+  },
+  "eccentric_wrist_curls": {
+    "name": "Eccentric Wrist Curls",
+    "detail": "Forearm on knee, 2kg. Curl up with two hands, lower with one over 3s. Palm up (flexors) then palm down (extensors).",
+    "sets": "2×10/side each way",
+    "why": "Gold standard for tendon remodelling. The palm-down set directly targets your dorsal wrist extensors — the ones aggravated by slopers and typing."
+  },
+  "wall_slides": {
+    "name": "Wall Slides",
+    "detail": "Back flat on wall, arms in goalpost. Slide up overhead keeping all contact. If the arm lifts off — that's your actual range.",
+    "sets": "2×10",
+    "why": "Trains scapular upward rotation under control. Directly relevant to your left impingement — this builds the serratus and lower trap that are likely weak."
+  },
+  "side_lying_external_rotation": {
+    "name": "Side-Lying External Rotation",
+    "detail": "Lie on right side. Left elbow glued to ribs at 90°. Rotate forearm up toward ceiling. Lower slowly over 3s.",
+    "sets": "2×12",
+    "why": "The single most important exercise for your shoulder. Strengthens infraspinatus — the muscle preventing the humeral head from sliding forward into the impingement zone."
+  },
+  "prone_ytw": {
+    "name": "Prone Y-T-W",
+    "detail": "Face down. Raise arms into Y shape, then T, then W (thumbs up). Hold 2s at top of each letter.",
+    "sets": "2×6 each letter",
+    "why": "Y = lower trap, T = mid trap and rhomboids, W = infraspinatus and teres minor. Together they rebuild the full scapular stabiliser chain."
+  },
+  "light_dead_hang": {
+    "name": "Light Dead Hang",
+    "detail": "Doorframe or hangboard. Both hands, feet lightly on floor (50-60% bodyweight). Shoulder blades actively down and back — not passive.",
+    "sets": "3×20s",
+    "why": "Decompresses the shoulder joint under gentle traction. Also maintains finger tendon health between sessions."
+  },
+  "chest_pec_stretch": {
+    "name": "Chest/Pec Stretch",
+    "detail": "Stand in doorframe, arm at 90°, lean forward. Try at different heights — high, mid, low.",
+    "sets": "30s/side",
+    "why": "Tight pecs pull the shoulder into internal rotation — feeding directly into impingement. Climbers almost never stretch these."
+  },
+  "lat_shoulder_stretch": {
+    "name": "Lat & Shoulder Stretch",
+    "detail": "Kneel facing wall, both hands on wall overhead. Sink your chest toward the floor. Don't let the lower back arch.",
+    "sets": "30s",
+    "why": "Tight lats are one of the most common and overlooked causes of shoulder impingement in climbers."
+  },
+  "neck_lateral_stretch": {
+    "name": "Neck Lateral Stretch",
+    "detail": "Ear toward shoulder, gentle hand pressure on top of head. Other hand pressed toward the floor.",
+    "sets": "20s/side",
+    "why": "Upper trap tension from keyboard posture creates a tension chain up to the shoulder. This breaks it before it contributes to impingement."
+  },
+  "thoracic_rotation": {
+    "name": "Thoracic Rotation",
+    "detail": "Seated or kneeling, hand behind head. Rotate elbow up toward the ceiling. Hold 1s at top.",
+    "sets": "10/side",
+    "why": "A stiff thoracic spine forces the shoulder to compensate during overhead moves — one of the main drivers of your impingement."
+  },
+  "upper_back_cat_cow": {
+    "name": "Upper Back Cat-Cow",
+    "detail": "Hands and knees. Round only the upper and mid back to the ceiling, then drop it toward the floor. Keep the lower back still — isolate the thoracic spine.",
+    "sets": "10 slow reps",
+    "why": "Active mobility through the full thoracic range — the section that stiffens from desk work and drives both neck hunch and shoulder impingement."
+  },
+  "cat_cow": {
+    "name": "Cat-Cow",
+    "detail": "Hands and knees. Round spine to ceiling (cat), drop to floor (cow). Move slowly through the whole spine.",
+    "sets": "10 slow reps",
+    "why": "Spinal mobility and lower back decompression. A gentle way to move every vertebra without loading anything."
+  },
+  "chin_tucks": {
+    "name": "Chin Tucks",
+    "detail": "Sitting upright, pull chin straight back — like making a double chin. Hold 5s. Small movement, no tilting.",
+    "sets": "3×10",
+    "why": "The primary fix for forward head posture. Strengthens deep neck flexors that hold your head above your spine instead of in front of it."
+  },
+  "open_book_stretch": {
+    "name": "Open Book Stretch",
+    "detail": "Lie on your side, knees stacked and bent at 90°. Arms out in front, palms together. Slowly rotate top arm open to the ceiling — follow it with your eyes. Let it rest on the floor behind you if it reaches.",
+    "sets": "8/side",
+    "why": "Restores thoracic rotation and extension lost from hunching. A stiff upper back forces the neck to compensate and creep forward."
+  },
+  "posterior_pelvic_tilt": {
+    "name": "Posterior Pelvic Tilt",
+    "detail": "Lie on back, knees bent. Press lower back flat into the floor by tightening abs and squeezing glutes. Hold 5s. No gap between back and floor.",
+    "sets": "3×10",
+    "why": "Teaches your body what neutral pelvis feels like and strengthens the muscles that oppose anterior tilt — deep abs and glutes working together."
+  },
+  "isometric_biceps_hold": {
+    "name": "Isometric Biceps Hold",
+    "detail": "Seated, elbow bent at 90°, 2kg in hand. Hold completely still. Focus on the muscle contracting, not the joint.",
+    "sets": "3×35s/arm",
+    "why": "Isometric loading is the safest entry point for tendon rehab. It drives collagen repair without the irritation risk of movement under load."
+  },
+  "eccentric_biceps_curls": {
+    "name": "Eccentric Biceps Curls",
+    "detail": "Curl up with both arms together, lower with just one arm over 3-4s. Keep it very light — 2kg is the right weight.",
+    "sets": "2×8/arm",
+    "why": "Eccentric loading remodels tendon collagen. Same principle as your wrist eccentrics — this is how bicipital tendinopathy is rehabilitated."
+  },
+  "supination_strengthening": {
+    "name": "Supination Strengthening",
+    "detail": "Forearm on knee, palm down, 2kg dumbbell vertical. Slowly rotate palm to face up. Control the return.",
+    "sets": "2×10/arm",
+    "why": "Weak supinators shift load onto the biceps tendon during any palm-up grip. Strengthening them reduces that transfer."
+  },
+  "pronation_strengthening": {
+    "name": "Pronation Strengthening",
+    "detail": "Forearm on knee, palm up, 2kg dumbbell vertical. Slowly rotate palm to face down. Control the return.",
+    "sets": "2×10/arm",
+    "why": "Targets pronator teres — the muscle in your medial elbow area that flares during explosive climbing moves."
+  },
+  "dead_bugs": {
+    "name": "Dead Bugs",
+    "detail": "On back, arms up, knees at 90°. Extend opposite arm and leg until nearly flat. Press lower back into the floor the entire time.",
+    "sets": "3×8/side",
+    "why": "Deep core stability that transfers directly to climbing. Without it, force leaks through your torso into the shoulder and wrist."
+  },
+  "plank": {
+    "name": "Plank",
+    "detail": "Forearms down. Squeeze glutes, quads, and abs simultaneously. This is active tension — not passive hanging.",
+    "sets": "2×40s",
+    "why": "Core as a rigid unit under sustained load. Directly transfers to maintaining body tension on steep routes."
+  },
+  "glute_bridge": {
+    "name": "Glute Bridge",
+    "detail": "On back, knees bent, feet flat. Drive hips to ceiling. Squeeze glutes hard at top. Hold 2s each rep.",
+    "sets": "3×15",
+    "why": "Weak glutes force the lower back and hip flexors to compensate — placing load on the spine that limits high foot placement."
+  },
+  "deep_squat_hold": {
+    "name": "Deep Squat Hold",
+    "detail": "Feet shoulder-width, toes out. Sink deep. Use doorframe for balance if needed. Elbows push knees out.",
+    "sets": "45s",
+    "why": "Opens hips and ankles before climbing. Better hip mobility means higher feet, which means less arm load."
+  },
+  "calf_ankle_stretch": {
+    "name": "Calf & Ankle Stretch",
+    "detail": "Foot against wall base, drive knee over toes. Heel stays down. Try with straight leg then bent (two different muscles).",
+    "sets": "30s/side each",
+    "why": "Ankle dorsiflexion directly improves footwork on slabs and reduces how much you grip with your hands."
+  },
+  "pigeon_pose": {
+    "name": "Pigeon Pose",
+    "detail": "Front shin across the mat, rear leg extended. Fold forward over the front shin. Breathe into the hip.",
+    "sets": "45s/side",
+    "why": "Hip rotator maintenance. Lower neural guard on recovery days often means deeper stretch available."
+  },
+  "standing_forward_fold": {
+    "name": "Standing Forward Fold",
+    "detail": "Hinge from hips, let everything hang completely. Head, neck, arms — fully loose. Breathe out to go deeper.",
+    "sets": "45s",
+    "why": "Full posterior chain decompression. The weight of the upper body gently tractions the whole spine."
+  },
+  "childs_pose": {
+    "name": "Child's Pose",
+    "detail": "Sit back toward heels, arms forward on the floor. Breathe slowly into your lower back. Feel it expand with each inhale.",
+    "sets": "60s",
+    "why": "The body knows this shape as rest. The gentle forward fold signals safety to the nervous system."
+  },
+  "frog_stretch": {
+    "name": "Frog Stretch",
+    "detail": "Hands and knees, slide knees wide, feet out in line. Lower hips toward the floor on forearms. Breathe and let gravity work.",
+    "sets": "60s",
+    "why": "The primary adductor stretch for middle splits. Do not bounce or force."
+  },
+  "kneeling_hip_flexor_stretch": {
+    "name": "Kneeling Hip Flexor Stretch",
+    "detail": "Rear knee down, front foot flat. Tuck pelvis under (posterior tilt), lean forward slightly. Feel it in the front of the rear hip.",
+    "sets": "45s/side",
+    "why": "Tight hip flexors are the number one limiter for front splits. The pelvic tilt is crucial — without it you are just stretching the quad."
+  },
+  "half_splits": {
+    "name": "Half Splits",
+    "detail": "From lunge, shift hips back and straighten the front leg. Hinge forward with a flat back.",
+    "sets": "45s/side",
+    "why": "Hamstring flexibility in the exact position that transfers to front splits and heel hooks."
+  },
+  "seated_hamstring_stretch": {
+    "name": "Seated Hamstring Stretch",
+    "detail": "One leg straight, one foot to inner thigh. Sit tall first, then hinge from hips. Keep the back flat — stop before it rounds.",
+    "sets": "45s/side",
+    "why": "Targets the hamstring from a different angle than half splits — together they cover the full muscle length."
+  },
+  "pancake_stretch": {
+    "name": "Pancake Stretch",
+    "detail": "Seated, legs in a wide V. Hinge forward from the hips with a flat back. Walk hands forward on the floor.",
+    "sets": "60s",
+    "why": "Adductors and hamstrings simultaneously — the two groups limiting middle splits and wide stemming positions."
+  },
+  "middle_split_progression": {
+    "name": "Middle Split Progression",
+    "detail": "Stand and slide feet wide — hands on furniture for support. Sink slowly to your end range. Breathe and hold.",
+    "sets": "60s",
+    "why": "Flexibility gains come from consistent time at full stretch. Even 2-3mm per session adds up fast with daily frequency."
+  },
+  "front_split_progression": {
+    "name": "Front Split Progression",
+    "detail": "Slide into your deepest front split. Support through hands on the floor. Breathe and hold at true end range.",
+    "sets": "60s/side",
+    "why": "Time at end range drives flexibility adaptation. Don't bounce — a sustained hold changes the tissue. Heel hooks at head height are the payoff."
+  },
+  "push_ups": {
+    "name": "Push-Ups",
+    "detail": "Full range, core locked. 3s descent. Pause at the bottom for 1s if you want more challenge.",
+    "sets": "3×8-12",
+    "why": "Balances climbing's pulling dominance. Also trains serratus anterior — critical for the scapular control your shoulder needs."
+  },
+  "prone_superman": {
+    "name": "Prone Superman",
+    "detail": "Face down, arms extended overhead. Lift arms, chest, and legs simultaneously. Hold 3s at top.",
+    "sets": "3×10",
+    "why": "Posterior chain — lower back, glutes, rear shoulders. The upper back component complements your Y-T-W and builds endurance in the scapular stabilisers."
+  },
+  "dumbbell_reverse_fly": {
+    "name": "Dumbbell Reverse Fly",
+    "detail": "Hinge forward, back flat, 2kg in each hand. Raise arms out to sides like wings. Squeeze shoulder blades at the top.",
+    "sets": "3×15",
+    "why": "Posterior deltoid and mid trap without any biceps tendon load. Better option than rows while your elbow is recovering."
+  },
+  "split_squats": {
+    "name": "Split Squats",
+    "detail": "Rear foot on floor behind you, front foot forward. Lower slowly (3s down). Stay upright — resist the urge to lean forward.",
+    "sets": "3×10/leg",
+    "why": "Strong legs mean less arm reliance on the wall. Single-leg builds ankle and knee stability for precise foot placement."
+  },
+  "single_leg_calf_raises": {
+    "name": "Single-Leg Calf Raises",
+    "detail": "Stand on one foot on a step edge. Lower heel below step, rise all the way up. Slow and controlled.",
+    "sets": "3×15/leg",
+    "why": "Calf and Achilles strength for edging and smearing. Weak calves cause heel drop and lost foot contact."
+  },
+  "lateral_lunge": {
+    "name": "Lateral Lunge",
+    "detail": "Step wide to one side, sink into that hip. Other leg stays straight. Push back to centre with the working leg.",
+    "sets": "3×8/side",
+    "why": "Hip abductor strength for stemming and wide foot placements. Also stretches the adductors — progress toward middle split."
+  }
+}

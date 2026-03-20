@@ -1,0 +1,20 @@
+{
+  "cycle": ["training_a", "recovery", "training_b", "recovery", "flex", "rest"],
+  "presleep_types": ["presleep_general", "presleep_splits", "presleep_upper"],
+  "day_order": ["climbing", "training_a", "training_b", "flex", "recovery", "presleep_general", "presleep_splits", "presleep_upper"],
+  "rest_info": {
+    "label": "Rest Day",
+    "icon": "😴",
+    "color": "#555555"
+  },
+  "cycle_labels": {
+    "training_a": "Training A",
+    "recovery": "Recovery",
+    "training_b": "Training B",
+    "flex": "Flex Day",
+    "rest": "Rest",
+    "presleep_general": "General Wind-Down",
+    "presleep_splits": "Splits Progression",
+    "presleep_upper": "Upper Body Flexibility"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "label": "Climbing Day",
+  "subtitle": "Pre-session prehab — do this before warming up on the wall",
+  "icon": "⛰",
+  "color": "#c4895a",
+  "sections": [
+    {
+      "title": "Wrist & Forearm",
+      "time": "5 min",
+      "exercises": [
+        "wrist_circles",
+        "prayer_stretch_reverse",
+        "finger_extensor_band",
+        "dorsal_wrist_mobilisation"
+      ]
+    },
+    {
+      "title": "Shoulder Stability",
+      "time": "5 min",
+      "exercises": [
+        "wall_slides",
+        "side_lying_external_rotation",
+        "prone_ytw"
+      ]
+    },
+    {
+      "title": "Quick Mobility",
+      "time": "2 min",
+      "exercises": [
+        "deep_squat_hold",
+        "thoracic_rotation"
+      ]
+    }
+  ]
+}

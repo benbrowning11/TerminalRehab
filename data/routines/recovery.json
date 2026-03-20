@@ -1,0 +1,79 @@
+{
+  "label": "Recovery Day",
+  "subtitle": "Light movement and prehab maintenance — no strain",
+  "icon": "🌿",
+  "color": "#6abf8a",
+  "sections": [
+    {
+      "title": "Wrist & Forearm",
+      "time": "4 min",
+      "exercises": [
+        {
+          "ref": "wrist_circles",
+          "detail": "10 each direction, each wrist. Very slow today.",
+          "why": "Daily wrist circles maintain synovial fluid distribution even on recovery days. Takes 30 seconds."
+        },
+        {
+          "ref": "prayer_stretch_reverse",
+          "detail": "Palms together, then backs of hands together. 20s each. Gentle only.",
+          "why": "Light stretching on recovery days maintains tissue length without adding training stress."
+        },
+        {
+          "ref": "finger_extensor_band",
+          "sets": "2×15/hand",
+          "detail": "Light version — just 2 sets today.",
+          "why": "These recover fast. Even on rest days, a light set maintains the flexor/extensor balance that protects your wrist."
+        },
+        {
+          "ref": "dorsal_wrist_mobilisation",
+          "sets": "2×20s",
+          "detail": "Back of hand on table, press down gently. Hold without forcing it.",
+          "why": "Stretch only today — maintains joint capsule pliability between sessions without adding stress."
+        }
+      ]
+    },
+    {
+      "title": "Shoulder & Neck",
+      "time": "4 min",
+      "exercises": [
+        {
+          "ref": "wall_slides",
+          "detail": "Motor control only today — slow and precise. Not a strength exercise.",
+          "why": "Reinforces the scapular movement pattern without any fatigue. Frequency builds the neuromuscular habit."
+        },
+        {
+          "ref": "side_lying_external_rotation",
+          "detail": "Left side focus. Light and controlled. No weight today.",
+          "why": "Daily infraspinatus frequency matters more than intensity. Even light reps accumulate the volume needed."
+        },
+        {
+          "ref": "neck_lateral_stretch",
+          "why": "Daily neck release — especially important given your keyboard workload. Prevents the tension chain that feeds into shoulder issues."
+        }
+      ]
+    },
+    {
+      "title": "Full Body Light",
+      "time": "4 min",
+      "exercises": [
+        "cat_cow",
+        {
+          "ref": "childs_pose",
+          "sets": "30s",
+          "detail": "Kneel, sit back toward heels, arms extended forward on floor. Breathe into your lower back.",
+          "why": "Full posterior chain decompression. One of the best recovery stretches — nothing strenuous, pure release."
+        },
+        {
+          "ref": "deep_squat_hold",
+          "detail": "Sink in and breathe. Relax the hips. Use a doorframe if needed.",
+          "why": "Flexibility is built through frequency. Recovery days are underrated for hip and ankle progress."
+        },
+        {
+          "ref": "pigeon_pose",
+          "detail": "Each side. Muscles are less guarded on rest days — you may find extra range today.",
+          "why": "Hip rotator maintenance. Lower neural guard on recovery days often means deeper stretch available."
+        }
+      ]
+    }
+  ]
+}

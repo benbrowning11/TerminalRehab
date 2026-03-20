@@ -1,0 +1,71 @@
+{
+  "label": "General Wind-Down",
+  "subtitle": "Full body release — decompress, breathe, let the day go",
+  "icon": "🌙",
+  "color": "#7a8bb8",
+  "sections": [
+    {
+      "title": "Upper Body Release",
+      "time": "6 min",
+      "exercises": [
+        {
+          "ref": "neck_lateral_stretch",
+          "sets": "30s/side",
+          "detail": "Ear toward shoulder, let the weight of your hand add a gentle pull. 30s each side. No forcing.",
+          "why": "Upper trap tension from sitting accumulates silently all day. Release it now and you will sleep with your shoulders lower."
+        },
+        {
+          "ref": "upper_back_cat_cow",
+          "detail": "Hands and knees. Round only the upper and mid back — not the lower. One slow breath per rep.",
+          "why": "Decompresses the thoracic discs after hours upright. Slow movement activates the parasympathetic nervous system."
+        },
+        {
+          "ref": "chest_pec_stretch",
+          "detail": "Arm at 90° in a doorframe, lean gently into the stretch. Try all three heights. Breathe into the opening.",
+          "why": "The chest closes all day at a desk. Opening it before bed allows fuller, slower breathing — the foundation of deep sleep."
+        },
+        "childs_pose"
+      ]
+    },
+    {
+      "title": "Hips & Lower Body",
+      "time": "8 min",
+      "exercises": [
+        {
+          "ref": "deep_squat_hold",
+          "sets": "60s",
+          "detail": "Sink slowly, hold a doorframe. Close your eyes. Breathe into the hips. No effort — just weight and gravity.",
+          "why": "Releases accumulated tension in the hips, lower back, and ankles. Longer holds before sleep drive more release than rushed reps."
+        },
+        {
+          "ref": "pigeon_pose",
+          "sets": "90s/side",
+          "detail": "Bring one shin across, lower all the way down. Close your eyes. Breathe. Stay longer than usual — you have the time.",
+          "why": "The hip rotators hold tension invisibly all day. Sleep gives no opportunity to release it — this does."
+        },
+        {
+          "ref": "standing_forward_fold",
+          "sets": "60s",
+          "why": "Full posterior chain decompression. The weight of the upper body gently tractions the whole spine."
+        }
+      ]
+    },
+    {
+      "title": "Final Release",
+      "time": "3 min",
+      "exercises": [
+        {
+          "ref": "cat_cow",
+          "detail": "Full spine — tailbone to neck. Slow breath with each movement. Soften everything that was tight.",
+          "why": "A gentle bookend that moves every vertebra slowly. Signals the body that the day is done."
+        },
+        {
+          "ref": "childs_pose",
+          "sets": "90s",
+          "detail": "Final hold. Arms forward. Eyes closed. Breathe slow and deep. Stay as long as you like.",
+          "why": "Ending here — held long — makes the transition to sleep easier. There is nothing more to do."
+        }
+      ]
+    }
+  ]
+}

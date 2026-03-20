@@ -1,0 +1,73 @@
+{
+  "label": "Upper Body Flexibility",
+  "subtitle": "Shoulders, chest, neck and thoracic — undo the day's desk posture",
+  "icon": "🌙",
+  "color": "#7a8bb8",
+  "sections": [
+    {
+      "title": "Neck & Chest",
+      "time": "7 min",
+      "exercises": [
+        {
+          "ref": "neck_lateral_stretch",
+          "sets": "45s/side",
+          "detail": "Ear toward shoulder, gentle hand pressure on top of head. Other hand pressed toward the floor to anchor the shoulder down. 45s each side.",
+          "why": "The upper traps shorten all day from keyboard posture. Longer holds before sleep give time for the nervous system to stop guarding — you'll access more range."
+        },
+        {
+          "ref": "chest_pec_stretch",
+          "sets": "45s/side",
+          "detail": "Arm at 90° in doorframe, lean gently into the stretch. Hold at all three heights — shoulder, above, below. Breathe into each position.",
+          "why": "Tight pecs pull the shoulders into internal rotation and feed into impingement. This is the direct antidote to a day at a desk or on a wall."
+        },
+        {
+          "ref": "lat_shoulder_stretch",
+          "sets": "60s",
+          "detail": "Kneel facing a wall, both hands on the wall at chest height. Sink your chest toward the floor. Let gravity do the work.",
+          "why": "Tight lats are one of the most common causes of shoulder impingement in climbers. Extended hold before sleep allows deeper release than a quick daytime stretch."
+        }
+      ]
+    },
+    {
+      "title": "Thoracic Spine",
+      "time": "7 min",
+      "exercises": [
+        {
+          "ref": "thoracic_rotation",
+          "sets": "15/side",
+          "detail": "Seated, hand behind head. Rotate your elbow toward the ceiling. Hold 2s at top. The movement comes from mid-back — not lower back.",
+          "why": "A stiff thoracic spine compensates through the shoulder and lower back. Consistent nightly rotation work is the most effective way to reclaim this range."
+        },
+        {
+          "ref": "upper_back_cat_cow",
+          "sets": "12 slow reps",
+          "detail": "Hands and knees. Round only the upper and mid back to the ceiling, then drop it toward the floor. Isolate the thoracic spine. One breath per rep.",
+          "why": "Active thoracic mobility through the full range. Slow repetition before sleep builds the movement pattern while reinforcing the parasympathetic response."
+        },
+        {
+          "ref": "childs_pose",
+          "sets": "90s",
+          "detail": "Sit back toward heels, arms extended forward. Let the upper back round gently. Breathe into the space between your shoulder blades.",
+          "why": "Decompresses the thoracic spine from end-range extension into full flexion — the opposite of sitting. The long hold lets the erectors fully release."
+        }
+      ]
+    },
+    {
+      "title": "Wrist & Forearm",
+      "time": "5 min",
+      "exercises": [
+        {
+          "ref": "prayer_stretch_reverse",
+          "sets": "30s each",
+          "detail": "Palms together, lower toward waist. Then backs of hands together, raise toward chest. 30s each direction. Breathe.",
+          "why": "Climbers and keyboard users both accumulate flexor tightness. Consistent nightly stretching is how you stay ahead of it without needing physiotherapy."
+        },
+        {
+          "ref": "dorsal_wrist_mobilisation",
+          "detail": "Back of hand flat on a table, fingers toward you. Lean your bodyweight gently forward. Hold without forcing. Try a few different hand angles.",
+          "why": "Opens the dorsal wrist capsule that gets compressed during slopers, crimps, and typing. One of the highest-value daily habits for wrist longevity."
+        }
+      ]
+    }
+  ]
+}

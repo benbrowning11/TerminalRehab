@@ -32,6 +32,9 @@ cp terminalrehab.py "$INSTALL_DIR/"
 cp db.py "$INSTALL_DIR/"
 cp routines.py "$INSTALL_DIR/"
 cp exercise_how.py "$INSTALL_DIR/"
+cp helpers.py "$INSTALL_DIR/"
+cp -r screens "$INSTALL_DIR/"
+cp -r data "$INSTALL_DIR/"
 
 # Create launcher script
 cat > "$BIN_DIR/terminalrehab" << 'LAUNCHER'

@@ -1,0 +1,83 @@
+{
+  "label": "Flex Day",
+  "subtitle": "Posture, shoulders, wrists, and pelvis — fix what daily life breaks",
+  "icon": "🧘",
+  "color": "#e8b84b",
+  "sections": [
+    {
+      "title": "Neck & Head Posture",
+      "time": "5 min",
+      "exercises": [
+        "chin_tucks",
+        {
+          "ref": "neck_lateral_stretch",
+          "sets": "30s/side",
+          "detail": "Ear toward shoulder, hand on top of head for gentle added pressure. Other hand pressed toward the floor to anchor the shoulder.",
+          "why": "Releases upper trap tension from keyboard posture — the main muscle driving the neck hunch."
+        },
+        "open_book_stretch",
+        "upper_back_cat_cow"
+      ]
+    },
+    {
+      "title": "Shoulder & Wrist",
+      "time": "6 min",
+      "exercises": [
+        {
+          "ref": "chest_pec_stretch",
+          "detail": "Arm at 90° in doorframe, lean forward. Try three heights — shoulder level, above, and below.",
+          "why": "Tight pecs pull the shoulder into internal rotation and drive impingement. Directly counteracts desk and climbing posture."
+        },
+        {
+          "ref": "lat_shoulder_stretch",
+          "detail": "Kneel facing wall, both hands on wall overhead. Sink chest toward the floor.",
+          "why": "Tight lats are one of the most common causes of shoulder impingement in climbers. This is the most direct stretch for them."
+        },
+        {
+          "ref": "wall_slides",
+          "detail": "Back against wall, goalpost arms. Slide up overhead keeping every part touching. If the arm lifts off, that is your real range.",
+          "why": "Maintains scapular upward rotation and serratus activation — the movement pattern your impingement has disrupted."
+        },
+        {
+          "ref": "prayer_stretch_reverse",
+          "sets": "2×30s",
+          "detail": "Palms together, push down. Then backs of hands together, push up. 30s each.",
+          "why": "Consistent wrist stretching is how you stay ahead of dorsal wrist pain from climbing and typing combined."
+        },
+        {
+          "ref": "dorsal_wrist_mobilisation",
+          "detail": "Back of hand on table, lean forward gently. Try different hand angles.",
+          "why": "Opens the dorsal wrist capsule compressed by slopers, crimps, and typing. Weekly dedicated work here compounds over time."
+        }
+      ]
+    },
+    {
+      "title": "Pelvis & Hip Flexors",
+      "time": "7 min",
+      "exercises": [
+        "posterior_pelvic_tilt",
+        {
+          "ref": "kneeling_hip_flexor_stretch",
+          "sets": "60s/side",
+          "detail": "Rear knee down, front foot flat. Tuck pelvis under hard (posterior tilt), lean forward gently. Feel it deep in the front of the rear hip.",
+          "why": "Tight hip flexors are the primary cause of anterior pelvic tilt — they pull the pelvis forward. Long holds here are what move the needle."
+        },
+        {
+          "ref": "glute_bridge",
+          "why": "Weak glutes can't oppose tight hip flexors — so the pelvis tips forward. This directly restores the balance."
+        },
+        {
+          "ref": "dead_bugs",
+          "why": "Deep core stability in the same neutral pelvis position you just drilled. Trains the abs to hold the pelvis level under load."
+        },
+        {
+          "ref": "pigeon_pose",
+          "sets": "60s/side",
+          "detail": "Front shin across the mat, rear leg extended back. Fold forward over the front shin. Breathe into the hip.",
+          "why": "Tight hip rotators contribute to anterior tilt and limit climbing hip turnout. The two are connected."
+        }
+      ]
+    }
+  ],
+  "bonus": ["splits_full"]
+}

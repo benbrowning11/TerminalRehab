@@ -1,0 +1,66 @@
+{
+  "label": "Splits Progression",
+  "subtitle": "Flexibility before bed — long passive holds drive real gains overnight",
+  "icon": "🌙",
+  "color": "#7a8bb8",
+  "sections": [
+    {
+      "title": "Hip Flexors",
+      "time": "8 min",
+      "exercises": [
+        {
+          "ref": "kneeling_hip_flexor_stretch",
+          "sets": "90s/side",
+          "detail": "Rear knee down. Tuck the pelvis under hard — this is the key. Lean forward gently. Deepen with each exhale.",
+          "why": "Tight hip flexors are the number one limiter for front splits. The pelvic tuck is non-negotiable — without it you stretch the quad, not the flexor. Before sleep the nervous system is quieter — use that."
+        },
+        {
+          "ref": "half_splits",
+          "sets": "90s/side",
+          "detail": "From the lunge, shift hips back and straighten the front leg. Flat back — hinge from the hips, not by rounding. Walk hands forward.",
+          "why": "Hamstring flexibility in the exact position that transfers to front splits. The body is less guarded before sleep — you will find more range here than in the morning."
+        }
+      ]
+    },
+    {
+      "title": "Hamstrings & Adductors",
+      "time": "8 min",
+      "exercises": [
+        {
+          "ref": "seated_hamstring_stretch",
+          "sets": "90s/side",
+          "why": "Targets the hamstring from a different angle than half splits — together they cover the full muscle length. Longer holds before bed drive more connective tissue adaptation."
+        },
+        {
+          "ref": "frog_stretch",
+          "sets": "2 min",
+          "why": "The primary adductor stretch for middle splits. Two minutes here is where real gains come from. Do not bounce or force."
+        },
+        {
+          "ref": "pancake_stretch",
+          "sets": "90s",
+          "detail": "Legs wide in a V, sit tall, hinge from hips with a flat back. Walk hands forward on the floor. Stop before the back rounds.",
+          "why": "Adductors and hamstrings simultaneously — the two groups that limit middle splits. Progress is slow but it comes with consistency."
+        }
+      ]
+    },
+    {
+      "title": "Split Holds",
+      "time": "8 min",
+      "exercises": [
+        {
+          "ref": "front_split_progression",
+          "sets": "90s/side",
+          "detail": "Slide into your deepest front split, hands on the floor beside your hips. Breathe and hold at true end range. Square your hips.",
+          "why": "Time at end range is what changes tissue. 90 seconds before sleep — when muscles are less guarded — is worth more than 30 seconds during the day."
+        },
+        {
+          "ref": "middle_split_progression",
+          "sets": "2 min",
+          "detail": "Slide feet wide, support with hands on the floor. Sink slowly. Keep the torso upright. Hold your true end range.",
+          "why": "The payoff for all the adductor work above. Two minutes here, consistently, is what moves the needle. Even small nightly gains compound fast."
+        }
+      ]
+    }
+  ]
+}

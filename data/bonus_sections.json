@@ -1,0 +1,48 @@
+{
+  "push_pull": {
+    "title": "Push/Pull Strength",
+    "time": "8 min",
+    "exercises": [
+      "push_ups",
+      "prone_superman",
+      "dumbbell_reverse_fly"
+    ]
+  },
+  "splits_warmup": {
+    "title": "Splits Warm-Up",
+    "time": "5 min",
+    "exercises": [
+      "kneeling_hip_flexor_stretch",
+      "half_splits"
+    ]
+  },
+  "leg_strength": {
+    "title": "Leg Strength",
+    "time": "8 min",
+    "exercises": [
+      "split_squats",
+      "single_leg_calf_raises",
+      "lateral_lunge"
+    ]
+  },
+  "splits_middle": {
+    "title": "Splits — Middle",
+    "time": "5 min",
+    "exercises": [
+      "pancake_stretch",
+      "middle_split_progression"
+    ]
+  },
+  "splits_full": {
+    "title": "Splits Progression",
+    "time": "10 min",
+    "exercises": [
+      "front_split_progression",
+      "pancake_stretch",
+      {
+        "ref": "middle_split_progression",
+        "why": "The payoff for all the individual work. Consistency here is what moves the needle — even small gains per session compound."
+      }
+    ]
+  }
+}

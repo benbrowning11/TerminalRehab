@@ -1,0 +1,71 @@
+{
+  "label": "Training A — Upper",
+  "subtitle": "Shoulder stability, wrist prehab, push/pull balance",
+  "icon": "💪",
+  "color": "#5a8ec4",
+  "sections": [
+    {
+      "title": "Wrist & Forearm",
+      "time": "6 min",
+      "exercises": [
+        {
+          "ref": "wrist_circles",
+          "why": "Daily joint prep. Synovial fluid distribution is the first line of wrist health — especially with heavy keyboard use."
+        },
+        {
+          "ref": "prayer_stretch_reverse",
+          "why": "Rest days are where tissue adaptation happens — this controlled stretch drives lengthening of both flexors and extensors."
+        },
+        "eccentric_wrist_curls",
+        {
+          "ref": "finger_extensor_band",
+          "detail": "Rubber band around fingertips, spread fingers against resistance.",
+          "why": "These muscles recover fast — daily frequency builds endurance in the flexor/extensor balance that protects your wrist."
+        },
+        {
+          "ref": "dorsal_wrist_mobilisation",
+          "detail": "Back of hand on table, press down and lean. Also try with fingers pointing sideways for a different angle.",
+          "why": "Consistent small doses prevent the joint capsule tightening — especially important given your keyboard workload."
+        }
+      ]
+    },
+    {
+      "title": "Shoulder Stability",
+      "time": "6 min",
+      "exercises": [
+        {
+          "ref": "wall_slides",
+          "detail": "Back on wall, goalpost arms. Slide overhead and back down. Every part stays touching the wall.",
+          "why": "Non-negotiable for your impingement. Builds serratus anterior and lower trap — the muscles your impingement has likely weakened."
+        },
+        {
+          "ref": "prone_ytw",
+          "detail": "Face down, Y then T then W. Thumbs up throughout. 2s hold at top each rep.",
+          "why": "Twice-weekly frequency accumulates the volume to rebuild the scapular stabilisers properly. This is a maintenance dose — enough to drive adaptation."
+        },
+        {
+          "ref": "side_lying_external_rotation",
+          "sets": "3×12",
+          "detail": "Left side focus. Elbow at 90° glued to ribs. Rotate forearm up. Lower in 3s. Add a 2kg weight if pain-free.",
+          "why": "Three sets today (Training A is your main upper day). Infraspinatus strength is what keeps the shoulder centred under load."
+        },
+        "light_dead_hang"
+      ]
+    },
+    {
+      "title": "Upper Body Mobility",
+      "time": "4 min",
+      "exercises": [
+        "chest_pec_stretch",
+        "lat_shoulder_stretch",
+        "neck_lateral_stretch",
+        {
+          "ref": "thoracic_rotation",
+          "detail": "Seated, hand behind head. Rotate elbow to ceiling. The movement comes from mid-back, not lower back.",
+          "why": "Restores thoracic mobility lost from desk posture. A stiff thorax makes the shoulder compensate — and compensating is what causes impingement."
+        }
+      ]
+    }
+  ],
+  "bonus": ["push_pull", "splits_warmup"]
+}

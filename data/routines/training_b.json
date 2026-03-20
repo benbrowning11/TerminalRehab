@@ -1,0 +1,41 @@
+{
+  "label": "Training B — Lower & Core",
+  "subtitle": "Leg strength, core stability, elbow and biceps rehab",
+  "icon": "🏋",
+  "color": "#9b59b6",
+  "sections": [
+    {
+      "title": "Elbow & Biceps Rehab",
+      "time": "6 min",
+      "exercises": [
+        "isometric_biceps_hold",
+        "eccentric_biceps_curls",
+        "supination_strengthening",
+        "pronation_strengthening"
+      ]
+    },
+    {
+      "title": "Core & Stability",
+      "time": "6 min",
+      "exercises": [
+        "dead_bugs",
+        "plank",
+        "glute_bridge"
+      ]
+    },
+    {
+      "title": "Lower Body Mobility",
+      "time": "3 min",
+      "exercises": [
+        {
+          "ref": "deep_squat_hold",
+          "sets": "60s",
+          "detail": "Feet wide, toes out. Sink deep, elbows push knees out from inside. Breathe and let it open.",
+          "why": "Hip and ankle mobility for high feet and heel hooks. Progress is measured in how upright you can stay."
+        },
+        "calf_ankle_stretch"
+      ]
+    }
+  ],
+  "bonus": ["leg_strength", "splits_middle"]
+}
