@@ -44,12 +44,9 @@ class MainScreen(Screen):
         session_type = db.get_session_type(today)
         if not session_type or session_type not in ROUTINES:
             return
-        checked = db.get_checked_exercises(today)
-        if not checked:
+        if db.is_routine_completed(today, session_type):
             return
-        completed = db.get_completed_days()
-        if today in completed:
-            return
+        checked = db.get_checked_exercises(f"{today}-{session_type}")
         r = ROUTINES[session_type]
         total = sum(len(s["exercises"]) for s in r["sections"] if not s.get("bonus", False))
         self.app.push_screen(ResumeScreen(session_type, len(checked), total))
@@ -174,10 +171,9 @@ class MainScreen(Screen):
         self.app.push_screen(PreSleepMenuScreen())
 
     def action_log_rest(self):
-        completed = db.get_completed_days()
         today = today_key()
-        if today in completed and completed[today] == "rest":
-            db.remove_completed(today)
+        if db.is_routine_completed(today, "rest"):
+            db.remove_completed(today, "rest")
         else:
             db.set_completed(today, "rest")
         self.refresh_main()

@@ -70,24 +70,24 @@ class StatsScreen(Screen):
         t = Text("\n")
         t.append("  STATS\n", style="bold")
         t.append("  ─────────────────────────────────────────\n", style="dim")
-        t.append("  Streak   ", style="dim")
-        t.append(f"{streak}", style="bold green" if streak > 0 else "bold")
-        t.append(" days   Best  ", style="dim")
-        t.append(f"{best}", style="bold #c4895a")
+        t.append("  Streak  ", style="dim")
+        t.append(f"{streak:>4}", style="bold green" if streak > 0 else "bold")
+        t.append(" days    Best  ", style="dim")
+        t.append(f"{best:>4}", style="bold #c4895a")
         t.append(" days\n", style="dim")
-        t.append("  Total    ", style="dim")
-        t.append(f"{total}", style="bold")
-        t.append("        This year  ", style="dim")
-        t.append(f"{this_year}", style="bold")
-        t.append("   This month  ", style="dim")
-        t.append(f"{this_month}", style="bold")
+        t.append("  Total   ", style="dim")
+        t.append(f"{total:>4}", style="bold")
+        t.append("         Year  ", style="dim")
+        t.append(f"{this_year:>4}", style="bold")
+        t.append("    Month  ", style="dim")
+        t.append(f"{this_month:>4}", style="bold")
         t.append("\n\n  BY TYPE\n", style="dim")
 
         all_types = [(k, ROUTINES[k]) for k in DAY_ORDER] + [("rest", REST_INFO)]
         for key, info in all_types:
             count = counts.get(key, 0)
             t.append(f"  {info['icon']} {info['label']:<22}", style=info["color"])
-            t.append(f"{count}\n", style="bold" if count > 0 else "dim")
+            t.append(f"{count:>4}\n", style="bold" if count > 0 else "dim")
 
         t.append("\n")
         self.query_one("#stats-summary").update(t)
@@ -113,6 +113,19 @@ class StatsScreen(Screen):
             weeks.append(week)
             if weeks[-1][-1] > end and len(weeks) >= 52:
                 break
+
+        # Month label row
+        label_arr = [" "] * (len(weeks) * 2)
+        for wi, week in enumerate(weeks):
+            for day in week:
+                if day.year == self.year and day.day == 1:
+                    name = months[day.month - 1]
+                    for ci, ch in enumerate(name):
+                        if wi * 2 + ci < len(label_arr):
+                            label_arr[wi * 2 + ci] = ch
+                    break
+        grid.append("     ", style="dim")
+        grid.append("".join(label_arr) + "\n", style="dim")
 
         for row_idx, label in enumerate(["Mo","Tu","We","Th","Fr","Sa","Su"]):
             grid.append(f"  {label} ", style="dim")
@@ -152,8 +165,8 @@ class StatsScreen(Screen):
         for mi, m in enumerate(months):
             count = sum(1 for dk in year_data if dk.startswith(f"{self.year}-{mi+1:02d}"))
             style = "bold green" if count > 0 else "dim"
-            monthly.append(f"  {m}: ", style="dim")
-            monthly.append(f"{count}", style=style)
+            monthly.append(f"  {m}  ", style="dim")
+            monthly.append(f"{count:<3}", style=style)
             if (mi + 1) % 4 == 0:
                 monthly.append("\n")
         monthly.append("\n")

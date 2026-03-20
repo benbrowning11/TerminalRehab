@@ -12,13 +12,15 @@ from routines import ROUTINES, BONUS_SECTIONS
 from exercise_how import HOW_TO
 from helpers import today_key
 from screens.info import InfoScreen
+from screens.timer import TimerScreen, parse_timer_phases
 
 
 class RoutineScreen(Screen):
     BINDINGS = [
         Binding("space", "toggle_check", "Check"),
+        Binding("t", "start_timer", "Timer"),
         Binding("i", "show_info", "How & Why"),
-        Binding("d", "mark_done", "Complete Day"),
+        Binding("d", "mark_done", "Complete"),
         Binding("k", "cursor_up", "Up", show=False),
         Binding("j", "cursor_down", "Down", show=False),
         Binding("up", "cursor_up", "Up", show=False),
@@ -42,7 +44,7 @@ class RoutineScreen(Screen):
                 self.flat_items.append({
                     "type": "exercise",
                     "exercise": ex,
-                    "id": f"{self.date_key}-{si}-{ei}",
+                    "id": f"{self.date_key}-{self.day_type}-{si}-{ei}",
                     "bonus": False,
                 })
 
@@ -57,7 +59,7 @@ class RoutineScreen(Screen):
                     self.flat_items.append({
                         "type": "exercise",
                         "exercise": ex,
-                        "id": f"{self.date_key}-b{bi}-{ei}",
+                        "id": f"{self.date_key}-{self.day_type}-b{bi}-{ei}",
                         "bonus": True,
                     })
 
@@ -125,23 +127,31 @@ class RoutineScreen(Screen):
             if not was_checked:
                 self.action_cursor_down()  # auto-advance only when checking
 
+    def action_start_timer(self):
+        item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
+        if not item or item["type"] != "exercise":
+            return
+        ex = item["exercise"]
+        phases = parse_timer_phases(ex.get("sets"))
+        if not phases:
+            return
+        self.app.push_screen(TimerScreen(ex["name"], ex.get("detail", ""), phases))
+
     def action_show_info(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
         if item and item["type"] == "exercise":
             self.app.push_screen(InfoScreen(item["exercise"]))
 
     def action_mark_done(self):
-        completed = db.get_completed_days()
-        if self.date_key in completed:
-            db.remove_completed(self.date_key)  # toggle off for today only
+        if db.is_routine_completed(self.date_key, self.day_type):
+            db.remove_completed(self.date_key, self.day_type)
         else:
             db.set_completed(self.date_key, self.day_type)
         self.refresh_display()
 
     def refresh_display(self):
         checked = db.get_checked_exercises(self.date_key)
-        completed = db.get_completed_days()
-        is_done = self.date_key in completed
+        is_done = db.is_routine_completed(self.date_key, self.day_type)
         r = self.routine
         color = r["color"]
 

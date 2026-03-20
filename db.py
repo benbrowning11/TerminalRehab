@@ -11,10 +11,11 @@ def _connect():
     conn = sqlite3.connect(str(DB_PATH))
     conn.execute("""
         CREATE TABLE IF NOT EXISTS completed_days (
-            date TEXT PRIMARY KEY,
+            date TEXT NOT NULL,
             day_type TEXT NOT NULL,
             completed_at TEXT NOT NULL,
-            cycle_index INTEGER
+            cycle_index INTEGER,
+            PRIMARY KEY (date, day_type)
         )
     """)
     conn.execute("""
@@ -30,14 +31,56 @@ def _connect():
         )
     """)
     conn.commit()
+    _migrate(conn)
     return conn
 
 
+def _migrate(conn):
+    """Migrate completed_days to composite PK (date, day_type) if needed."""
+    info = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='completed_days'"
+    ).fetchone()
+    if info and "PRIMARY KEY (date, day_type)" not in info[0]:
+        conn.execute("ALTER TABLE completed_days RENAME TO completed_days_old")
+        conn.execute("""
+            CREATE TABLE completed_days (
+                date TEXT NOT NULL,
+                day_type TEXT NOT NULL,
+                completed_at TEXT NOT NULL,
+                cycle_index INTEGER,
+                PRIMARY KEY (date, day_type)
+            )
+        """)
+        conn.execute(
+            "INSERT OR IGNORE INTO completed_days "
+            "SELECT date, day_type, completed_at, cycle_index FROM completed_days_old"
+        )
+        conn.execute("DROP TABLE completed_days_old")
+        conn.commit()
+
+
 def get_completed_days():
+    """Return {date: primary_type} — non-presleep types take priority over presleep."""
     conn = _connect()
-    rows = conn.execute("SELECT date, day_type FROM completed_days").fetchall()
+    rows = conn.execute(
+        "SELECT date, day_type FROM completed_days ORDER BY completed_at ASC"
+    ).fetchall()
     conn.close()
-    return {row[0]: row[1] for row in rows}
+    result = {}
+    for date, day_type in rows:
+        if date not in result or result[date].startswith("presleep"):
+            result[date] = day_type
+    return result
+
+
+def is_routine_completed(date_key, day_type):
+    conn = _connect()
+    row = conn.execute(
+        "SELECT 1 FROM completed_days WHERE date = ? AND day_type = ?",
+        (date_key, day_type),
+    ).fetchone()
+    conn.close()
+    return row is not None
 
 
 def get_next_cycle_index():
@@ -74,10 +117,12 @@ def set_completed(date_key, day_type):
     conn.close()
 
 
-def remove_completed(date_key):
+def remove_completed(date_key, day_type):
     conn = _connect()
-    conn.execute("DELETE FROM completed_days WHERE date = ?", (date_key,))
-    conn.execute("DELETE FROM checked_exercises WHERE id LIKE ?", (f"{date_key}-%",))
+    conn.execute(
+        "DELETE FROM completed_days WHERE date = ? AND day_type = ?",
+        (date_key, day_type),
+    )
     conn.commit()
     conn.close()
 
@@ -145,7 +190,10 @@ def get_streak():
 
 
 def get_total():
-    return len(get_completed_days())
+    conn = _connect()
+    row = conn.execute("SELECT COUNT(DISTINCT date) FROM completed_days").fetchone()
+    conn.close()
+    return row[0] if row else 0
 
 
 def get_year_data(year):
