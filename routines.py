@@ -14,9 +14,24 @@ Exports: ROUTINES, BONUS_SECTIONS, CYCLE, PRESLEEP_TYPES, DAY_ORDER, REST_INFO,
 """
 
 import json
+import pickle
 from pathlib import Path
 
 _DATA = Path(__file__).parent / "data"
+_CACHE = Path(__file__).parent / ".cache" / "routines.pkl"
+
+
+def _source_mtimes():
+    files = (
+        list((_DATA / "exercises").glob("*.json"))
+        + list((_DATA / "routines").glob("*.json"))
+        + [_DATA / "bonus_sections.json", _DATA / "config.json"]
+    )
+    return max(f.stat().st_mtime for f in files if f.exists())
+
+
+def _cache_valid():
+    return _CACHE.exists() and _CACHE.stat().st_mtime >= _source_mtimes()
 
 _REQUIRED_EXERCISE_FIELDS = {"name", "detail", "why"}
 _ALLOWED_OVERRIDES = {"sets", "duration", "reps", "sides", "display", "detail", "why"}
@@ -135,7 +150,18 @@ def _build():
     return routines, bonus_sections, config
 
 
-ROUTINES, BONUS_SECTIONS, _config = _build()
+def _build_cached():
+    if _cache_valid():
+        with open(_CACHE, "rb") as f:
+            return pickle.load(f)
+    result = _build()
+    _CACHE.parent.mkdir(exist_ok=True)
+    with open(_CACHE, "wb") as f:
+        pickle.dump(result, f)
+    return result
+
+
+ROUTINES, BONUS_SECTIONS, _config = _build_cached()
 
 CYCLE          = _config["cycle"]
 PRESLEEP_TYPES = _config["presleep_types"]
