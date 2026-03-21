@@ -119,6 +119,7 @@ class TimerScreen(ModalScreen):
 
     BINDINGS = [
         Binding("space", "advance", "Start / Pause"),
+        Binding("a", "toggle_auto", "Auto"),
         Binding("escape", "close_timer", "Close"),
         Binding("q", "close_timer", "Close"),
     ]
@@ -133,6 +134,7 @@ class TimerScreen(ModalScreen):
         self.remaining = phases[0]["seconds"]
         self.paused = True
         self.complete = False
+        self.auto_advance = False  # when True, work phases don't pause after rest
 
     def compose(self):
         with Horizontal(id="timer-layout"):
@@ -185,9 +187,7 @@ class TimerScreen(ModalScreen):
             self.remaining = 0
         else:
             self.remaining = self.phases[self.phase_idx]["seconds"]
-            # Work phases pause so the user can get into position;
-            # rest phases run automatically.
-            if self.phases[self.phase_idx]["kind"] == "work":
+            if self.phases[self.phase_idx]["kind"] == "work" and not self.auto_advance:
                 self.paused = True
 
     def action_advance(self):
@@ -196,6 +196,10 @@ class TimerScreen(ModalScreen):
         else:
             self.paused = not self.paused
             self.refresh_display()
+
+    def action_toggle_auto(self):
+        self.auto_advance = not self.auto_advance
+        self.refresh_display()
 
     def action_close_timer(self):
         self.app.pop_screen()
@@ -226,6 +230,13 @@ class TimerScreen(ModalScreen):
         dots = self.query_one("#timer-dots", Static)
         hint = self.query_one("#timer-hint", Static)
 
+        auto_label = Text()
+        auto_label.append("[a] auto: ", style="dim")
+        if self.auto_advance:
+            auto_label.append("ON", style="bold green")
+        else:
+            auto_label.append("off", style="dim")
+
         if self.complete:
             phase_label.update(Text("✓  Complete!", style="bold green", justify="center"))
             digits.update("0:00")
@@ -249,7 +260,7 @@ class TimerScreen(ModalScreen):
             else:
                 status.update(Text("Resting", style="dim", justify="center"))
             dots.update(self._dots())
-            hint.update(Text("[space] pause   [q] close", style="dim", justify="center"))
+            hint.update(auto_label)
         else:
             if self.remaining <= 5:
                 color = "red"
@@ -268,4 +279,4 @@ class TimerScreen(ModalScreen):
                 status.update("")
 
             dots.update(self._dots())
-            hint.update(Text("[space] pause   [q] close", style="dim", justify="center"))
+            hint.update(auto_label)
