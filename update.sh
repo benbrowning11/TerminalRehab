@@ -23,5 +23,7 @@ cp helpers.py "$INSTALL_DIR/"
 cp -r screens "$INSTALL_DIR/"
 cp -r data "$INSTALL_DIR/"
 
+rm -f "$INSTALL_DIR/.cache/routines.pkl"
+
 echo "  ✓ Updated. Run with: terminalrehab"
 echo ""

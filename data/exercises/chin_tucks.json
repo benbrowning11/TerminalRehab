@@ -1,10 +1,12 @@
 {
   "name": "Chin Tucks",
-  "detail": "Sitting upright, pull chin straight back — like making a double chin. Hold 5s. Small movement, no tilting.",
+  "detail": "Sitting upright, pull chin straight back — like making a double chin. Small movement, no tilting.",
   "why": "The primary fix for forward head posture. Strengthens deep neck flexors that hold your head above your spine instead of in front of it.",
   "sets": 3,
   "duration": null,
+  "rep_duration": 5,
   "reps": 10,
+  "rest": 30,
   "sides": false,
   "display": null
 }

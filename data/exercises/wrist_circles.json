@@ -1,10 +1,10 @@
 {
   "name": "Wrist Circles",
-  "detail": "10 each direction, each wrist. Slow, full range.",
+  "detail": "Slow, full range. Complete all reps clockwise then counter-clockwise.",
   "why": "Warms synovial fluid in the wrist joint and primes the dorsal structures before any loading. Non-negotiable before climbing.",
   "sets": 1,
   "duration": null,
-  "reps": null,
-  "sides": false,
-  "display": null
+  "reps": 10,
+  "sides": true,
+  "display": "10/direction/wrist"
 }

@@ -1,10 +1,12 @@
 {
   "name": "Glute Bridge",
-  "detail": "On back, knees bent, feet flat. Drive hips to ceiling. Squeeze glutes hard at top. Hold 2s each rep.",
+  "detail": "On back, knees bent, feet flat. Drive hips to ceiling. Squeeze glutes hard at top.",
   "why": "Weak glutes force the lower back and hip flexors to compensate — placing load on the spine that limits high foot placement.",
   "sets": 3,
   "duration": null,
+  "rep_duration": 2,
   "reps": 15,
+  "rest": 60,
   "sides": false,
   "display": null
 }

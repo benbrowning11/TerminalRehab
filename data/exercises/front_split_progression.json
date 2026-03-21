@@ -5,6 +5,7 @@
   "sets": 1,
   "duration": 60,
   "reps": null,
+  "rest_between_sides": 15,
   "sides": true,
   "display": null
 }

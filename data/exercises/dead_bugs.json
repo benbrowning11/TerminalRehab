@@ -1,10 +1,11 @@
 {
   "name": "Dead Bugs",
-  "detail": "On back, arms up, knees at 90\u00b0. Extend opposite arm and leg until nearly flat. Press lower back into the floor the entire time.",
+  "detail": "On back, arms up, knees at 90°. Extend opposite arm and leg until nearly flat. Press lower back into the floor the entire time.",
   "why": "Deep core stability that transfers directly to climbing. Without it, force leaks through your torso into the shoulder and wrist.",
   "sets": 3,
   "duration": null,
   "reps": 8,
+  "rest": 60,
   "sides": true,
   "display": null
 }

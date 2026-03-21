@@ -1,10 +1,12 @@
 {
   "name": "Prone Superman",
-  "detail": "Face down, arms extended overhead. Lift arms, chest, and legs simultaneously. Hold 3s at top.",
+  "detail": "Face down, arms extended overhead. Lift arms, chest, and legs simultaneously.",
   "why": "Posterior chain — lower back, glutes, rear shoulders. The upper back component complements your Y-T-W and builds endurance in the scapular stabilisers.",
   "sets": 3,
   "duration": null,
+  "rep_duration": 3,
   "reps": 10,
+  "rest": 60,
   "sides": false,
   "display": null
 }

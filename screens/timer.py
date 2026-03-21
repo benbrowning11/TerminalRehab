@@ -7,26 +7,56 @@ from rich.text import Text
 from exercise_how import HOW_TO
 
 
-PREP_SECONDS = 5
+DEFAULT_REST = 5  # seconds between phases when exercise doesn't specify
 
 
 def exercise_timer_phases(ex):
-    """Return [(label, seconds), ...] or None if not a timed exercise."""
+    """Return [{label, seconds, kind, dot}] phases or None if not a timed exercise.
+
+    kind is "work" or "rest". dot marks the first phase of each logical block
+    (used for the progress dots display).
+    """
     duration = ex.get("duration")
-    if not duration:
+    rep_duration = ex.get("rep_duration")
+    if not duration and not rep_duration:
         return None
+
     sets = ex.get("sets") or 1
+    reps = ex.get("reps") or 1
     sides = ex.get("sides", False)
+    rest = ex.get("rest")                      # rest between sets (None = DEFAULT_REST)
+    rest_between_reps = ex.get("rest_between_reps")
+    rest_between_sides = ex.get("rest_between_sides")
 
     phases = []
-    for s in range(sets):
-        prefix = f"Set {s + 1} of {sets} — " if sets > 1 else ""
-        if sides:
-            phases.append((f"{prefix}Left side", duration))
-            phases.append((f"{prefix}Right side", duration))
+
+    def add_work(label):
+        if rep_duration:
+            for r in range(reps):
+                rep_label = f"{label} — Rep {r + 1}" if reps > 1 else label
+                phases.append({"label": rep_label, "seconds": rep_duration, "kind": "work", "dot": r == 0})
+                if rest_between_reps and r < reps - 1:
+                    phases.append({"label": "Rest", "seconds": rest_between_reps, "kind": "rest", "dot": False})
         else:
-            label = prefix.rstrip(" — ") if prefix else "Hold"
-            phases.append((label, duration))
+            phases.append({"label": label, "seconds": duration, "kind": "work", "dot": True})
+
+    for s in range(sets):
+        set_prefix = f"Set {s + 1} of {sets} — " if sets > 1 else ""
+
+        if sides:
+            for side_i, side_name in enumerate(["Left side", "Right side"]):
+                add_work(f"{set_prefix}{side_name}")
+                if side_i == 0:
+                    sr = rest_between_sides if rest_between_sides is not None else DEFAULT_REST
+                    phases.append({"label": "Switch sides", "seconds": sr, "kind": "rest", "dot": False})
+        else:
+            label = set_prefix.rstrip(" — ") if set_prefix else "Hold"
+            add_work(label)
+
+        if s < sets - 1:
+            set_rest = rest if rest is not None else DEFAULT_REST
+            phases.append({"label": "Rest", "seconds": set_rest, "kind": "rest", "dot": False})
+
     return phases or None
 
 
@@ -100,8 +130,7 @@ class TimerScreen(ModalScreen):
         self.detail = exercise.get("detail", "")
         self.phases = phases
         self.phase_idx = 0
-        self.remaining = phases[0][1]
-        self.is_prep = False
+        self.remaining = phases[0]["seconds"]
         self.paused = True
         self.complete = False
 
@@ -146,32 +175,24 @@ class TimerScreen(ModalScreen):
             return
         self.remaining -= 1
         if self.remaining <= 0:
-            if self.is_prep:
-                self._start_phase()
-            else:
-                self._end_phase()
+            self._advance_phase()
         self.refresh_display()
 
-    def _start_phase(self):
-        self.is_prep = False
-        self.remaining = self.phases[self.phase_idx][1]
-
-    def _end_phase(self):
+    def _advance_phase(self):
         self.phase_idx += 1
         if self.phase_idx >= len(self.phases):
             self.complete = True
             self.remaining = 0
         else:
-            self.is_prep = True
-            self.remaining = PREP_SECONDS
+            self.remaining = self.phases[self.phase_idx]["seconds"]
+            # Work phases pause so the user can get into position;
+            # rest phases run automatically.
+            if self.phases[self.phase_idx]["kind"] == "work":
+                self.paused = True
 
     def action_advance(self):
         if self.complete:
             self.app.pop_screen()
-        elif self.is_prep:
-            self._start_phase()
-            self.paused = False
-            self.refresh_display()
         else:
             self.paused = not self.paused
             self.refresh_display()
@@ -185,12 +206,14 @@ class TimerScreen(ModalScreen):
 
     def _dots(self):
         t = Text(justify="center")
-        for i in range(len(self.phases)):
-            if i > 0:
+        dot_indices = [i for i, p in enumerate(self.phases) if p["dot"]]
+        for dot_i, i in enumerate(dot_indices):
+            if dot_i > 0:
                 t.append("   ")
-            if i < self.phase_idx:
+            next_dot = dot_indices[dot_i + 1] if dot_i + 1 < len(dot_indices) else len(self.phases)
+            if self.phase_idx >= next_dot:
                 t.append("✓", style="bold green")
-            elif i == self.phase_idx:
+            elif self.phase_idx >= i:
                 t.append("●", style="bold white")
             else:
                 t.append("○", style="dim")
@@ -210,20 +233,24 @@ class TimerScreen(ModalScreen):
             status.update("")
             dots.update("")
             hint.update(Text("[space] close   [q] close", style="dim", justify="center"))
+            return
 
-        elif self.is_prep:
-            next_label = self.phases[self.phase_idx][0]
-            phase_label.update(Text(next_label, style="bold #c4895a", justify="center"))
-            digits.update(str(self.remaining))
-            digits.styles.color = "white"
-            status.update(Text("Get ready", style="dim", justify="center"))
+        current = self.phases[self.phase_idx]
+        is_rest = current["kind"] == "rest"
+        label = current["label"]
+        time_str = self._fmt(self.remaining)
+
+        if is_rest:
+            phase_label.update(Text(label, style="bold #c4895a", justify="center"))
+            digits.update(time_str)
+            digits.styles.color = "#c4895a"
+            if self.paused:
+                status.update(Text("PAUSED — press space to continue", style="bold yellow", justify="center"))
+            else:
+                status.update(Text("Resting", style="dim", justify="center"))
             dots.update(self._dots())
-            hint.update(Text("[space] start now   [q] close", style="dim", justify="center"))
-
+            hint.update(Text("[space] pause   [q] close", style="dim", justify="center"))
         else:
-            label = self.phases[self.phase_idx][0]
-            time_str = self._fmt(self.remaining)
-
             if self.remaining <= 5:
                 color = "red"
             elif self.remaining <= 15:
