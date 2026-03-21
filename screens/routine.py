@@ -135,7 +135,17 @@ class RoutineScreen(Screen):
         phases = exercise_timer_phases(ex)
         if not phases:
             return
-        self.app.push_screen(TimerScreen(ex, phases))
+
+        def on_timer_done(completed: bool):
+            if completed:
+                already_checked = item["id"] in db.get_checked_exercises(self.date_key)
+                if not already_checked:
+                    db.toggle_exercise(item["id"])
+                    self.action_cursor_down()  # advances cursor and refreshes
+                    return
+            self.refresh_display()
+
+        self.app.push_screen(TimerScreen(ex, phases), on_timer_done)
 
     def action_show_info(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None

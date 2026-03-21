@@ -6,6 +6,7 @@ from rich.text import Text
 
 from exercise_how import HOW_TO
 import sounds
+import settings
 
 
 DEFAULT_REST = 5  # seconds between phases when exercise doesn't specify
@@ -131,13 +132,15 @@ class TimerScreen(ModalScreen):
         self.exercise = exercise
         self.exercise_name = exercise["name"]
         self.detail = exercise.get("detail", "")
-        self.phases = phases
+        # Prepend a "Get ready" phase: 4 sec, beeps at 3/2/1, auto-advances to first work
+        self.phases = [{"label": "Get ready", "seconds": 4, "kind": "rest", "dot": False}] + phases
         self.phase_idx = 0
-        self.remaining = phases[0]["seconds"]
-        self.paused = True
+        self.remaining = self.phases[0]["seconds"]
+        self.paused = False  # pre-start countdown runs automatically
         self.complete = False
-        self.auto_advance = False
-        self.sound_enabled = True
+        s = settings.load()
+        self.auto_advance = s["auto_advance"]
+        self.sound_enabled = s["sound_enabled"]
 
     def compose(self):
         with Horizontal(id="timer-layout"):
@@ -205,21 +208,23 @@ class TimerScreen(ModalScreen):
 
     def action_advance(self):
         if self.complete:
-            self.app.pop_screen()
+            self.dismiss(True)
         else:
             self.paused = not self.paused
             self.refresh_display()
 
     def action_toggle_auto(self):
         self.auto_advance = not self.auto_advance
+        settings.save(auto_advance=self.auto_advance)
         self.refresh_display()
 
     def action_toggle_sound(self):
         self.sound_enabled = not self.sound_enabled
+        settings.save(sound_enabled=self.sound_enabled)
         self.refresh_display()
 
     def action_close_timer(self):
-        self.app.pop_screen()
+        self.dismiss(self.complete)
 
     def _fmt(self, secs):
         m, s = divmod(max(secs, 0), 60)
