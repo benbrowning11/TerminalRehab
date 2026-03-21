@@ -29,6 +29,10 @@
           "sets": 2,
           "detail": "Back of hand on table, press down gently. Hold without forcing it.",
           "why": "Stretch only today — maintains joint capsule pliability between sessions without adding stress."
+        },
+        {
+          "ref": "wrist_flexor_stretch",
+          "why": "Unloads the flexors that get hammered every climbing session. Quick and targeted — worth doing every day."
         }
       ]
     },
@@ -45,6 +49,12 @@
           "ref": "side_lying_external_rotation",
           "detail": "Left side focus. Light and controlled. No weight today.",
           "why": "Daily infraspinatus frequency matters more than intensity. Even light reps accumulate the volume needed."
+        },
+        {
+          "ref": "serratus_punch",
+          "sets": 1,
+          "detail": "Arm straight to ceiling, punch toward the ceiling by protracting the scapula. Light and controlled today.",
+          "why": "Even one light set keeps the serratus activation pattern fresh. Frequency matters more than intensity for this muscle."
         },
         {
           "ref": "neck_lateral_stretch",

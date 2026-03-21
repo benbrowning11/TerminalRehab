@@ -48,7 +48,8 @@
           "ref": "dorsal_wrist_mobilisation",
           "detail": "Back of hand on table, lean forward gently. Try different hand angles.",
           "why": "Opens the dorsal wrist capsule compressed by slopers, crimps, and typing. Weekly dedicated work here compounds over time."
-        }
+        },
+        "wrist_flexor_stretch"
       ]
     },
     {
@@ -66,6 +67,7 @@
           "ref": "glute_bridge",
           "why": "Weak glutes can't oppose tight hip flexors — so the pelvis tips forward. This directly restores the balance."
         },
+        "clamshells",
         {
           "ref": "dead_bugs",
           "why": "Deep core stability in the same neutral pelvis position you just drilled. Trains the abs to hold the pelvis level under load."
@@ -75,7 +77,8 @@
           "duration": 60,
           "detail": "Front shin across the mat, rear leg extended back. Fold forward over the front shin. Breathe into the hip.",
           "why": "Tight hip rotators contribute to anterior tilt and limit climbing hip turnout. The two are connected."
-        }
+        },
+        "hip_90_90_stretch"
       ]
     }
   ],

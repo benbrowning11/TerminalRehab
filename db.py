@@ -60,7 +60,7 @@ def _migrate(conn):
 
 
 def get_completed_days():
-    """Return {date: primary_type} — non-presleep types take priority over presleep."""
+    """Return {date: primary_type} — climbing/training/flex/recovery beat presleep/rest for display."""
     conn = _connect()
     rows = conn.execute(
         "SELECT date, day_type FROM completed_days ORDER BY completed_at ASC"
@@ -68,9 +68,22 @@ def get_completed_days():
     conn.close()
     result = {}
     for date, day_type in rows:
-        if date not in result or result[date].startswith("presleep"):
+        existing = result.get(date)
+        if existing is None:
+            result[date] = day_type
+        elif existing.startswith("presleep") or existing == "rest":
             result[date] = day_type
     return result
+
+
+def get_all_completed_today(date_key):
+    """Return set of all day_types completed on date_key."""
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT day_type FROM completed_days WHERE date = ?", (date_key,)
+    ).fetchall()
+    conn.close()
+    return {row[0] for row in rows}
 
 
 def is_routine_completed(date_key, day_type):
@@ -197,13 +210,21 @@ def get_total():
 
 
 def get_year_data(year):
+    """Return {date: primary_type} for the calendar — same priority as get_completed_days."""
     conn = _connect()
     rows = conn.execute(
-        "SELECT date, day_type FROM completed_days WHERE date LIKE ?",
+        "SELECT date, day_type FROM completed_days WHERE date LIKE ? ORDER BY completed_at ASC",
         (f"{year}-%",),
     ).fetchall()
     conn.close()
-    return {row[0]: row[1] for row in rows}
+    result = {}
+    for d, day_type in rows:
+        existing = result.get(d)
+        if existing is None:
+            result[d] = day_type
+        elif existing.startswith("presleep") or existing == "rest":
+            result[d] = day_type
+    return result
 
 
 def get_best_streak():

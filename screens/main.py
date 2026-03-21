@@ -72,7 +72,7 @@ class MainScreen(Screen):
         total = db.get_total()
         completed = db.get_completed_days()
         today = today_key()
-        today_type = completed.get(today)
+        today_done = db.get_all_completed_today(today)
         suggested_type = db.get_suggested_type()
 
         text = Text("\n")
@@ -83,12 +83,13 @@ class MainScreen(Screen):
         text.append("\n\n")
 
         text.append(f"  {date.today().strftime('%A, %d %B %Y')}\n", style="bold")
-        if today_type:
-            if today_type == "rest":
-                text.append(f"  ✓ Completed: {REST_INFO['icon']} {REST_INFO['label']}\n\n", style="green")
-            else:
-                r = ROUTINES[today_type]
-                text.append(f"  ✓ Completed: {r['icon']} {r['label']}\n\n", style="green")
+        main_done = [t for t in today_done if not t.startswith("presleep")]
+        if main_done:
+            text.append("  ✓ Done today: ", style="green")
+            for t in main_done:
+                info = REST_INFO if t == "rest" else ROUTINES[t]
+                text.append(f"{info['icon']} {info['label']}  ", style="green")
+            text.append("\n\n")
         elif suggested_type == "rest":
             text.append(f"  Suggested: {REST_INFO['icon']} {REST_INFO['label']}", style=REST_INFO["color"])
             text.append("  [r] to log\n\n", style="dim italic")
@@ -102,7 +103,7 @@ class MainScreen(Screen):
 
         for i, key in enumerate([k for k in DAY_ORDER if k != "presleep"], 1):
             r = ROUTINES[key]
-            is_done = today_type == key
+            is_done = key in today_done
             is_suggested = suggested_type == key
             text.append(f"  [{i}] ", style=f"bold {r['color']}")
             text.append(f"{r['icon']} {r['label']}", style="bold green" if is_done else "bold")
@@ -113,7 +114,7 @@ class MainScreen(Screen):
                 text.append("  ←", style=r["color"])
             text.append("\n")
 
-        is_rest_done = today_type == "rest"
+        is_rest_done = "rest" in today_done
         is_rest_suggested = suggested_type == "rest"
         text.append(f"  [r] ", style=f"bold {REST_INFO['color']}")
         text.append(f"{REST_INFO['icon']} {REST_INFO['label']}", style="bold green" if is_rest_done else "bold")
@@ -123,11 +124,12 @@ class MainScreen(Screen):
             text.append("  ←", style=REST_INFO["color"])
         text.append("\n")
 
-        is_ps_done = today_type in PRESLEEP_TYPES
+        ps_done = today_done & set(PRESLEEP_TYPES)
         text.append(f"\n  [n] ", style="bold #7a8bb8")
-        text.append("🌙 Pre-Sleep Stretch", style="bold green" if is_ps_done else "bold")
-        if is_ps_done:
-            text.append(f"  ✓ {ROUTINES[today_type]['label']}", style="green")
+        text.append("🌙 Pre-Sleep Stretch", style="bold green" if ps_done else "bold")
+        if ps_done:
+            labels = "  ".join(f"✓ {ROUTINES[t]['label']}" for t in ps_done)
+            text.append(f"  {labels}", style="green")
         else:
             text.append("  General · Splits · Upper Body", style="dim")
         text.append("\n")
