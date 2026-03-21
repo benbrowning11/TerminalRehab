@@ -30,6 +30,19 @@ def _connect():
             day_type TEXT NOT NULL
         )
     """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS exercise_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            date TEXT NOT NULL,
+            day_type TEXT NOT NULL,
+            exercise_name TEXT NOT NULL,
+            flagged INTEGER NOT NULL DEFAULT 0,
+            effort INTEGER,
+            note TEXT,
+            logged_at TEXT NOT NULL,
+            UNIQUE (date, day_type, exercise_name)
+        )
+    """)
     conn.commit()
     _migrate(conn)
     return conn
@@ -254,9 +267,89 @@ def get_type_counts():
     return {row[0]: row[1] for row in rows}
 
 
+def upsert_exercise_log(date_key, day_type, exercise_name, flagged=None, effort=None, note=None):
+    """Create or update a log entry for one exercise. Only provided fields are changed."""
+    conn = _connect()
+    row = conn.execute(
+        "SELECT flagged, effort, note FROM exercise_logs WHERE date=? AND day_type=? AND exercise_name=?",
+        (date_key, day_type, exercise_name),
+    ).fetchone()
+    if row:
+        new_flagged = flagged if flagged is not None else row[0]
+        new_effort  = effort  if effort  is not None else row[1]
+        new_note    = note    if note    is not None else row[2]
+        conn.execute(
+            "UPDATE exercise_logs SET flagged=?, effort=?, note=?, logged_at=? "
+            "WHERE date=? AND day_type=? AND exercise_name=?",
+            (new_flagged, new_effort, new_note, datetime.now().isoformat(),
+             date_key, day_type, exercise_name),
+        )
+    else:
+        conn.execute(
+            "INSERT INTO exercise_logs (date, day_type, exercise_name, flagged, effort, note, logged_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (date_key, day_type, exercise_name,
+             flagged or 0, effort, note, datetime.now().isoformat()),
+        )
+    conn.commit()
+    conn.close()
+
+
+def get_exercise_log(date_key, day_type, exercise_name):
+    """Return {flagged, effort, note} for one exercise, or None."""
+    conn = _connect()
+    row = conn.execute(
+        "SELECT flagged, effort, note FROM exercise_logs WHERE date=? AND day_type=? AND exercise_name=?",
+        (date_key, day_type, exercise_name),
+    ).fetchone()
+    conn.close()
+    if row:
+        return {"flagged": bool(row[0]), "effort": row[1], "note": row[2]}
+    return None
+
+
+def get_exercise_history(exercise_name, limit=30):
+    """Return last N log rows for an exercise, newest first."""
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT date, day_type, flagged, effort, note FROM exercise_logs "
+        "WHERE exercise_name=? ORDER BY date DESC, logged_at DESC LIMIT ?",
+        (exercise_name, limit),
+    ).fetchall()
+    conn.close()
+    return [{"date": r[0], "day_type": r[1], "flagged": bool(r[2]),
+             "effort": r[3], "note": r[4]} for r in rows]
+
+
+def get_flagged_exercises(limit=50):
+    """Return recent flagged exercise entries, newest first."""
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT date, day_type, exercise_name, effort, note FROM exercise_logs "
+        "WHERE flagged=1 ORDER BY date DESC, logged_at DESC LIMIT ?",
+        (limit,),
+    ).fetchall()
+    conn.close()
+    return [{"date": r[0], "day_type": r[1], "exercise_name": r[2],
+             "effort": r[3], "note": r[4]} for r in rows]
+
+
+def get_logs_for_session(date_key, day_type):
+    """Return all log entries for a session keyed by exercise_name."""
+    conn = _connect()
+    rows = conn.execute(
+        "SELECT exercise_name, flagged, effort, note FROM exercise_logs "
+        "WHERE date=? AND day_type=?",
+        (date_key, day_type),
+    ).fetchall()
+    conn.close()
+    return {r[0]: {"flagged": bool(r[1]), "effort": r[2], "note": r[3]} for r in rows}
+
+
 def clear_all():
     conn = _connect()
     conn.execute("DELETE FROM completed_days")
     conn.execute("DELETE FROM checked_exercises")
+    conn.execute("DELETE FROM exercise_logs")
     conn.commit()
     conn.close()
