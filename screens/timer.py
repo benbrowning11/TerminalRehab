@@ -5,6 +5,7 @@ from textual.widgets import Static, Digits
 from rich.text import Text
 
 from exercise_how import HOW_TO
+import sounds
 
 
 DEFAULT_REST = 5  # seconds between phases when exercise doesn't specify
@@ -120,6 +121,7 @@ class TimerScreen(ModalScreen):
     BINDINGS = [
         Binding("space", "advance", "Start / Pause"),
         Binding("a", "toggle_auto", "Auto"),
+        Binding("b", "toggle_sound", "Sound"),
         Binding("escape", "close_timer", "Close"),
         Binding("q", "close_timer", "Close"),
     ]
@@ -134,7 +136,8 @@ class TimerScreen(ModalScreen):
         self.remaining = phases[0]["seconds"]
         self.paused = True
         self.complete = False
-        self.auto_advance = False  # when True, work phases don't pause after rest
+        self.auto_advance = False
+        self.sound_enabled = True
 
     def compose(self):
         with Horizontal(id="timer-layout"):
@@ -176,19 +179,29 @@ class TimerScreen(ModalScreen):
         if self.paused or self.complete:
             return
         self.remaining -= 1
+        # Countdown beeps: fire during rest phases to signal the next work phase is coming
+        if self.sound_enabled and self.remaining in (3, 2, 1):
+            current = self.phases[self.phase_idx]
+            if current["kind"] == "rest" and self.phase_idx + 1 < len(self.phases):
+                sounds.play_tick()
         if self.remaining <= 0:
             self._advance_phase()
         self.refresh_display()
 
     def _advance_phase(self):
+        finished_kind = self.phases[self.phase_idx]["kind"]
         self.phase_idx += 1
         if self.phase_idx >= len(self.phases):
             self.complete = True
             self.remaining = 0
+            if self.sound_enabled:
+                sounds.play_all_done()
         else:
             self.remaining = self.phases[self.phase_idx]["seconds"]
             if self.phases[self.phase_idx]["kind"] == "work" and not self.auto_advance:
                 self.paused = True
+            if self.sound_enabled and finished_kind == "work":
+                sounds.play_phase_done()
 
     def action_advance(self):
         if self.complete:
@@ -199,6 +212,10 @@ class TimerScreen(ModalScreen):
 
     def action_toggle_auto(self):
         self.auto_advance = not self.auto_advance
+        self.refresh_display()
+
+    def action_toggle_sound(self):
+        self.sound_enabled = not self.sound_enabled
         self.refresh_display()
 
     def action_close_timer(self):
@@ -230,12 +247,11 @@ class TimerScreen(ModalScreen):
         dots = self.query_one("#timer-dots", Static)
         hint = self.query_one("#timer-hint", Static)
 
-        auto_label = Text()
+        auto_label = Text(justify="center")
         auto_label.append("[a] auto: ", style="dim")
-        if self.auto_advance:
-            auto_label.append("ON", style="bold green")
-        else:
-            auto_label.append("off", style="dim")
+        auto_label.append("ON  " if self.auto_advance else "off  ", style="bold green" if self.auto_advance else "dim")
+        auto_label.append("[b] sound: ", style="dim")
+        auto_label.append("ON" if self.sound_enabled else "off", style="bold green" if self.sound_enabled else "dim")
 
         if self.complete:
             phase_label.update(Text("✓  Complete!", style="bold green", justify="center"))
