@@ -56,13 +56,16 @@ HOW_TO = {
     "Eccentric Wrist Curls": (
         "PALM UP (finger flexors):\n"
         "1. Forearm resting on thigh, palm up, 2kg dumbbell in hand.\n"
-        "2. Use your other hand to help curl the weight up.\n"
-        "3. Remove the helping hand at the top.\n"
+        "2. Use your other hand to help curl the weight to the top.\n"
+        "3. Remove the helping hand.\n"
         "4. Lower slowly over 3s with one hand only.\n"
-        "5. Help back up, repeat. 10 reps.\n\n"
+        "5. Grab with both hands to curl back up. 10 reps.\n\n"
         "PALM DOWN (extensors — your problem area):\n"
-        "Same setup but palm faces down. Curl the back of the hand\n"
-        "toward the ceiling, help up, resist alone on the way down."
+        "1. Same position but palm faces down.\n"
+        "2. Use other hand to help curl the back of the hand toward the ceiling.\n"
+        "3. Remove the helping hand.\n"
+        "4. Lower slowly over 3s with one hand only.\n"
+        "5. Grab with both hands to curl back up. 10 reps."
     ),
     "Wall Slides": (
         "1. Stand with your back flat against a wall.\n"
@@ -85,14 +88,13 @@ HOW_TO = {
         "You should feel it at the back of the shoulder only."
     ),
     "Prone Y-T-W": (
-        "Lie face down on the floor. NO weights.\n\n"
-        "Y: Raise arms into a wide Y shape overhead, thumbs up.\n"
-        "   Hold 2s. Lower slowly.\n\n"
-        "T: Arms straight out to the sides at shoulder height.\n"
-        "   Hold 2s. Lower slowly.\n\n"
-        "W: Pull elbows toward your hips, forearms raised — like a W.\n"
-        "   Squeeze shoulder blades hard at the top. Hold 2s.\n\n"
-        "6 reps of each letter. This is harder than it looks."
+        "1. Lie face down on the floor, arms extended. No weights.\n"
+        "2. Y — raise arms into a wide Y overhead, thumbs up. Hold 2s, lower slowly.\n"
+        "3. T — raise arms straight out to the sides at shoulder height. Hold 2s, lower slowly.\n"
+        "4. W — pull elbows toward your hips, forearms raised in a W shape. Squeeze\n"
+        "   shoulder blades hard at the top. Hold 2s, lower slowly.\n"
+        "5. 6 reps of each position.\n"
+        "Keep the movement slow — this is harder than it looks."
     ),
     "Light Dead Hang": (
         "1. Grip a hangboard, pull-up bar, or sturdy doorframe.\n"
@@ -144,21 +146,21 @@ HOW_TO = {
         "5. 10 reps per side."
     ),
     "Upper Back Cat-Cow": (
-        "1. Hands and knees, wrists under shoulders, knees under hips.\n\n"
-        "CAT: Round ONLY your upper and mid back toward the ceiling.\n"
-        "   Pull your shoulder blades apart. Let the head hang down.\n\n"
-        "COW: Drop the upper back toward the floor.\n"
-        "   Squeeze shoulder blades together. Chest opens.\n\n"
-        "10 slow reps. Try to isolate the thoracic spine — the lower back\n"
-        "should move as little as possible."
+        "1. Hands and knees, wrists under shoulders, knees under hips.\n"
+        "2. CAT — exhale, round ONLY the upper and mid back toward the ceiling.\n"
+        "   Pull shoulder blades apart, let the head hang.\n"
+        "3. COW — inhale, drop the upper back toward the floor.\n"
+        "   Squeeze shoulder blades together, chest opens.\n"
+        "4. 10 slow reps.\n"
+        "Keep the lower back still — this is thoracic spine only."
     ),
     "Cat-Cow": (
-        "1. Hands and knees, wrists under shoulders.\n\n"
-        "CAT: Round the ENTIRE spine from tailbone to neck toward\n"
-        "   the ceiling. Head drops down. Exhale.\n\n"
-        "COW: Drop the belly toward the floor. Tailbone and head rise.\n"
-        "   Chest opens. Inhale.\n\n"
-        "10 slow reps. Move through the full spine with each rep."
+        "1. Hands and knees, wrists under shoulders, knees under hips.\n"
+        "2. CAT — exhale, round the entire spine from tailbone to neck toward the ceiling.\n"
+        "   Head drops, belly pulls up.\n"
+        "3. COW — inhale, drop the belly toward the floor.\n"
+        "   Tailbone and head rise, chest opens.\n"
+        "4. 10 slow reps. Move through the full spine with each rep."
     ),
     "Child's Pose": (
         "1. Kneel, then sit back onto your heels.\n"
@@ -208,13 +210,12 @@ HOW_TO = {
     ),
     "Calf & Ankle Stretch": (
         "STRAIGHT LEG — gastrocnemius (upper calf):\n"
-        "1. Face a wall. Place the ball of one foot against the base.\n"
-        "   Heel stays on the floor.\n"
-        "2. Drive your knee toward the wall, over your toes.\n"
-        "3. Hold 30s.\n\n"
+        "1. Face a wall. Place the ball of one foot against the base, heel flat on the floor.\n"
+        "2. Drive your knee toward the wall over your toes.\n"
+        "3. Hold 30s. Switch sides.\n\n"
         "BENT KNEE — soleus (lower calf):\n"
-        "Same position, but bend the knee as you drive it forward.\n"
-        "You feel a lower, deeper stretch. Hold 30s.\n\n"
+        "1. Same position, but bend the knee as you drive it forward.\n"
+        "2. Feel a lower, deeper stretch. Hold 30s. Switch sides.\n\n"
         "Do both — they target different muscles."
     ),
     "Ankle Mobilisation": (
@@ -401,5 +402,65 @@ HOW_TO = {
         "6. Push off to return to centre. 8 reps each side.\n"
         "Feel it in the inner thigh of the straight leg (stretch)\n"
         "and outer hip of the bent leg (strength)."
+    ),
+    "Serratus Punch": (
+        "1. Lie on your back, one arm extended straight up toward the ceiling, elbow locked.\n"
+        "2. Without bending the elbow, punch your fist higher by protracting the scapula —\n"
+        "   drive the shoulder blade away from the spine and off the ribs.\n"
+        "3. The arm itself barely moves — the action is entirely in the shoulder blade.\n"
+        "4. Lower the shoulder blade back to neutral with control.\n"
+        "5. 10 reps, then switch sides.\n"
+        "Feel it at the side of the ribcage just under the armpit, not the front shoulder."
+    ),
+    "Wrist Flexor Stretch": (
+        "1. Extend one arm in front of you, palm facing up, elbow fully straight.\n"
+        "2. Use your other hand to gently pull the fingers back toward you.\n"
+        "3. Hold for 20s without forcing it.\n"
+        "4. Switch sides.\n"
+        "Keep the elbow locked straight throughout — bending it reduces the stretch."
+    ),
+    "90/90 Hip Stretch": (
+        "1. Sit on the floor. Place the front leg with the shin across in front of you at 90°.\n"
+        "2. Place the back leg behind you with the shin trailing back at 90°.\n"
+        "3. Sit tall — do not slump backward.\n"
+        "4. Hinge forward from the hips over the front shin with a flat back.\n"
+        "5. Hold 45s, then switch sides.\n"
+        "You feel the front hip externally (outer glute) and the rear hip internally — both working."
+    ),
+    "Clamshells": (
+        "1. Lie on your side, hips stacked directly on top of each other.\n"
+        "2. Knees bent at 90°, feet together.\n"
+        "3. Keeping feet touching, rotate the top knee up toward the ceiling as far as possible.\n"
+        "4. Do not let the hip roll back — the pelvis stays completely still.\n"
+        "5. Lower with control. 15 reps.\n"
+        "6. Switch sides.\n"
+        "Feel it in the outer hip and glute, not the lower back."
+    ),
+    "Chin Tucks": (
+        "1. Sit or stand upright, eyes forward.\n"
+        "2. Pull your chin straight back — like making a double chin.\n"
+        "3. The movement is small and horizontal — no tilting up or down.\n"
+        "4. Hold 5s.\n"
+        "5. Release and repeat. 10 reps.\n"
+        "Imagine a string pulling the back of your head straight toward the wall behind you."
+    ),
+    "Posterior Pelvic Tilt": (
+        "1. Lie on your back, knees bent, feet flat on the floor.\n"
+        "2. Tighten your abs and squeeze your glutes simultaneously.\n"
+        "3. Press your lower back flat into the floor — close any gap between back and ground.\n"
+        "4. Hold 5s.\n"
+        "5. Release and repeat. 10 reps.\n"
+        "This teaches your body what a neutral pelvis feels like — the base for deadbugs and planks."
+    ),
+    "Open Book Stretch": (
+        "1. Lie on your side, knees stacked and bent at 90°.\n"
+        "2. Rest your head on your bottom arm (extended along the floor) or a pillow —\n"
+        "   neck should be fully supported and relaxed throughout.\n"
+        "3. Extend the top arm out in front at shoulder height.\n"
+        "4. Slowly rotate the top arm open toward the ceiling, following it with your eyes.\n"
+        "5. Let the arm continue to the floor behind you if your range allows.\n"
+        "6. Hold 2s at end range, then return to start.\n"
+        "7. 8 reps, then switch sides.\n"
+        "The rotation comes from the thoracic spine — keep the knees stacked and lower back still."
     ),
 }
