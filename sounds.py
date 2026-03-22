@@ -65,8 +65,8 @@ def _play(wav_bytes):
 # Countdown tick: short A5 — clear and distinct, not harsh
 _TICK = _wav((880, 0.07))
 
-# Phase done: soft E5 — gentle "that set's done"
-_PHASE_DONE = _wav((659, 0.20))
+# Phase done: double E5 — "set done, rest incoming"
+_PHASE_DONE = _wav((659, 0.13), (0, 0.07), (659, 0.13))
 
 # All done: C major arpeggio (C5 → E5 → G5) — satisfying finish
 _ALL_DONE = _wav((523, 0.11), (0, 0.04), (659, 0.11), (0, 0.04), (784, 0.18))
