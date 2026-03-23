@@ -8,7 +8,7 @@
       "title": "Neck & Head Posture",
       "time": "5 min",
       "exercises": [
-        "chin_tucks",
+        "prone_cobra",
         {
           "ref": "neck_lateral_stretch",
           "duration": 30,
@@ -30,6 +30,7 @@
         },
         {
           "ref": "lat_shoulder_stretch",
+          "duration": 45,
           "detail": "Kneel facing wall, both hands on wall overhead. Sink chest toward the floor.",
           "why": "Tight lats are one of the most common causes of shoulder impingement in climbers. This is the most direct stretch for them."
         },
@@ -49,14 +50,21 @@
           "detail": "Back of hand on table, lean forward gently. Try different hand angles.",
           "why": "Opens the dorsal wrist capsule compressed by slopers, crimps, and typing. Weekly dedicated work here compounds over time."
         },
-        "wrist_flexor_stretch"
+        {
+          "ref": "wrist_flexor_stretch",
+          "duration": 30,
+          "why": "Consistent wrist stretching is how you stay ahead of dorsal wrist pain from climbing and typing combined."
+        }
       ]
     },
     {
       "title": "Pelvis & Hip Flexors",
       "time": "7 min",
       "exercises": [
-        "posterior_pelvic_tilt",
+        {
+          "ref": "posterior_pelvic_tilt",
+          "sets": 1
+        },
         {
           "ref": "kneeling_hip_flexor_stretch",
           "duration": 60,
@@ -65,6 +73,8 @@
         },
         {
           "ref": "glute_bridge",
+          "sets": 2,
+          "reps": 10,
           "why": "Weak glutes can't oppose tight hip flexors — so the pelvis tips forward. This directly restores the balance."
         },
         "clamshells",
@@ -78,7 +88,10 @@
           "detail": "Front shin across the mat, rear leg extended back. Fold forward over the front shin. Breathe into the hip.",
           "why": "Tight hip rotators contribute to anterior tilt and limit climbing hip turnout. The two are connected."
         },
-        "hip_90_90_stretch"
+        {
+          "ref": "hip_90_90_stretch",
+          "duration": 60
+        }
       ]
     }
   ],

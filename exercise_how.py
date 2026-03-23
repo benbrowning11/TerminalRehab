@@ -444,6 +444,15 @@ HOW_TO = {
         "5. Release and repeat. 10 reps.\n"
         "Imagine a string pulling the back of your head straight toward the wall behind you."
     ),
+    "Prone Cobra": (
+        "1. Lie face down on the floor, arms at your sides, palms down, thumbs pointing out.\n"
+        "2. Gently tuck your chin — make a double chin while looking at the floor.\n"
+        "3. Squeeze your shoulder blades together and down (away from your ears).\n"
+        "4. Lift your head and chest off the floor, keeping the neck long — no cranking back.\n"
+        "5. Hold 5s at the top, breathing normally.\n"
+        "6. Lower with control. 10 reps.\n"
+        "Keep the glutes relaxed — this is a neck and upper back exercise, not a back extension."
+    ),
     "Posterior Pelvic Tilt": (
         "1. Lie on your back, knees bent, feet flat on the floor.\n"
         "2. Tighten your abs and squeeze your glutes simultaneously.\n"
