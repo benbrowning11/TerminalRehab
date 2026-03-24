@@ -141,6 +141,8 @@ class TimerScreen(ModalScreen):
         s = settings.load()
         self.auto_advance = s["auto_advance"]
         self.sound_enabled = s["sound_enabled"]
+        self.pending_effort = None
+        self.pending_flagged = False
 
     def compose(self):
         with Horizontal(id="timer-layout"):
@@ -208,9 +210,19 @@ class TimerScreen(ModalScreen):
 
     def action_advance(self):
         if self.complete:
-            self.dismiss(True)
+            self.dismiss({"completed": True, "effort": self.pending_effort, "flagged": self.pending_flagged})
         else:
             self.paused = not self.paused
+            self.refresh_display()
+
+    def on_key(self, event):
+        if not self.complete:
+            return
+        if event.key in ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"):
+            self.pending_effort = 10 if event.key == "0" else int(event.key)
+            self.dismiss({"completed": True, "effort": self.pending_effort, "flagged": self.pending_flagged})
+        elif event.key == "f":
+            self.pending_flagged = not self.pending_flagged
             self.refresh_display()
 
     def action_toggle_auto(self):
@@ -224,7 +236,7 @@ class TimerScreen(ModalScreen):
         self.refresh_display()
 
     def action_close_timer(self):
-        self.dismiss(self.complete)
+        self.dismiss({"completed": self.complete, "effort": self.pending_effort, "flagged": self.pending_flagged})
 
     def _fmt(self, secs):
         m, s = divmod(max(secs, 0), 60)
@@ -262,9 +274,26 @@ class TimerScreen(ModalScreen):
             phase_label.update(Text("✓  Complete!", style="bold green", justify="center"))
             digits.update("0:00")
             digits.styles.color = "green"
-            status.update("")
-            dots.update("")
-            hint.update(Text("[space] close   [q] close", style="dim", justify="center"))
+
+            effort_text = Text(justify="center")
+            effort_text.append("How did that feel?  ", style="dim")
+            effort_text.append("[1-9]", style="dim")
+            effort_text.append(" effort  ", style="dim")
+            effort_text.append("[0]", style="dim")
+            effort_text.append(" = 10/10", style="dim")
+            if self.pending_effort is not None:
+                effort_text.append(f"   →  {self.pending_effort}/10", style="bold white")
+            status.update(effort_text)
+
+            flag_text = Text(justify="center")
+            flag_text.append("[f] Pain: ", style="dim")
+            if self.pending_flagged:
+                flag_text.append("⚑ flagged", style="bold red")
+            else:
+                flag_text.append("○", style="dim")
+            flag_text.append("     [space/q] skip", style="dim")
+            dots.update(flag_text)
+            hint.update("")
             return
 
         current = self.phases[self.phase_idx]

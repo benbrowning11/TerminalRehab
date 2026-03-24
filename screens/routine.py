@@ -21,6 +21,7 @@ class RoutineScreen(Screen):
         Binding("t", "start_timer", "Timer"),
         Binding("i", "show_info", "How & Why"),
         Binding("d", "mark_done", "Complete"),
+        Binding("f", "flag_exercise", "Flag pain"),
         Binding("k", "cursor_up", "Up", show=False),
         Binding("j", "cursor_down", "Down", show=False),
         Binding("up", "cursor_up", "Up", show=False),
@@ -102,6 +103,23 @@ class RoutineScreen(Screen):
     def on_key(self, event) -> None:
         if event.key in ("escape", "q"):
             self.app.pop_screen()
+        elif event.key in ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"):
+            self._set_effort(10 if event.key == "0" else int(event.key))
+
+    def _set_effort(self, effort):
+        item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
+        if item and item["type"] == "exercise":
+            db.upsert_exercise_log(self.date_key, self.day_type, item["exercise"]["name"], effort=effort)
+            self.refresh_display()
+
+    def action_flag_exercise(self):
+        item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None
+        if item and item["type"] == "exercise":
+            ex = item["exercise"]
+            log = db.get_exercise_log(self.date_key, self.day_type, ex["name"])
+            currently_flagged = log["flagged"] if log else False
+            db.upsert_exercise_log(self.date_key, self.day_type, ex["name"], flagged=not currently_flagged)
+            self.refresh_display()
 
     def action_cursor_up(self):
         new = self.cursor - 1
@@ -136,12 +154,24 @@ class RoutineScreen(Screen):
         if not phases:
             return
 
-        def on_timer_done(completed: bool):
+        def on_timer_done(result):
+            if not result:
+                self.refresh_display()
+                return
+            completed = result.get("completed", False)
+            effort = result.get("effort")
+            flagged = result.get("flagged", False)
+            if effort is not None or flagged:
+                db.upsert_exercise_log(
+                    self.date_key, self.day_type, ex["name"],
+                    effort=effort,
+                    flagged=flagged if flagged else None,
+                )
             if completed:
                 already_checked = item["id"] in db.get_checked_exercises(self.date_key)
                 if not already_checked:
                     db.toggle_exercise(item["id"])
-                    self.action_cursor_down()  # advances cursor and refreshes
+                    self.action_cursor_down()
                     return
             self.refresh_display()
 
@@ -155,12 +185,23 @@ class RoutineScreen(Screen):
     def action_mark_done(self):
         if db.is_routine_completed(self.date_key, self.day_type):
             db.remove_completed(self.date_key, self.day_type)
+            self.refresh_display()
         else:
-            db.set_completed(self.date_key, self.day_type)
-        self.refresh_display()
+            checked = db.get_checked_exercises(self.date_key)
+            completed_exercises = [
+                item["exercise"] for item in self.flat_items
+                if item["type"] == "exercise" and item["id"] in checked
+            ]
+            def on_review_done(confirmed: bool):
+                if confirmed:
+                    db.set_completed(self.date_key, self.day_type)
+                self.refresh_display()
+            from screens.review import ReviewScreen
+            self.app.push_screen(ReviewScreen(self.day_type, self.date_key, completed_exercises), on_review_done)
 
     def refresh_display(self):
         checked = db.get_checked_exercises(self.date_key)
+        logs = db.get_logs_for_session(self.date_key, self.day_type)
         is_done = db.is_routine_completed(self.date_key, self.day_type)
         r = self.routine
         color = r["color"]
@@ -223,6 +264,12 @@ class RoutineScreen(Screen):
                 sets_str = exercise_sets_display(ex)
                 if sets_str:
                     text.append(f"  {sets_str}", style=color)
+                log = logs.get(ex["name"])
+                if log:
+                    if log.get("effort"):
+                        text.append(f"  {log['effort']}/10", style="#555555")
+                    if log.get("flagged"):
+                        text.append("  ⚑", style="bold red")
                 text.append("\n")
                 if is_cursor:
                     text.append(f"       {ex['detail']}\n", style="dim italic")
@@ -256,6 +303,18 @@ class RoutineScreen(Screen):
             panel.append("  WHY\n", style=f"bold {color}")
             panel.append("  " + "─" * 36 + "\n", style="#444444")
             panel.append(f"  {ex.get('why', '')}\n")
+            panel.append("\n")
+            panel.append("  LOG\n", style="bold white")
+            panel.append("  " + "─" * 36 + "\n", style="#444444")
+            log = db.get_exercise_log(self.date_key, self.day_type, ex["name"])
+            if log and (log.get("effort") or log.get("flagged")):
+                if log.get("effort"):
+                    panel.append(f"  Effort: {log['effort']}/10\n")
+                if log.get("flagged"):
+                    panel.append("  ⚑ Pain flagged\n", style="bold red")
+            else:
+                panel.append("  Not yet rated\n", style="dim")
+            panel.append("  [f] flag   [1-9/0=10] effort\n", style="dim")
         else:
             panel.append("  Select an exercise\n", style="dim")
             panel.append("  to see instructions.\n", style="dim")
