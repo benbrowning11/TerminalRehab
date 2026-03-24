@@ -8,6 +8,7 @@ from textual.reactive import reactive
 from rich.text import Text
 
 import db
+import settings
 from routines import ROUTINES, BONUS_SECTIONS, exercise_sets_display
 from exercise_how import HOW_TO
 from helpers import today_key
@@ -175,7 +176,9 @@ class RoutineScreen(Screen):
                     return
             self.refresh_display()
 
-        self.app.push_screen(TimerScreen(ex, phases), on_timer_done)
+        s = settings.load()
+        show_difficulty = s.get("difficulty_prompt", {}).get(self.day_type, True)
+        self.app.push_screen(TimerScreen(ex, phases, show_difficulty=show_difficulty), on_timer_done)
 
     def action_show_info(self):
         item = self.flat_items[self.cursor] if self.cursor < len(self.flat_items) else None

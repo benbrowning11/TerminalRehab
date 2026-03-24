@@ -127,7 +127,7 @@ class TimerScreen(ModalScreen):
         Binding("q", "close_timer", "Close"),
     ]
 
-    def __init__(self, exercise, phases):
+    def __init__(self, exercise, phases, show_difficulty=True):
         super().__init__()
         self.exercise = exercise
         self.exercise_name = exercise["name"]
@@ -141,6 +141,7 @@ class TimerScreen(ModalScreen):
         s = settings.load()
         self.auto_advance = s["auto_advance"]
         self.sound_enabled = s["sound_enabled"]
+        self.show_difficulty = show_difficulty
         self.pending_effort = None
         self.pending_flagged = False
 
@@ -216,7 +217,7 @@ class TimerScreen(ModalScreen):
             self.refresh_display()
 
     def on_key(self, event):
-        if not self.complete:
+        if not self.complete or not self.show_difficulty:
             return
         if event.key in ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"):
             self.pending_effort = 10 if event.key == "0" else int(event.key)
@@ -275,24 +276,28 @@ class TimerScreen(ModalScreen):
             digits.update("0:00")
             digits.styles.color = "green"
 
-            effort_text = Text(justify="center")
-            effort_text.append("How did that feel?  ", style="dim")
-            effort_text.append("[1-9]", style="dim")
-            effort_text.append(" effort  ", style="dim")
-            effort_text.append("[0]", style="dim")
-            effort_text.append(" = 10/10", style="dim")
-            if self.pending_effort is not None:
-                effort_text.append(f"   →  {self.pending_effort}/10", style="bold white")
-            status.update(effort_text)
+            if self.show_difficulty:
+                effort_text = Text(justify="center")
+                effort_text.append("How did that feel?  ", style="dim")
+                effort_text.append("[1-9]", style="dim")
+                effort_text.append(" effort  ", style="dim")
+                effort_text.append("[0]", style="dim")
+                effort_text.append(" = 10/10", style="dim")
+                if self.pending_effort is not None:
+                    effort_text.append(f"   →  {self.pending_effort}/10", style="bold white")
+                status.update(effort_text)
 
-            flag_text = Text(justify="center")
-            flag_text.append("[f] Pain: ", style="dim")
-            if self.pending_flagged:
-                flag_text.append("⚑ flagged", style="bold red")
+                flag_text = Text(justify="center")
+                flag_text.append("[f] Pain: ", style="dim")
+                if self.pending_flagged:
+                    flag_text.append("⚑ flagged", style="bold red")
+                else:
+                    flag_text.append("○", style="dim")
+                flag_text.append("     [space/q] skip", style="dim")
+                dots.update(flag_text)
             else:
-                flag_text.append("○", style="dim")
-            flag_text.append("     [space/q] skip", style="dim")
-            dots.update(flag_text)
+                status.update("")
+                dots.update(Text("[space] close   [q] close", style="dim", justify="center"))
             hint.update("")
             return
 

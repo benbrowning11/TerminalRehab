@@ -14,6 +14,7 @@ from screens.presleep import PreSleepMenuScreen
 from screens.resume import ResumeScreen
 from screens.cycle import CycleScreen
 from screens.stats import StatsScreen
+from screens.settings import SettingsScreen
 
 
 class MainScreen(Screen):
@@ -27,6 +28,7 @@ class MainScreen(Screen):
         Binding("r", "log_rest", "Rest"),
         Binding("c", "open_cycle", "Cycle"),
         Binding("s", "open_stats", "Stats"),
+        Binding("p", "open_settings", "Settings"),
         Binding("q", "quit", "Quit"),
     ]
 
@@ -122,7 +124,7 @@ class MainScreen(Screen):
         text.append("\n")
 
         text.append("\n  ─────────────────────────────────────────\n", style="dim")
-        text.append("  [c] Cycle   [s] Stats   [q] Quit\n\n", style="dim")
+        text.append("  [c] Cycle   [s] Stats   [p] Settings   [q] Quit\n\n", style="dim")
 
         text.append("  LAST 7 DAYS\n  ", style="dim")
         for i in range(6, -1, -1):
@@ -172,3 +174,6 @@ class MainScreen(Screen):
 
     def action_open_stats(self):
         self.app.push_screen(StatsScreen())
+
+    def action_open_settings(self):
+        self.app.push_screen(SettingsScreen())

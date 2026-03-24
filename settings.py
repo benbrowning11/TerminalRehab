@@ -3,15 +3,34 @@ import json
 from pathlib import Path
 
 _PATH = Path.home() / ".local" / "share" / "terminalrehab" / "settings.json"
-_DEFAULTS = {"sound_enabled": True, "auto_advance": False}
+_DEFAULTS = {
+    "sound_enabled": True,
+    "auto_advance": False,
+    "difficulty_prompt": {
+        "climbing": True,
+        "training_a": True,
+        "training_b": True,
+        "flex": True,
+        "recovery": True,
+        "presleep_general": True,
+        "presleep_splits": True,
+        "presleep_upper": True,
+    },
+}
 
 
 def load() -> dict:
     try:
         data = json.loads(_PATH.read_text())
-        return {**_DEFAULTS, **data}
+        result = {k: (dict(v) if isinstance(v, dict) else v) for k, v in _DEFAULTS.items()}
+        for k, v in data.items():
+            if isinstance(v, dict) and isinstance(result.get(k), dict):
+                result[k].update(v)
+            else:
+                result[k] = v
+        return result
     except Exception:
-        return dict(_DEFAULTS)
+        return {k: (dict(v) if isinstance(v, dict) else v) for k, v in _DEFAULTS.items()}
 
 
 def save(**kwargs) -> None:
