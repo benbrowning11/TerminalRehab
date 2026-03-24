@@ -54,19 +54,6 @@ class MainScreen(Screen):
     def on_screen_resume(self):
         self.refresh_main()
 
-    def on_key(self, event) -> None:
-        match event.key:
-            case "1": self.action_open_climbing()
-            case "2": self.action_open_training_a()
-            case "3": self.action_open_training_b()
-            case "4": self.action_open_flex()
-            case "5": self.action_open_recovery()
-            case "n": self.action_open_presleep()
-            case "r": self.action_log_rest()
-            case "c": self.action_open_cycle()
-            case "s": self.action_open_stats()
-            case "q": self.app.exit()
-
     def refresh_main(self):
         streak = db.get_streak()
         total = db.get_total()
