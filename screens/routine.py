@@ -177,7 +177,8 @@ class RoutineScreen(Screen):
             self.refresh_display()
 
         s = settings.load()
-        show_difficulty = s.get("difficulty_prompt", {}).get(self.day_type, True)
+        pot = s.get("prompt_on_timer", {})
+        show_difficulty = pot.get("enabled", True) and pot.get(self.day_type, True)
         self.app.push_screen(TimerScreen(ex, phases, show_difficulty=show_difficulty), on_timer_done)
 
     def action_show_info(self):
@@ -190,6 +191,15 @@ class RoutineScreen(Screen):
             db.remove_completed(self.date_key, self.day_type)
             self.refresh_display()
         else:
+            s = settings.load()
+            poc = s.get("prompt_on_completion", {})
+            show_review = poc.get("enabled", True) and poc.get(self.day_type, True)
+
+            if not show_review:
+                db.set_completed(self.date_key, self.day_type)
+                self.refresh_display()
+                return
+
             checked = db.get_checked_exercises(self.date_key)
             completed_exercises = [
                 item["exercise"] for item in self.flat_items
