@@ -77,6 +77,17 @@ HOW_TO = {
         "5. Slide back down. 10 reps.\n"
         "Do NOT force past where contact breaks."
     ),
+    "Sleeper Stretch": (
+        "1. Lie on your LEFT side on a firm surface — floor or firm mat.\n"
+        "2. Left upper arm straight out from your shoulder (90° to your body).\n"
+        "3. Bend the elbow to 90° so your forearm points at the ceiling.\n"
+        "4. Use your right hand to press down on the back of your left wrist,\n"
+        "   pushing the forearm toward the floor (palm faces away from you as it descends).\n"
+        "5. Stop at the first point of a deep stretch in the BACK of the shoulder.\n"
+        "   Do not force it — let the shoulder settle over 30s.\n"
+        "6. Breathe steadily. Let it release incrementally.\n"
+        "Left side only. Expect weeks before rotation visibly improves — consistency is everything."
+    ),
     "Side-Lying External Rotation": (
         "1. Lie on your right side, knees slightly bent.\n"
         "2. Left upper arm rests along your side, elbow bent at 90°.\n"
