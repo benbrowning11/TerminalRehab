@@ -6,7 +6,19 @@ _PATH = Path.home() / ".local" / "share" / "terminalrehab" / "settings.json"
 _DEFAULTS = {
     "sound_enabled": True,
     "auto_advance": False,
-    "difficulty_prompt": {
+    "prompt_on_timer": {
+        "enabled": True,
+        "climbing": True,
+        "training_a": True,
+        "training_b": True,
+        "flex": True,
+        "recovery": True,
+        "presleep_general": True,
+        "presleep_splits": True,
+        "presleep_upper": True,
+    },
+    "prompt_on_completion": {
+        "enabled": True,
         "climbing": True,
         "training_a": True,
         "training_b": True,
