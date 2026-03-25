@@ -20,10 +20,14 @@ class CycleScreen(Screen):
     def on_mount(self):
         self.refresh_cycle()
 
+    def on_screen_resume(self):
+        self.refresh_cycle()
+
     def on_key(self, event) -> None:
         if event.key in ("escape", "q"):
             self.app.pop_screen()
         elif event.key in ("enter", "space"):
+            event.stop()
             from screens.routine import RoutineScreen
             suggested = db.get_suggested_type()
             if suggested in ROUTINES:
