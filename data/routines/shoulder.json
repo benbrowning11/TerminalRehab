@@ -1,0 +1,63 @@
+{
+  "label": "Shoulder Rehab",
+  "subtitle": "Left impingement flare — 7 min, do it every day",
+  "icon": "🩹",
+  "color": "#d9695f",
+  "sections": [
+    {
+      "title": "Release",
+      "time": "3 min",
+      "exercises": [
+        {
+          "ref": "sleeper_stretch",
+          "reps": 2,
+          "detail": "Left side only. 2×30s. Stop at the first real stretch in the BACK of the shoulder — never the front.",
+          "why": "Posterior capsule tightness is the mechanical cause of the flare — a tight back capsule shoves the humeral head forward and up into the impingement zone every time you reach overhead. This has to come first: nothing you strengthen afterwards holds if the joint has nowhere to sit."
+        },
+        {
+          "ref": "chest_pec_stretch",
+          "sides": false,
+          "detail": "Left arm only, elbow at shoulder height. 30s. Lean through slowly — do not shrug.",
+          "why": "A tight pec minor tips the shoulder blade forward and closes the subacromial space. 30s on the flaring side is enough to change tone before you load it."
+        },
+        {
+          "ref": "lat_shoulder_stretch",
+          "duration": 30,
+          "detail": "Both arms, 30s. Sink the chest, keep the ribs down — no lower back arch.",
+          "why": "Tight lats internally rotate the arm and block the last bit of overhead range. Climbing loads them every session and almost nothing you do stretches them."
+        }
+      ]
+    },
+    {
+      "title": "Strengthen",
+      "time": "4 min",
+      "exercises": [
+        {
+          "ref": "side_lying_external_rotation",
+          "sets": 2,
+          "reps": 12,
+          "rest": 45,
+          "detail": "Left only. 2kg — drop to no weight if there's any front-of-shoulder pain. Elbow glued to ribs, lower over 3s.",
+          "why": "The single highest-value exercise for this injury. The infraspinatus is what stops the humeral head drifting forward under load — it's the muscle that failed when this flared. Slow eccentric is the point, not the weight."
+        },
+        {
+          "ref": "serratus_punch",
+          "sides": false,
+          "sets": 2,
+          "reps": 10,
+          "rest": 30,
+          "detail": "Left arm only. Arm straight up, elbow locked — punch the ceiling with the shoulder blade, not the arm.",
+          "why": "Serratus weakness stops the shoulder blade rotating out of the way as the arm goes up, so the arm bone collides with the acromion instead. Direct, no equipment, and the fastest thing on this list to respond."
+        },
+        {
+          "ref": "wall_slides",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45,
+          "detail": "Slow. Where a contact point lifts off the wall, that's your honest range — stop there and come back down.",
+          "why": "Trains scapular upward rotation through the range you just opened up. Finishing with this is what makes the stretching stick — new range you don't control gets lost."
+        }
+      ]
+    }
+  ]
+}

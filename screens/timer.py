@@ -4,7 +4,6 @@ from textual.screen import ModalScreen
 from textual.widgets import Static, Digits
 from rich.text import Text
 
-from exercise_how import HOW_TO
 import sounds
 import settings
 
@@ -171,7 +170,7 @@ class TimerScreen(ModalScreen):
 
         text.append("HOW TO DO IT\n", style="bold white")
         text.append("─────────────────────────────────────────\n", style="#555555")
-        how = HOW_TO.get(ex["name"], ex.get("detail", "No instructions available yet."))
+        how = ex.get("how_to", ex.get("detail", "No instructions available yet."))
         for line in how.splitlines():
             text.append(f"{line}\n")
         text.append("\n")

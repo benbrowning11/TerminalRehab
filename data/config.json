@@ -1,7 +1,7 @@
 {
   "cycle": ["training_a", "recovery", "training_b", "recovery", "flex", "rest"],
   "presleep_types": ["presleep_general", "presleep_splits", "presleep_upper"],
-  "day_order": ["climbing", "training_a", "training_b", "flex", "recovery", "presleep_general", "presleep_splits", "presleep_upper"],
+  "day_order": ["climbing", "training_a", "training_b", "flex", "recovery", "shoulder", "presleep_general", "presleep_splits", "presleep_upper"],
   "rest_info": {
     "label": "Rest Day",
     "icon": "😴",

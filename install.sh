@@ -12,8 +12,20 @@ echo "  ⛰  TerminalRehab — climbing prehab & strength"
 echo "  Installing..."
 echo ""
 
-# Set up a venv with textual
+# Set up a venv with textual.
+# A system Python upgrade (e.g. 3.13 -> 3.14) leaves the venv's bin/python3
+# symlink working but orphans its site-packages (lib/python3.13/ no longer
+# matches the interpreter), breaking every import including pip's. The only
+# fix is a rebuild, so compare versions and wipe on mismatch.
 VENV_DIR="$INSTALL_DIR/.venv"
+if [ -d "$VENV_DIR" ]; then
+    VENV_PY=$(sed -n 's/^version *= *\([0-9]*\.[0-9]*\).*/\1/p' "$VENV_DIR/pyvenv.cfg" 2>/dev/null)
+    SYS_PY=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+    if [ "$VENV_PY" != "$SYS_PY" ]; then
+        echo "  → Venv built for Python $VENV_PY, system now has $SYS_PY — rebuilding..."
+        rm -rf "$VENV_DIR"
+    fi
+fi
 if [ ! -f "$VENV_DIR/bin/python3" ]; then
     echo "  → Creating venv..."
     python3 -m venv "$VENV_DIR"

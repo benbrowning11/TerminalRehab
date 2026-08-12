@@ -10,7 +10,6 @@ from rich.text import Text
 import db
 import settings
 from routines import ROUTINES, BONUS_SECTIONS, exercise_sets_display
-from exercise_how import HOW_TO
 from helpers import today_key
 from screens.info import InfoScreen
 from screens.timer import TimerScreen, exercise_timer_phases
@@ -309,7 +308,7 @@ class RoutineScreen(Screen):
             panel.append("\n")
             panel.append("  HOW TO\n", style="bold white")
             panel.append("  " + "─" * 36 + "\n", style="#444444")
-            how = HOW_TO.get(ex["name"], ex.get("detail", ""))
+            how = ex.get("how_to", ex.get("detail", ""))
             for line in how.splitlines():
                 panel.append(f"  {line}\n")
             panel.append("\n")

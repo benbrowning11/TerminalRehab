@@ -131,8 +131,10 @@ def get_suggested_type():
 
 
 def set_completed(date_key, day_type):
-    # Climbing and presleep variants don't advance the cycle
-    cycle_index = None if day_type == "climbing" or day_type.startswith("presleep") else get_next_cycle_index()
+    # Add-on routines (climbing, shoulder, presleep) sit outside the cycle and
+    # don't advance it — only the day types listed in CYCLE do.
+    from routines import CYCLE
+    cycle_index = get_next_cycle_index() if day_type in CYCLE else None
     conn = _connect()
     conn.execute(
         "INSERT OR REPLACE INTO completed_days (date, day_type, completed_at, cycle_index) "

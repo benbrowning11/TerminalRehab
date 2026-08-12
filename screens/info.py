@@ -3,9 +3,6 @@ from textual.widgets import Header, Footer, Static
 from textual.screen import Screen
 from rich.text import Text
 
-from exercise_how import HOW_TO
-
-
 class InfoScreen(Screen):
 
     def __init__(self, exercise):
@@ -27,7 +24,7 @@ class InfoScreen(Screen):
 
         text.append("  HOW TO DO IT\n", style="bold white")
         text.append("  ─────────────────────────────────────────\n", style="#555555")
-        how = HOW_TO.get(ex["name"], ex.get("detail", "No instructions available yet."))
+        how = ex.get("how_to", ex.get("detail", "No instructions available yet."))
         for line in how.splitlines():
             text.append(f"  {line}\n", style="")
         text.append("\n")

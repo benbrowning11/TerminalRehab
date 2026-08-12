@@ -40,7 +40,7 @@ class CycleScreen(Screen):
 
         text = Text("\n")
         text.append("  ROUTINE CYCLE\n", style="bold")
-        text.append("  Climbing inserts freely — the cycle only advances on other days.\n\n", style="dim")
+        text.append("  Climbing and shoulder rehab insert freely — they never advance the cycle.\n\n", style="dim")
 
         for i, key in enumerate(CYCLE):
             is_next = i == next_idx

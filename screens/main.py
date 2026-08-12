@@ -24,6 +24,7 @@ class MainScreen(Screen):
         Binding("3", "open_training_b", "Training B"),
         Binding("4", "open_flex", "Flex"),
         Binding("5", "open_recovery", "Recovery"),
+        Binding("6", "open_shoulder", "Shoulder"),
         Binding("n", "open_presleep", "Pre-Sleep"),
         Binding("r", "log_rest", "Rest"),
         Binding("c", "open_cycle", "Cycle"),
@@ -90,7 +91,7 @@ class MainScreen(Screen):
         text.append("  ─────────────────────────────────────────\n", style="dim")
         text.append("  Choose your day:\n\n", style="bold")
 
-        for i, key in enumerate([k for k in DAY_ORDER if k != "presleep"], 1):
+        for i, key in enumerate([k for k in DAY_ORDER if k not in PRESLEEP_TYPES], 1):
             r = ROUTINES[key]
             is_done = key in today_done
             is_suggested = suggested_type == key
@@ -157,6 +158,9 @@ class MainScreen(Screen):
 
     def action_open_recovery(self):
         self.app.push_screen(RoutineScreen("recovery"))
+
+    def action_open_shoulder(self):
+        self.app.push_screen(RoutineScreen("shoulder"))
 
     def action_open_presleep(self):
         self.app.push_screen(PreSleepMenuScreen())
